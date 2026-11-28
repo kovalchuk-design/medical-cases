@@ -28,9 +28,9 @@ Needs a session on the **`medical-cases`** cloud environment with hosts `api.fig
 
 | Case | slug | Figma file key | Status |
 |---|---|---|---|
-| 01 Rosterline | 01-rosterline | Xpl0Fa7f8VpRiwWe2F6znZ | not synced |
-| 02 Attest | 02-attest | 36fjAO68F9iPxaKCT7K50i | not synced |
-| 03 VisitReady | 03-visitready | YxaZkKeULhsAPNH6qI1GjX | not synced; old hand-made page in `cases/03-visitready/` (replace with studio after sync) |
+| 01 Rosterline | 01-rosterline | Xpl0Fa7f8VpRiwWe2F6znZ | case page from Behance modules `BW` (final v3); Figma not synced |
+| 02 Attest | 02-attest | 36fjAO68F9iPxaKCT7K50i | case page from Behance modules `BA` (rightmost set); Figma not synced |
+| 03 VisitReady | 03-visitready | YxaZkKeULhsAPNH6qI1GjX | case page from Behance modules `BehanceC`; Figma not synced; `case.css`/`tokens.css` in the folder belong to the old hand-made page and are unused |
 | 11 Rounds | 11-rounds | WJLm1lMxLmretjcMmGhqRy | live HTML (232 frames + thumbs), rasters removed; todo: connector arrows as SVG, comments layer |
 
 After a sync: set `cover` and `studio: true` for the case in `portfolio/cases.js`, make `cases/<slug>/index.html` redirect to the studio (see `cases/11-rounds/index.html`).
@@ -48,6 +48,16 @@ node tools/verify-html.mjs <slug>                                 # needs old im
 - Auto-layout is flattened to absolute boxes (pixel-exact, not responsive). SF Pro is not redistributable → Inter stand-in; SF Symbols glyphs are exported from Figma as inline SVG.
 - Needs hosts `api.figma.com`, `s3-alpha-sig.figma.com` (image fills), `fonts.googleapis.com`, `fonts.gstatic.com`.
 - Every element has `data-id` (Figma node id) so comments/edits can target it.
+
+## Case pages from Design-canvas Behance modules (01, 02, 03, 05)
+
+The owner builds each case's Behance preview as 1400px `*.dc.html` artboards in a claude.ai Design artifact. Rule for picking the set: the **rightmost** set on the canvas (`x` in `project/canvas.json`) is the final one; sets noted "do not use" are skipped.
+```
+# download the artifact files (Artifact tool, read with paths) into a scratch dir with project/ and artifact-type/dc-runtime.js
+node tools/dc-to-page.mjs --slug <slug> --src <dir> --runtime <dir>/artifact-type/dc-runtime.js --title <Name> \
+  --modules "<m1.dc.html>,<m2.dc.html>,…" [--cover <808x632 artboard>] [--figma <fileKey>] [--desc "…"]
+```
+It renders each module in headless Chromium with the canvas runtime (imported screens inlined), writes `cases/<slug>/index.html` (modules on full-bleed bands coloured from each module's edges), `case/` (css, images, site.css), `fonts/` and `cover.webp`. Rounds' page was built from a ready `behance.html` instead (assets in `cases/11-rounds/case/`).
 
 ## Clickable prototype (Rounds)
 

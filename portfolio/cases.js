@@ -11,7 +11,7 @@ window.CASES = [
     tags: ["Healthcare SaaS", "Provider scheduling"],
     platform: "Web SaaS + iOS", status: "ready",
     figma: "https://www.figma.com/design/Xpl0Fa7f8VpRiwWe2F6znZ",
-    cover: null, accent: "#3B4CCA"
+    cover: "cases/01-rosterline/cover.webp", accent: "#3B4CCA"
   },
   {
     n: "02", slug: "02-attest", title: "Attest",
@@ -19,15 +19,15 @@ window.CASES = [
     tags: ["Healthcare AI", "Ambient scribe"],
     platform: "iOS · Apple Watch · Web", status: "ready",
     figma: "https://www.figma.com/design/36fjAO68F9iPxaKCT7K50i",
-    cover: null, accent: "#5B3FD9"
+    cover: "cases/02-attest/cover.webp", accent: "#5B3FD9"
   },
   {
     n: "03", slug: "03-visitready", title: "VisitReady",
     tagline: "Check in from the couch, not the waiting room.",
     tags: ["Patient app", "Digital check-in", "Telehealth"],
-    platform: "iOS · Android · mobile web", status: "wip",
+    platform: "iOS · Android · mobile web", status: "ready",
     figma: "https://www.figma.com/design/YxaZkKeULhsAPNH6qI1GjX",
-    cover: null, accent: "#0F5E63"
+    cover: "cases/03-visitready/cover.webp", accent: "#0F5E63"
   },
   {
     n: "04", slug: "04-baseline-rpm", title: "Baseline RPM",
@@ -39,7 +39,7 @@ window.CASES = [
     n: "05", slug: "05-titra", title: "Titra",
     tagline: "A GLP-1 weight-management program patients stay on.",
     tags: ["Patient app", "Chronic care"],
-    platform: "Mobile", status: "planned", figma: null, cover: null, accent: "#B4532A"
+    platform: "iOS · web queue", status: "ready", figma: null, cover: "cases/05-titra/cover.webp", accent: "#B4532A"
   },
   {
     n: "06", slug: "06-carefill", title: "Carefill",
