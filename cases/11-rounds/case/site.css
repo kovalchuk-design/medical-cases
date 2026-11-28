@@ -1,0 +1,16 @@
+/* site chrome around the Behance modules; modules keep their own fixed 1400px layout */
+html{scroll-behavior:smooth}
+body{background:var(--outer)}
+.page{width:100%}
+.band{width:100%}
+.wrap{width:1400px;margin:0 auto;overflow:hidden}
+.skip{position:absolute;left:8px;top:-60px;background:#0B0D0D;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;font:500 14px var(--display)}
+.skip:focus{top:8px}
+header.site{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:10px 24px;background:#F2F3F1e6;backdrop-filter:blur(12px);border-bottom:1px solid #DADDD8;font:500 14px/1 var(--display)}
+header.site a{color:#0B0D0D;text-decoration:none;padding:10px 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+header.site a:hover{background:#0B0D0D14}
+header.site a[aria-current=page]{background:#0B0D0D;color:#fff}
+header.site nav{display:flex;gap:4px;flex-wrap:wrap}
+header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
+.site-foot{background:#0B0D0D;color:#C9D0CA;padding:40px 24px;text-align:center;font:400 14px/1.5 var(--display)}
+.site-foot p{margin:0 auto;max-width:760px}

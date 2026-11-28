@@ -16,7 +16,7 @@
 - Data: `cases/<slug>/manifest.json` (pages → nodes {id,name,type,x,y,w,h,img,scale,parent?,text?} · presentation page also has `flows` and `links` {from,to,label,rect}). Images: `cases/<slug>/img/<id>@1x.webp` and `@2x.webp` (when `scale` ≥ 2).
 - Canvas keys: scroll = pan, Ctrl/⌘+scroll = zoom at cursor, drag = pan, click = select, double-click = zoom to frame, Shift+1 fit, Shift+2 selection, Shift+0 100%, +/−, PageUp/PageDown = pages.
 - Presentation: hotspots from Figma prototype links; → follows Next/Start/Hotspot, ← follows Back, Esc closes; click outside a hotspot flashes them.
-- Index card opens the studio when the case has `studio: true` in `portfolio/cases.js`; otherwise the stub page in `cases/<slug>/index.html`.
+- Index card opens the studio when the case has `studio: true` in `portfolio/cases.js`; otherwise `cases/<slug>/index.html` (the case page; Rounds: Behance preview page with full-bleed section backgrounds, assets in `cases/11-rounds/case/`; links to studio and prototype in its header).
 
 ## Figma sync (zero-LLM-token import)
 
