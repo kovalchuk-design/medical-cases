@@ -70,6 +70,13 @@ node tools/nda-copy.mjs
 ```
 The demo is one page: slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
 
+## Home page (index.html)
+
+- Portfolio intro built from the owner's CV (https://kovalchuk-design.github.io/): hero, proof bento (RxLogix, Carnival), horizontal case gallery, 4 regulated-AI rules, experience, contact, floating "Get in touch". Chrome only: `portfolio/home.css`, `portfolio/home.js`, fonts in `portfolio/fonts/` (Instrument Sans, Geist Mono). `portfolio/shell.css` is still used by the stub pages of planned cases.
+- Gallery shows cases with `status: "ready"` and a `metric` in `portfolio/cases.js` (`kind` drives the filter: patient · clinician · ops · ai; `demo` is the demo path; `coverX: 0` keeps the cover's left edge). Planned cases go into the "In progress" card.
+- Covers are live HTML, no images: `node tools/make-cover.mjs <slug> …` writes `cases/<slug>/cover.html` from the first module of the case page; re-run it after rebuilding a case page. Bump the `?v=` on the assets in `index.html` and on `cover.html` in `home.js` after a change, so browsers do not show the old one.
+- Deploy: if the Pages run fails with "Fetching artifact metadata failed", start a fresh run (`gh api -X POST repos/kovalchuk-design/medical-cases/actions/workflows/pages.yml/dispatches -f ref=main`); re-running the failed job fails again with duplicate artifacts.
+
 ## Clickable prototype (Rounds)
 
 `cases/11-rounds/app/` plays the Figma **Case presentation** slides literally: each slide is its converted HTML (`frames/<id>.html`) scaled to fit, the Atmosphere layer (gradient + glass stripes) is cloned to fill the whole page, the raster phone screen is replaced by the live product screen, and hotspots are the Figma prototype links from `manifest.json` (tabs, Back/Next, the outlined control, cards on Overview). `screens.json` (slide → screen rectangle → product frame) is built by `node cases/11-rounds/app/build.mjs`. Do not re-design it in code: the Figma slide is the design. URL `#<slideId>`; ←/→ Back/Next, Esc = Overview. Only the path controls are wired: Figma has no prototype links on product screens. Studio top bar shows a Prototype button when the manifest has `"app": "app/"`.
