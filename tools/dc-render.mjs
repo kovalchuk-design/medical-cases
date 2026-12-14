@@ -108,3 +108,31 @@ export function dcRenderer(PROJ) {
 
   return { load, renderFile, cssFiles, gfonts, styles, cache };
 }
+
+// An <a> or <button> inside an <a> breaks the HTML parser's tree (the inner <a> closes the outer one).
+// Rewrites such nested elements to <span> so a card that links somewhere can show a screen preview.
+export function denest(html) {
+  const re = /<(\/?)(a|button)\b([^>]*)>/gi;
+  const stack = []; // entries: {tag, kept}
+  let depthA = 0, n = 0;
+  const out = html.replace(re, (m, close, tag, attrs) => {
+    tag = tag.toLowerCase();
+    if (!close) {
+      const nested = depthA > 0;
+      if (tag === "a" && !nested) depthA++;
+      stack.push({ tag, nested, isOuterA: tag === "a" && !nested });
+      if (!nested) return m;
+      n++;
+      const a = attrs.replace(/\s(href|type|disabled|aria-pressed|aria-current|aria-label|tabindex|onclick)=("[^"]*"|'[^']*')/gi, "").replace(/\s(disabled)\b/gi, "");
+      return `<span${a}>`;
+    }
+    // closing: pop the nearest matching tag
+    for (let i = stack.length - 1; i >= 0; i--) if (stack[i].tag === tag) {
+      const e = stack.splice(i, 1)[0];
+      if (e.isOuterA) depthA--;
+      return e.nested ? "</span>" : m;
+    }
+    return m;
+  });
+  return { html: out, count: n };
+}
