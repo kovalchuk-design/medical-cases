@@ -1,0 +1,85 @@
+#!/usr/bin/env node
+// Design-canvas Behance modules (*.dc.html, 1400px artboards) → one static case page, without a browser.
+// Same page shape as dc-to-page.mjs (full-bleed bands, 1400px modules zoomed to fit), but rendered by dc-render.mjs,
+// so it runs where no Chromium is installed. Band colour = the module root's own background.
+//   cases/<slug>/index.html, cases/<slug>/case/ (css, images, site.css); fonts: run fetch-fonts.mjs first.
+//
+// Usage:
+//   node tools/dc-to-case.mjs --slug 06-carefill --src <dir with project/> --title Carefill
+//        --modules "BV-00-cover.dc.html,BV-01-about.dc.html,…" [--desc "…"] [--demo demo/] [--figma <fileKey>]
+import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
+import path from "node:path";
+import { dcRenderer, assetize, esc } from "./dc-render.mjs";
+import { FAB_CSS, fabHtml } from "./demo-button.mjs";
+import { NDA_NOTE, copyFixes, applyFixes } from "./nda-copy.mjs";
+
+const args = process.argv.slice(2);
+const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : null; };
+const slug = opt("slug"), src = path.resolve(opt("src") || ""), title = opt("title") || slug, desc = opt("desc") || "";
+const demo = opt("demo"), figma = opt("figma");
+const modules = (opt("modules") || "").split(",").map(s => s.trim()).filter(Boolean);
+if (!slug || !opt("src") || !modules.length) { console.error("see header for usage"); process.exit(1); }
+const PROJ = path.join(src, "project"), OUT = path.resolve("cases", slug), CASE = path.join(OUT, "case");
+const exists = p => access(p).then(() => true, () => false);
+const { load, renderFile, cssFiles, gfonts, styles } = dcRenderer(PROJ);
+
+const refs = new Set(), parts = [];
+for (const [i, f] of modules.entries()) {
+  let html = await renderFile(await load(f), {});
+  const p = `m${i}-`;
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  if (ids.size) html = html.replace(/\sid="([^"]+)"/g, (_, v) => ` id="${p}${v}"`).replace(/url\(#([^)]+)\)/g, (s, v) => ids.has(v) ? `url(#${p}${v})` : s).replace(/((?:xlink:)?href)="#([^"]+)"/g, (s, a, v) => ids.has(v) ? `${a}="#${p}${v}"` : s);
+  html = html.replace(/\s(href)="[^"#]*\.dc\.html"/g, "").replace(/<a\b(?![^>]*\bhref=)/g, "<a");
+  html = assetize(html, refs);
+  const root = html.match(/^\s*<[a-z]+\b[^>]*style="([^"]*)"/i);
+  const bg = root && (root[1].match(/background(?:-color)?:\s*([^;]+(?:\([^)]*\)[^;]*)*)/) || [])[1];
+  parts.push({ f, html, bg: bg || "transparent" });
+  console.log(`  ${f}`);
+}
+
+await mkdir(CASE, { recursive: true });
+const cssLinks = [];
+for (const c of cssFiles) { await copyFile(path.join(PROJ, c), path.join(CASE, path.basename(c))); cssLinks.push("case/" + path.basename(c)); assetize(await readFile(path.join(PROJ, c), "utf8"), refs); }
+const pageStyles = styles.map(s => assetize(s, refs));
+for (const r of refs) { const s = path.join(PROJ, r), d = path.join(CASE, r); await mkdir(path.dirname(d), { recursive: true }); if (await exists(s)) await copyFile(s, d); else console.warn("  missing", r); }
+const fontsCss = await readFile(path.join(OUT, "fonts", "fonts.css"), "utf8").catch(() => "");
+for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { const n = decodeURIComponent(fam[1].replace(/\+/g, " ")); if (!fontsCss.includes(`'${n}'`)) console.warn(`  ! font ${n} missing: node tools/fetch-fonts.mjs ${slug} "${n}:300..700"`); }
+
+const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
+const bands = parts.map((p, i) => `<div class="band" style="background:${esc(p.bg)}"><div class="wrap"><section aria-label="Module ${i + 1}">${p.html}</section></div></div>`).join("\n");
+const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · Case study</title><meta name="description" content="${esc(desc)}">
+<link rel="stylesheet" href="fonts/fonts.css">
+${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
+<style>${pageStyles.join("\n")}</style>
+<link rel="stylesheet" href="case/site.css">
+</head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site"><a href="../../" class="back">← All cases</a><nav aria-label="${esc(title)}">${links.join("")}</nav></header>${demo ? fabHtml(demo, title) : ""}
+<main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
+${bands}
+</main>
+<footer class="site-foot"><p>${NDA_NOTE} Product design: research to prototype · 2026.</p></footer>
+<script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
+</body></html>
+`;
+await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
+await writeFile(path.join(CASE, "site.css"), `html{scroll-behavior:smooth}
+body{margin:0;background:#E9ECE4}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.page{width:100%}
+.band{position:relative;width:100%;overflow:hidden}
+.wrap{position:relative;width:1400px;margin:0 auto;overflow:hidden}
+.skip{position:absolute;left:8px;top:-60px;background:#161616;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;font:500 14px system-ui,sans-serif}
+.skip:focus{top:8px}
+header.site{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:10px 24px;background:#F4F5F2e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #DADDD8;font:500 14px/1 system-ui,-apple-system,sans-serif}
+header.site a{color:#161616;text-decoration:none;padding:10px 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
+header.site a:hover{background:#16161614}
+header.site a[aria-current=page]{background:#161616;color:#fff}
+header.site nav{display:flex;gap:4px;flex-wrap:wrap}
+header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
+.site-foot{background:#161616;color:#C9D0CA;padding:40px 24px;text-align:center;font:400 14px/1.5 system-ui,sans-serif}
+.site-foot p{margin:0 auto;max-width:760px}
+` + (demo ? FAB_CSS : ""));
+console.log(`✓ ${slug}: ${parts.length} modules, ${refs.size} images, ${(html.length / 1024).toFixed(0)} KB`);

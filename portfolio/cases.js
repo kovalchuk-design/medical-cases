@@ -45,7 +45,7 @@ window.CASES = [
     n: "06", slug: "06-carefill", title: "Carefill",
     tagline: "Home care: fill caregiver call-offs fast, with EVV built in.",
     tags: ["Home care", "Workforce"],
-    platform: "Web + mobile", status: "planned", figma: null, cover: null, accent: "#7A4FA3"
+    platform: "Web + mobile", status: "ready", figma: null, cover: null, accent: "#7A4FA3"
   },
   {
     n: "07", slug: "07-enamel", title: "Enamel",
