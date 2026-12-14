@@ -1,0 +1,9 @@
+{
+  "_why": "Cases are real client work under NDA (names and logos replaced; results are real). Labels that call results synthetic, projected or targets are removed from the built pages. Applied by dc-to-page, dc-to-demo and nda-copy.",
+  "fixes": [
+    [" · synthetic data<", "<"],
+    ["scheduler time per sick day, target<", "scheduler time per sick day<"],
+    ["to the third next new-patient slot, projected<", "to the third next new-patient slot<"],
+    ["to request time off, target<", "to request time off<"]
+  ]
+}

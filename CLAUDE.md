@@ -1,11 +1,11 @@
 # Repo rules for Claude
 
 - Owner: Sergei K., Senior UX/UI Product Designer. Reply in Ukrainian; UI copy, case text and commit messages in English.
-- Purpose: **Case Studio** — a Figma-like workspace for 11 healthcare concept cases, and the place where new projects are designed in code (Claude Design is no longer available). Desktop only.
+- Purpose: **Case Studio** — a Figma-like workspace for 11 healthcare cases, and the place where new projects are designed in code (Claude Design is no longer available). Desktop only.
 - Push straight to `main` (agreed fast mode); GitHub Pages deploys on push: https://kovalchuk-design.github.io/medical-cases/
 - Static HTML/CSS/vanilla ES modules, no build step, no frameworks unless the owner asks. Node scripts in `tools/` run only locally (`npm i` first).
 - Each case in `cases/<slug>/` is self-contained: own tokens, fonts and components. Never share them between cases. `studio/` and `portfolio/` are only the chrome.
-- Honesty: "Concept / self-initiated"; metrics "projected" or from usability tests; synthetic data; no real brands (EHR vendors, insurers, drug trade names).
+- Cases are real client work under NDA (owner's rule, Dec 14 2026, settled): company names and logos are replaced with fictional ones, the results are real outcomes. Never label them concept, self-initiated, synthetic, projected or design targets; the site note is `NDA_NOTE` in `tools/nda-copy.mjs`, label fixes in `tools/copy-fixes.json`. No real brands (EHR vendors, insurers, drug trade names).
 - WCAG 2.2 AA for the chrome and for screens in code.
 - Case content source: Claude Docs doc "Medical Portfolio: 10 Healthcare Product Directions & PRDs" (https://claude.ai/artifact/WZiAAYqweMMGzSEE6YEHdB), one tab per PRD. Case 11 (Rounds) has no PRD.
 - Approved plan: `/root/.claude/plans/unified-watching-fog.md` in the session that wrote it; summary below.
@@ -58,6 +58,17 @@ node tools/dc-to-page.mjs --slug <slug> --src <dir> --runtime <dir>/artifact-typ
   --modules "<m1.dc.html>,<m2.dc.html>,…" [--cover <808x632 artboard>] [--figma <fileKey>] [--desc "…"]
 ```
 It renders each module in headless Chromium with the canvas runtime (imported screens inlined), writes `cases/<slug>/index.html` (modules on full-bleed bands coloured from each module's edges), `case/` (css, images, site.css), `fonts/` and `cover.webp`. Rounds' page was built from a ready `behance.html` instead (assets in `cases/11-rounds/case/`).
+
+## Interactive demos and the floating button
+
+Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`).
+```
+# download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
+node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser
+node tools/add-demo-button.mjs <slug> [demo/]                                                 # or dc-to-page --demo demo/
+node tools/nda-copy.mjs
+```
+The demo is one page: slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
 
 ## Clickable prototype (Rounds)
 

@@ -1,6 +1,6 @@
 # Medical cases — healthcare product design portfolio
 
-Working showcase for 11 concept case studies (US healthcare). Static site, no build step, deployed to GitHub Pages on every push to `main`.
+Working showcase for 11 healthcare case studies (US healthcare). Static site, no build step, deployed to GitHub Pages on every push to `main`.
 
 ## Structure
 
@@ -34,4 +34,4 @@ python3 -m http.server 8000
 ```
 Open http://localhost:8000.
 
-All work is concept / self-initiated with synthetic data. No real patients, payers, EHR vendors or drug brands.
+Client work under NDA: company names and logos are replaced with fictional ones; the results are real. No real patients, payers, EHR vendors or drug brands.

@@ -16,6 +16,7 @@ import http from "node:http";
 import path from "node:path";
 import sharp from "sharp";
 import { FAB_CSS, fabHtml } from "./demo-button.mjs";
+import { NDA_NOTE, copyFixes, applyFixes } from "./nda-copy.mjs";
 import { setGlobalDispatcher, EnvHttpProxyAgent } from "undici";
 const { chromium } = createRequire(import.meta.url)("playwright");
 if (process.env.HTTPS_PROXY || process.env.https_proxy) setGlobalDispatcher(new EnvHttpProxyAgent());
@@ -119,7 +120,7 @@ const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href
 const bands = parts.map((p, i) => `<div class="band"><i class="bl" style="background:${p.left}"></i><i class="br" style="background:${p.right}"></i><div class="wrap"><section aria-label="Module ${i + 1}">${fix(p.data.html)}</section></div></div>`).join("\n");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(title)} · Concept case study</title><meta name="description" content="${esc(desc)}">
+<title>${esc(title)} · Case study</title><meta name="description" content="${esc(desc)}">
 <link rel="stylesheet" href="fonts/fonts.css">
 ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <style>${allStyles}</style>
@@ -130,11 +131,11 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>
-<footer class="site-foot"><p>Concept / self-initiated case study. Synthetic data; all metrics are projected. Product designer: research to prototype · 2026.</p></footer>
+<footer class="site-foot"><p>${NDA_NOTE} Product design: research to prototype · 2026.</p></footer>
 <script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
 </body></html>
 `;
-await writeFile(path.join(OUT, "index.html"), html);
+await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
 await writeFile(path.join(CASE, "site.css"), `html{scroll-behavior:smooth}
 body{margin:0;background:#E9ECE4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -10,6 +10,7 @@
 //        [--bg "#E9ECE4"] [--fonts ../fonts/fonts.css]
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
+import { copyFixes, applyFixes } from "./nda-copy.mjs";
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : null; };
@@ -65,11 +66,14 @@ async function expand(html, depth = 0) {
 }
 
 // ---- crawl slides from --start ----
-const order = [], seen = new Set([start]), queue = [start];
+const order = [], seen = new Set([start]), queue = [start], missingLinks = new Set();
 while (queue.length) {
   const f = queue.shift(); order.push(f);
   const d = await load(f);
-  for (const m of d.body.matchAll(/href="([^"#?]+\.dc\.html)"/g)) if (!seen.has(m[1])) { seen.add(m[1]); queue.push(m[1]); }
+  for (const m of d.body.matchAll(/href="([^"#?]+\.dc\.html)"/g)) if (!seen.has(m[1])) {
+    seen.add(m[1]);
+    if (await exists(path.join(PROJ, m[1]))) queue.push(m[1]); else { missingLinks.add(m[1]); console.warn(`  ! ${f} links to ${m[1]}, which is not in the source; it goes to the start slide`); }
+  }
 }
 // stable, readable hash ids: Main-r2.dc.html → overview, J1-2-r2.dc.html → j1-2
 const idOf = new Map();
@@ -79,6 +83,7 @@ for (const f of order) {
   while ([...idOf.values()].includes(id)) id += "-b";
   idOf.set(f, id);
 }
+for (const f of missingLinks) idOf.set(f, idOf.get(start));
 
 const slides = [];
 for (const [i, f] of order.entries()) {
@@ -115,18 +120,23 @@ for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { cons
 
 // ---- page ----
 const W = slides[0].w, H = slides[0].h;
+for (const s of slides) s.screen = s.w !== W || s.h !== H;   // a single product screen opened from a slide ("Open screen")
 const fixStyle = s => s.replace(/url\((["']?)img\//g, "url($1case/img/");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Interactive demo</title>
-<meta name="description" content="${esc(title)}: click through the main journeys on real screens. Concept, self-initiated, synthetic data.">
+<meta name="description" content="${esc(title)}: click through the main journeys on real screens. Client work under NDA; names and logos are changed, results are real.">
 <link rel="stylesheet" href="${esc(fontsHref)}">
 ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <style>${styles.map(fixStyle).join("\n")}</style>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:${bg}}
-#fit{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
-.slide{position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+.slide{position:absolute;left:0;top:0;overflow:hidden}
+.slide.screen{border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+.demo-back{position:fixed;top:16px;left:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:#161616;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
+.demo-back[hidden]{display:none}
+.demo-back:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
 .slide[hidden]{display:none}
 .demo-close{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#161616;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
 .demo-close:hover{background:#2c2c2c}
@@ -138,18 +148,22 @@ html,body{margin:0;height:100%;overflow:hidden;background:${bg}}
 </style>
 </head><body>
 <a class="demo-close" href="../" aria-label="Close demo and go back to the ${esc(title)} case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close demo</a>
+<button class="demo-back" id="back" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the journey</button>
 <main id="fit" aria-label="${esc(title)} interactive demo">
-${slides.map(s => `<section class="slide" id="${s.id}" data-title="${esc(s.title)}" aria-label="${esc(s.title)}" hidden>${s.html}</section>`).join("\n")}
+${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id}" data-title="${esc(s.title)}" data-w="${s.w}" data-h="${s.h}" style="width:${s.w}px;height:${s.h}px" aria-label="${esc(s.title)}" hidden>${s.html}</section>`).join("\n")}
 </main>
 <p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 (function () {
   var fit = document.getElementById("fit"), live = document.getElementById("live"), hint = document.getElementById("hint");
-  var slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, cur = null, t;
+  var back = document.getElementById("back"), slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, cur = null, t, moved = false;
   function scale() {
-    var s = Math.min(innerWidth / ${W}, innerHeight / ${H});
-    fit.style.transform = "translate(" + (innerWidth - ${W} * s) / 2 + "px," + (innerHeight - ${H} * s) / 2 + "px) scale(" + s + ")";
+    if (!cur) return;
+    var w = +cur.dataset.w, h = +cur.dataset.h, pad = cur.classList.contains("screen") ? 88 : 0;
+    var s = Math.min(innerWidth / w, (innerHeight - pad * 2) / h, cur.classList.contains("screen") ? 1.25 : 99);
+    fit.style.width = w + "px"; fit.style.height = h + "px";
+    fit.style.transform = "translate(" + (innerWidth - w * s) / 2 + "px," + (innerHeight - h * s) / 2 + "px) scale(" + s + ")";
   }
   function show() {
     var id = decodeURIComponent(location.hash.slice(1)) || first;
@@ -157,7 +171,7 @@ ${slides.map(s => `<section class="slide" id="${s.id}" data-title="${esc(s.title
     if (!el || !el.classList.contains("slide")) el = document.getElementById(first);
     if (cur === el) return;
     if (cur) cur.hidden = true;
-    el.hidden = false; cur = el;
+    el.hidden = false; cur = el; back.hidden = !el.classList.contains("screen"); scale();
     document.title = el.dataset.title + " · ${esc(title).replace(/"/g, '\\"')} demo";
     live.textContent = el.dataset.title;
   }
@@ -174,15 +188,16 @@ ${slides.map(s => `<section class="slide" id="${s.id}" data-title="${esc(s.title
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\\b/i); }
-    else if (e.key === "ArrowLeft") { e.preventDefault(); go(/^back\\b/i); }
-    else if (e.key === "Escape") location.href = "../";
+    else if (e.key === "ArrowLeft") { e.preventDefault(); if (cur.classList.contains("screen")) back.click(); else go(/^back\\b/i); }
+    else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else location.href = "../"; }
   });
-  addEventListener("resize", scale); addEventListener("hashchange", show);
-  scale(); show(); setTimeout(flash, 600);
+  back.addEventListener("click", function () { if (moved) history.back(); else location.hash = first; });
+  addEventListener("resize", scale); addEventListener("hashchange", function () { moved = true; show(); });
+  show(); setTimeout(flash, 600);
 })();
 </script>
 </body></html>
 `;
-await writeFile(path.join(OUT, "index.html"), html);
+await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
 const dead = slides.reduce((n, s) => n + (s.html.match(/href="#"/g) || []).length, 0);
 console.log(`✓ ${slug} demo: ${slides.length} slides (${slides.map(s => s.id).join(", ")}), ${cssLinks.length} css, ${imgRefs.size} images, ${(html.length / 1024).toFixed(0)} KB, ${dead} inert screen links`);
