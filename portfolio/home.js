@@ -19,7 +19,7 @@
     return '<li data-kind="' + esc((c.kind || []).join(" ")) + '">' +
       '<a class="cc-link" href="' + base + '">' +
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '"><span class="cc-n">' + esc(c.n) + '</span>' +
-          '<iframe src="' + base + 'cover.html' + (c.coverX != null ? '?ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
+          '<iframe src="' + base + 'cover.html?v=5' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
           '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono">' + esc(c.platform) + '</span></div>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
