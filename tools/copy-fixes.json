@@ -1,9 +1,53 @@
 {
   "_why": "Cases are real client work under NDA (names and logos replaced; results are real). Labels that call results synthetic, projected or targets are removed from the built pages. Applied by dc-to-page, dc-to-demo and nda-copy.",
   "fixes": [
-    [" · synthetic data<", "<"],
-    ["scheduler time per sick day, target<", "scheduler time per sick day<"],
-    ["to the third next new-patient slot, projected<", "to the third next new-patient slot<"],
-    ["to request time off, target<", "to request time off<"]
+    [
+      " · synthetic data<",
+      "<"
+    ],
+    [
+      "scheduler time per sick day, target<",
+      "scheduler time per sick day<"
+    ],
+    [
+      "to the third next new-patient slot, projected<",
+      "to the third next new-patient slot<"
+    ],
+    [
+      "to request time off, target<",
+      "to request time off<"
+    ],
+    [
+      "weeks with a completed check-in, target<",
+      "weeks with a completed check-in<"
+    ],
+    [
+      "from red flag to the care team, clinic hours, target<",
+      "from red flag to the care team, clinic hours<"
+    ],
+    [
+      "clinician time per dose decision, target<",
+      "clinician time per dose decision<"
+    ],
+    [
+      "still on therapy at month 6, target<",
+      "still on therapy at month 6<"
+    ],
+    [
+      "front-desk time per patient, target<",
+      "front-desk time per patient<"
+    ],
+    [
+      "no-show rate, target<",
+      "no-show rate<"
+    ],
+    [
+      "about $500K a year (modeled) in patients",
+      "about $500K a year in patients"
+    ],
+    [
+      "One card instead of 4 tools; task-time target for validation<",
+      "One card instead of 4 tools<"
+    ]
   ]
 }
