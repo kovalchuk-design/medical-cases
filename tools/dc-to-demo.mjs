@@ -1,0 +1,186 @@
+#!/usr/bin/env node
+// Design-canvas journey slides (*.dc.html, e.g. Main + J1-1 … J3-4, 1920×1080) → one static clickable demo page.
+//   cases/<slug>/demo/index.html   every slide reachable from --start, links between slides become #hash links
+//   cases/<slug>/demo/case/        css + images the slides use
+// No browser needed: the slides and screens are static DC files (renderVals returns {}), so <dc-import> is inlined
+// here by reading the imported file. Element ids are prefixed per slide so SVG refs never point into a hidden slide.
+//
+// Usage:
+//   node tools/dc-to-demo.mjs --slug 01-rosterline --src <dir with project/> --start Main-r2.dc.html --title Rosterline
+//        [--bg "#E9ECE4"] [--fonts ../fonts/fonts.css]
+import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
+import path from "node:path";
+
+const args = process.argv.slice(2);
+const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : null; };
+const slug = opt("slug"), src = path.resolve(opt("src") || ""), start = opt("start"), title = opt("title") || slug;
+const bg = opt("bg") || "#E9ECE4", fontsHref = opt("fonts") || "../fonts/fonts.css";
+if (!slug || !opt("src") || !start) { console.error("see header for usage"); process.exit(1); }
+const PROJ = path.join(src, "project");
+const OUT = path.resolve("cases", slug, "demo"), ASSETS = path.join(OUT, "case");
+const exists = p => access(p).then(() => true, () => false);
+const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/"/g, "&quot;");
+
+// ---- parse one DC file ----
+const cache = new Map();
+async function load(file) {
+  if (cache.has(file)) return cache.get(file);
+  const raw = await readFile(path.join(PROJ, file), "utf8");
+  const head = raw.slice(0, raw.indexOf("<body"));
+  const titleM = head.match(/<title>([\s\S]*?)<\/title>/);
+  const links = [...raw.matchAll(/<link[^>]*rel="stylesheet"[^>]*href="([^"]+)"/g)].map(m => m[1].replace(/&amp;/g, "&"));
+  const xdc = raw.match(/<x-dc>([\s\S]*?)<\/x-dc>/);
+  if (!xdc) throw new Error("no <x-dc> in " + file);
+  let body = xdc[1];
+  const helmet = body.match(/<helmet>([\s\S]*?)<\/helmet>/);
+  const styles = helmet ? [...helmet[1].matchAll(/<style>([\s\S]*?)<\/style>/g)].map(m => m[1]) : [];
+  body = body.replace(/<helmet>[\s\S]*?<\/helmet>/, "").trim();
+  const props = raw.match(/data-props='([^']*)'/);
+  let size = null; try { const p = JSON.parse(props[1]).$preview; size = [p.width, p.height]; } catch {}
+  const logic = raw.match(/<script type="text\/x-dc"[^>]*>([\s\S]*?)<\/script>/);
+  if (logic && !/renderVals\(\)\s*\{\s*return\s*\{\s*\}\s*;?\s*\}/.test(logic[1])) console.warn("  ! " + file + " has logic; rendered as static markup");
+  const d = { file, title: titleM ? titleM[1].trim() : file, links, styles, body, size };
+  cache.set(file, d); return d;
+}
+
+// ---- inline <dc-import> recursively ----
+const cssFiles = new Set(), gfonts = new Set(), styleSeen = new Set(), styles = [];
+function collect(d) {
+  for (const l of d.links) { if (/^https:\/\/fonts\.googleapis\.com/.test(l)) gfonts.add(l); else if (!/^https?:/.test(l)) cssFiles.add(l); }
+  for (const s of d.styles) { const t = s.trim(); if (t && t !== "body{margin:0}" && !styleSeen.has(t)) { styleSeen.add(t); styles.push(t); } }
+}
+async function expand(html, depth = 0) {
+  if (depth > 6) throw new Error("dc-import nesting too deep");
+  const re = /<dc-import\b([^>]*)>(?:\s*<\/dc-import>)?/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(html))) {
+    out += html.slice(last, m.index); last = re.lastIndex;
+    const name = (m[1].match(/name="([^"]+)"/) || [])[1];
+    const hint = (m[1].match(/hint-size="([^"]+)"/) || [])[1];
+    const d = await load(name + ".dc.html"); collect(d);
+    const [w, h] = (hint || "").split(",").map(s => s.trim());
+    out += `<div class="dc-imp" style="position:relative;${w ? `width:${w};` : ""}${h ? `height:${h};` : ""}">${await expand(d.body, depth + 1)}</div>`;
+  }
+  return out + html.slice(last);
+}
+
+// ---- crawl slides from --start ----
+const order = [], seen = new Set([start]), queue = [start];
+while (queue.length) {
+  const f = queue.shift(); order.push(f);
+  const d = await load(f);
+  for (const m of d.body.matchAll(/href="([^"#?]+\.dc\.html)"/g)) if (!seen.has(m[1])) { seen.add(m[1]); queue.push(m[1]); }
+}
+// stable, readable hash ids: Main-r2.dc.html → overview, J1-2-r2.dc.html → j1-2
+const idOf = new Map();
+for (const f of order) {
+  let id = f.replace(/\.dc\.html$/, "").replace(/-(r|v)\d+$/, "").toLowerCase().replace(/[^a-z0-9-]+/g, "-");
+  if (id === "main") id = "overview";
+  while ([...idOf.values()].includes(id)) id += "-b";
+  idOf.set(f, id);
+}
+
+const slides = [];
+for (const [i, f] of order.entries()) {
+  const d = await load(f); collect(d);
+  let html = await expand(d.body);
+  // prefix element ids (and every reference to them) per slide
+  const p = `s${i}-`;
+  const ids = new Set([...html.matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
+  if (ids.size) {
+    html = html.replace(/\sid="([^"]+)"/g, (_, v) => ` id="${p}${v}"`)
+      .replace(/url\(#([^)]+)\)/g, (s, v) => ids.has(v) ? `url(#${p}${v})` : s)
+      .replace(/((?:xlink:)?href)="#([^"]+)"/g, (s, a, v) => ids.has(v) ? `${a}="#${p}${v}"` : s)
+      .replace(/(aria-(?:labelledby|describedby|controls)|for)="([^"]+)"/g, (s, a, v) => `${a}="${v.split(/\s+/).map(x => ids.has(x) ? p + x : x).join(" ")}"`);
+  }
+  html = html.replace(/href="([^"#?]+\.dc\.html)"/g, (_, t) => `href="#${idOf.get(t) || ""}"`);
+  html = html.replace(/(src|href)="img\//g, '$1="case/img/').replace(/url\((["']?)img\//g, "url($1case/img/");
+  const [w, h] = d.size || [1920, 1080];
+  slides.push({ id: idOf.get(f), title: d.title, html, w, h });
+}
+
+// ---- assets ----
+await mkdir(ASSETS, { recursive: true });
+const cssLinks = [];
+for (const c of cssFiles) { await copyFile(path.join(PROJ, c), path.join(ASSETS, path.basename(c))); cssLinks.push("case/" + path.basename(c)); }
+const imgRefs = new Set();
+for (const s of [...slides.map(s => s.html), ...styles]) for (const m of s.matchAll(/case\/(img\/[\w./-]+\.(?:jpg|jpeg|png|webp|svg|gif))/g)) imgRefs.add(m[1]);
+for (const c of cssFiles) for (const m of (await readFile(path.join(PROJ, c), "utf8")).matchAll(/url\(["']?(img\/[\w./-]+)["']?\)/g)) imgRefs.add(m[1]);
+for (const r of imgRefs) { const s = path.join(PROJ, r), d = path.join(ASSETS, r); await mkdir(path.dirname(d), { recursive: true }); if (await exists(s)) await copyFile(s, d); else console.warn("  missing image", r); }
+// fonts: the case page already ships the families as local files; check every family the slides ask for is there
+const fontsCss = await readFile(path.resolve(OUT, fontsHref), "utf8").catch(() => "");
+for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { const name = decodeURIComponent(fam[1].replace(/\+/g, " ")); if (!fontsCss.includes(`'${name}'`)) console.warn(`  ! font ${name} is not in ${fontsHref}; run dc-to-page or fetch-fonts for it`); }
+
+// ---- page ----
+const W = slides[0].w, H = slides[0].h;
+const fixStyle = s => s.replace(/url\((["']?)img\//g, "url($1case/img/");
+const html = `<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)} · Interactive demo</title>
+<meta name="description" content="${esc(title)}: click through the main journeys on real screens. Concept, self-initiated, synthetic data.">
+<link rel="stylesheet" href="${esc(fontsHref)}">
+${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
+<style>${styles.map(fixStyle).join("\n")}</style>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:${bg}}
+#fit{position:absolute;left:0;top:0;width:${W}px;height:${H}px;transform-origin:0 0}
+.slide{position:absolute;left:0;top:0;width:${W}px;height:${H}px;overflow:hidden}
+.slide[hidden]{display:none}
+.demo-close{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#161616;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+.demo-close:hover{background:#2c2c2c}
+.demo-close:focus-visible,.slide a:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
+.demo-hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;margin:0;padding:6px 12px;border-radius:999px;background:rgba(22,22,22,.72);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
+.demo-hint.on{opacity:1}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.demo-hint{transition:none}}
+</style>
+</head><body>
+<a class="demo-close" href="../" aria-label="Close demo and go back to the ${esc(title)} case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close demo</a>
+<main id="fit" aria-label="${esc(title)} interactive demo">
+${slides.map(s => `<section class="slide" id="${s.id}" data-title="${esc(s.title)}" aria-label="${esc(s.title)}" hidden>${s.html}</section>`).join("\n")}
+</main>
+<p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+(function () {
+  var fit = document.getElementById("fit"), live = document.getElementById("live"), hint = document.getElementById("hint");
+  var slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, cur = null, t;
+  function scale() {
+    var s = Math.min(innerWidth / ${W}, innerHeight / ${H});
+    fit.style.transform = "translate(" + (innerWidth - ${W} * s) / 2 + "px," + (innerHeight - ${H} * s) / 2 + "px) scale(" + s + ")";
+  }
+  function show() {
+    var id = decodeURIComponent(location.hash.slice(1)) || first;
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains("slide")) el = document.getElementById(first);
+    if (cur === el) return;
+    if (cur) cur.hidden = true;
+    el.hidden = false; cur = el;
+    document.title = el.dataset.title + " · ${esc(title).replace(/"/g, '\\"')} demo";
+    live.textContent = el.dataset.title;
+  }
+  function flash() { hint.classList.add("on"); clearTimeout(t); t = setTimeout(function () { hint.classList.remove("on"); }, 2600); }
+  function go(re) {
+    var a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { return re.test(x.textContent.trim()) && x.getAttribute("href").length > 1; })[0];
+    if (a) location.hash = a.getAttribute("href"); else flash();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (a && a.getAttribute("href") === "#") { e.preventDefault(); flash(); return; }   // screen controls that lead nowhere
+    if (!a && e.target.closest(".slide")) flash();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\\b/i); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); go(/^back\\b/i); }
+    else if (e.key === "Escape") location.href = "../";
+  });
+  addEventListener("resize", scale); addEventListener("hashchange", show);
+  scale(); show(); setTimeout(flash, 600);
+})();
+</script>
+</body></html>
+`;
+await writeFile(path.join(OUT, "index.html"), html);
+const dead = slides.reduce((n, s) => n + (s.html.match(/href="#"/g) || []).length, 0);
+console.log(`✓ ${slug} demo: ${slides.length} slides (${slides.map(s => s.id).join(", ")}), ${cssLinks.length} css, ${imgRefs.size} images, ${(html.length / 1024).toFixed(0)} KB, ${dead} inert screen links`);
