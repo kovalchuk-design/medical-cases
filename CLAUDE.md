@@ -68,13 +68,13 @@ node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --ti
 node tools/add-demo-button.mjs <slug> [demo/]                                                 # or dc-to-page --demo demo/
 node tools/nda-copy.mjs
 ```
-The demo is one page: slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
+The demo is one page: nested links inside card previews are rewritten to spans (`denest` in `tools/dc-render.mjs`), → from the overview starts the first journey, phones in portrait get a "turn sideways" hint. slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
 
 ## Home page (index.html)
 
 - Portfolio intro built from the owner's CV (https://kovalchuk-design.github.io/): hero, proof bento (RxLogix, Carnival), horizontal case gallery, 4 regulated-AI rules, experience, contact, floating "Get in touch". Chrome only: `portfolio/home.css`, `portfolio/home.js`, fonts in `portfolio/fonts/` (Instrument Sans, Geist Mono). `portfolio/shell.css` is still used by the stub pages of planned cases.
 - Gallery shows cases with `status: "ready"` and a `metric` in `portfolio/cases.js` (`kind` drives the filter: patient · clinician · ops · ai; `demo` is the demo path; `coverX: 0` keeps the cover's left edge). Planned cases go into the "In progress" card.
-- Covers are live HTML, no images: `node tools/make-cover.mjs <slug> …` writes `cases/<slug>/cover.html` from the first module of the case page; re-run it after rebuilding a case page. Bump the `?v=` on the assets in `index.html` and on `cover.html` in `home.js` after a change, so browsers do not show the old one.
+- Covers are live HTML, no images: `node tools/make-cover.mjs <slug> …` writes `cases/<slug>/cover.html` from the first module of the case page; re-run it after rebuilding a case page. Bump the `?v=` on the assets in `index.html` and on `cover.html` in `home.js` after a change, so browsers do not show the old one. Same for `case/site.css?v=` in case pages and in `tools/dc-to-case.mjs` / `dc-to-page.mjs`.
 - Deploy: if the Pages run fails with "Fetching artifact metadata failed", start a fresh run (`gh api -X POST repos/kovalchuk-design/medical-cases/actions/workflows/pages.yml/dispatches -f ref=main`); re-running the failed job fails again with duplicate artifacts.
 
 ## Clickable prototype (Rounds)
