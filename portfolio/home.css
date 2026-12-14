@@ -188,9 +188,9 @@ ul, ol { padding: 0; list-style: none; }
 .lk:hover .mono { color: #A3A7AF; }
 .lk b { font-weight: 500; font-size: clamp(18px, 1.5vw, 26px); letter-spacing: -.02em; display: flex; justify-content: space-between; gap: 12px; align-items: center; overflow-wrap: anywhere; }
 
-footer.foot { padding: 16px 0; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 13px; line-height: 1.4; }
+footer.foot { padding: 14px 0; border-top: 1px solid var(--line); color: var(--ink-3); font-size: 12px; line-height: 1.4; }
 footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-@media (max-width: 860px) { main { padding-bottom: 72px; } footer.foot { padding: 12px 0; font-size: 12px; } footer.foot .fc { display: none; } }
+@media (max-width: 860px) { main { padding-bottom: 72px; } footer.foot { padding: 10px 0; font-size: 11px; } footer.foot p { white-space: normal; } }
 
 /* floating contact */
 .fab { position: fixed; z-index: 50; right: clamp(16px, 2vw, 32px); bottom: clamp(16px, 2vw, 32px); display: inline-flex; align-items: center; gap: 10px; min-height: 56px; padding: 0 22px 0 18px; border-radius: 99px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 500; box-shadow: 0 12px 32px -8px #11121466; transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s; }
