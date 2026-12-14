@@ -10,7 +10,7 @@ export const FAB_CSS = `/* demo-fab */
 .demo-fab:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
 .demo-fab-i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#161616}
 .demo-fab-i svg{margin-left:2px}
-.site-foot{padding-bottom:104px}
+
 @media print{.demo-fab{display:none}}
 /* /demo-fab */
 `;

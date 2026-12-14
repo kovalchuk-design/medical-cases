@@ -11,7 +11,7 @@ import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
 import { dcRenderer, assetize, esc } from "./dc-render.mjs";
 import { FAB_CSS, fabHtml } from "./demo-button.mjs";
-import { NDA_NOTE, copyFixes, applyFixes } from "./nda-copy.mjs";
+import { NDA_NOTE, FOOTER_LINE, SLIM_FOOT_CSS, copyFixes, applyFixes } from "./nda-copy.mjs";
 
 const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : null; };
@@ -60,7 +60,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>
-<footer class="site-foot"><p>${NDA_NOTE} Product design: research to prototype · 2026.</p></footer>
+<footer class="site-foot"><p>${FOOTER_LINE}</p></footer>
 <script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
 </body></html>
 `;
@@ -82,5 +82,6 @@ header.site nav{display:flex;gap:4px;flex-wrap:wrap}
 header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
 .site-foot{background:#161616;color:#C9D0CA;padding:40px 24px;text-align:center;font:400 14px/1.5 system-ui,sans-serif}
 .site-foot p{margin:0 auto;max-width:760px}
+${SLIM_FOOT_CSS}
 ` + (demo ? FAB_CSS : ""));
 console.log(`✓ ${slug}: ${parts.length} modules, ${refs.size} images, ${(html.length / 1024).toFixed(0)} KB`);

@@ -3,14 +3,17 @@
 //   node tools/nda-copy.mjs            (all cases)
 import { readFile, writeFile, readdir, access } from "node:fs/promises";
 import path from "node:path";
-export const NDA_NOTE = "Client work under NDA: company names and logos are replaced with fictional ones. The results shown are real outcomes from the project.";
+export const NDA_NOTE = "Client work under NDA · names and logos changed, results are real";
+// One footer line for every page of the site (home, case pages)
+export const FOOTER_LINE = `© 2026 Serhii Kovalchuk · ${NDA_NOTE}`;
+export const SLIM_FOOT_CSS = "/* slim-foot */.site-foot{padding:14px 24px;font:400 12px/1.4 system-ui,-apple-system,sans-serif;text-align:left;letter-spacing:.01em}.site-foot p{max-width:none;margin:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}@media (max-width:1100px){.site-foot{padding-bottom:88px}.site-foot p{white-space:normal}}";
 export async function copyFixes() { return JSON.parse(await readFile(new URL("./copy-fixes.json", import.meta.url), "utf8")).fixes; }
 export function applyFixes(html, fixes) { for (const [a, b] of fixes) html = html.split(a).join(b); return html; }
 export function ndaPage(html) {
   return html
     .replace(/<title>([^<]*?) · Concept case study<\/title>/, "<title>$1 · Case study</title>")
     .replace(/(<meta name="description" content="[^"]*?)\s*Concept,? self-initiated[^"]*?"/, '$1"')
-    .replace(/<footer class="site-foot"><p>[\s\S]*?<\/p><\/footer>/, `<footer class="site-foot"><p>${NDA_NOTE} Product design: research to prototype · 2026.</p></footer>`);
+    .replace(/<footer class="site-foot"><p>[\s\S]*?<\/p><\/footer>/, `<footer class="site-foot"><p>${FOOTER_LINE}</p></footer>`);
 }
 if (import.meta.url === `file://${process.argv[1]}`) {
   const fixes = await copyFixes();
