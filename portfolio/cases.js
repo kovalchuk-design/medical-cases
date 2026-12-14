@@ -28,7 +28,7 @@ window.CASES = [
   },
   {
     n: "03", slug: "03-visitready", title: "VisitReady",
-    kind: ["patient"], metric: { v: "8 → 1 min", l: "at the front desk per patient" }, demo: "demo/",
+    coverX: 0, kind: ["patient"], metric: { v: "8 → 1 min", l: "at the front desk per patient" }, demo: "demo/",
     tagline: "Check in from the couch, not the waiting room.",
     tags: ["Patient app", "Digital check-in", "Telehealth"],
     platform: "iOS · Android · mobile web", status: "ready",

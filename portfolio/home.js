@@ -19,14 +19,14 @@
     return '<li data-kind="' + esc((c.kind || []).join(" ")) + '">' +
       '<a class="cc-link" href="' + base + '">' +
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '"><span class="cc-n">' + esc(c.n) + '</span>' +
-          '<iframe src="' + base + 'cover.html" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
+          '<iframe src="' + base + 'cover.html' + (c.coverX != null ? '?ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
           '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono">' + esc(c.platform) + '</span></div>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
           '<p class="cc-metric"><b>' + esc(c.metric.v) + '</b><span>' + esc(c.metric.l) + '</span></p>' +
         '</div></a>' +
-      '<div class="cc-foot"><ul class="cc-tags" aria-label="Tags">' + c.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul>' +
-        '<a class="cc-demo" href="' + base + esc(c.demo || "demo/") + '" aria-label="Open the ' + esc(c.title) + ' interactive demo"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>Demo</a></div>' +
+      '<div class="cc-foot"><ul class="cc-tags" aria-label="Tags">' + c.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>' +
+        '<a class="cc-demo" href="' + base + esc(c.demo || "demo/") + '" aria-label="Open the ' + esc(c.title) + ' interactive demo"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>Demo</a>' +
     '</li>';
   });
   if (later.length) {
