@@ -3,64 +3,188 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Healthcare Product Design · Sergei K.</title>
-  <meta name="description" content="11 concept case studies in US healthcare product design: patient apps, clinician tools, healthcare SaaS and AI.">
-  <link rel="stylesheet" href="portfolio/shell.css">
+  <title>Serhii Kovalchuk · Healthcare Product Designer</title>
+  <meta name="description" content="Healthcare product design for regulated, data-heavy software: clinician tools, patient apps, care operations and accountable AI. Six case studies, each with an interactive demo.">
+  <link rel="preload" href="portfolio/fonts/InstrumentSans-400-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="portfolio/home.css">
+  <script>document.documentElement.classList.add("js")</script>
 </head>
-<body class="shell">
-  <a class="shell-skip" href="#cases">Skip to cases</a>
-  <header class="shell-head shell-wrap">
-    <p class="shell-over">Sergei K. · Senior UX/UI Product Designer</p>
-    <h1 class="shell-title">Healthcare product design</h1>
-    <p class="shell-lead">11 concept case studies for US healthcare — patient apps, clinician tools, healthcare SaaS and AI. Each case has its own design system. All cases are concept / self-initiated and use synthetic data.</p>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top" id="top">
+    <div class="wrap">
+      <a class="brand" href="#main" aria-label="Serhii Kovalchuk, back to top"><span class="brand-mk" aria-hidden="true">SK</span><span class="brand-name">Serhii Kovalchuk</span></a>
+      <nav class="nav" aria-label="Sections">
+        <a href="#cases">Cases</a>
+        <a href="#approach">AI approach</a>
+        <a href="#experience">Experience</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <a class="status" href="#contact"><span class="dot" aria-hidden="true"></span>Open to work<span class="long">&nbsp;· US &amp; EU remote</span></a>
+    </div>
   </header>
 
-  <main class="shell-wrap" id="cases">
-    <div class="shell-filters" role="group" aria-label="Filter cases by status">
-      <button class="shell-filter" type="button" data-filter="all" aria-pressed="true">All <span data-count="all"></span></button>
-      <button class="shell-filter" type="button" data-filter="ready" aria-pressed="false">Ready <span data-count="ready"></span></button>
-      <button class="shell-filter" type="button" data-filter="wip" aria-pressed="false">In progress <span data-count="wip"></span></button>
-      <button class="shell-filter" type="button" data-filter="planned" aria-pressed="false">Planned <span data-count="planned"></span></button>
-    </div>
-    <ul class="shell-grid" id="grid"></ul>
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <p class="hero-meta mono rv">
+        <span>Senior Product Designer · 10+ years</span>
+        <span>Healthcare · Pharma · Regulated SaaS</span>
+        <span>Rivne, Ukraine · EET</span>
+      </p>
+      <h1 id="hero-title" class="rv" style="--d:.08s">Healthcare product design <span class="pulse" aria-hidden="true"><svg viewBox="0 0 120 40"><path d="M2 22h30l6-12 8 24 7-30 7 30 6-12h52"/></svg></span> for software where <em>a&nbsp;wrong click</em> is&nbsp;expensive.</h1>
+      <div class="hero-foot rv" style="--d:.16s">
+        <p class="hero-lead">Clinician tools, patient apps and care operations, plus AI that has to stand up to a compliance review. I start from the workflow, take out the steps that shouldn’t exist, and hand over <b>a working prototype</b>, not just screens.</p>
+        <div class="cta">
+          <a class="btn btn-dark" href="#cases">See the cases <span class="ar" aria-hidden="true">↓</span></a>
+          <a class="btn btn-line" href="mailto:sergeikovalchuck@gmail.com">Email me</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="proof wrap" aria-label="Results">
+      <div class="bento">
+        <article class="tile t-a rv">
+          <span class="grid-bg" aria-hidden="true"></span>
+          <div class="ft mono"><span>RxLogix · 2025</span><span>Pharmacovigilance</span></div>
+          <p class="big">−58%</p>
+          <h3>Clinical workflow steps</h3>
+          <p class="from"><s>12 steps</s> → 5 steps</p>
+          <p class="note">Seven of the twelve steps existed because of legacy system logic, not clinical or regulatory need. Compliance mandated five.</p>
+        </article>
+        <article class="tile t-b rv" style="--d:.06s">
+          <p class="big">~80%</p>
+          <h3>Report fields pre-filled by AI</h3>
+          <p class="from"><s>100% manual</s> → ~80% auto-filled</p>
+          <p class="ft mono"><span>RxLogix · 2025 · Estimated</span></p>
+        </article>
+        <article class="tile t-c rv" style="--d:.12s">
+          <p class="big">−50%</p>
+          <h3>Passenger boarding time</h3>
+          <p class="from"><s>2 min 40 s</s> → 1 min 20 s</p>
+          <p class="ft mono"><span>Carnival · 2023</span></p>
+        </article>
+        <article class="tile t-d rv" style="--d:.06s">
+          <p class="big">−43%</p>
+          <h3>Restaurant ordering steps</h3>
+          <p class="from"><s>7 steps</s> → 4 steps</p>
+          <p class="ft mono"><span>Carnival · 2023</span></p>
+        </article>
+        <a class="tile t-e rv" style="--d:.12s" href="#cases">
+          <p class="big">6</p>
+          <h3>Healthcare cases, each with an interactive demo</h3>
+          <p class="ft mono"><span>Open the cases</span><svg class="arw" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></p>
+        </a>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="cases" aria-labelledby="cases-title">
+      <div class="sec-head">
+        <div class="rv">
+          <p class="label mono">01 · Healthcare cases</p>
+          <h2 id="cases-title">Six products, each with a working demo</h2>
+          <p>Research to prototype for clinicians, patients and care teams. Every case opens as a full page, with the clickable flows one tap away.</p>
+        </div>
+        <div class="ctrl rv" style="--d:.08s">
+          <div class="chips" role="group" aria-label="Filter cases by product type" id="chips"></div>
+          <div class="arrows">
+            <button class="arrow" type="button" id="prev" aria-label="Previous cases" aria-controls="track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 6 9 12l6 6"/></svg></button>
+            <button class="arrow" type="button" id="next" aria-label="Next cases" aria-controls="track"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="track-wrap rv" style="--d:.12s">
+        <ul class="track" id="track" aria-label="Case studies"></ul>
+        <div class="progress" aria-hidden="true"><i id="bar"></i></div>
+        <p class="sr" aria-live="polite" id="live"></p>
+      </div>
+    </section>
+
+    <section class="sec ai" id="approach" aria-labelledby="ai-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="rv">
+            <p class="label mono">02 · AI, accountable</p>
+            <h2 id="ai-title">Designing for AI that has to pass a compliance review</h2>
+          </div>
+          <p class="rv" style="--d:.08s">In healthcare an AI answer is only useful if a person can check it, overrule it and explain it later. These four rules run through every case here.</p>
+        </div>
+        <div class="ai-grid">
+          <article class="pr rv">
+            <span class="k">01</span>
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="22" cy="22" r="17"/><path d="M22 5a17 17 0 0 1 15.6 23.8" stroke-width="5" stroke-linecap="round"/></svg>
+            <h3>Confidence decides the route</h3>
+            <p>A threshold decides what fills in by itself and what a person sees first, so review time goes to the uncertain values.</p>
+          </article>
+          <article class="pr rv" style="--d:.06s">
+            <span class="k">02</span>
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="8" width="16" height="12" rx="3"/><rect x="24" y="24" width="16" height="12" rx="3"/><path d="M12 20v6a4 4 0 0 0 4 4h8"/></svg>
+            <h3>Every value links to its source</h3>
+            <p>Each AI-recognized value points back to the exact line it came from, so a reviewer can verify it instead of trusting it.</p>
+          </article>
+          <article class="pr rv" style="--d:.12s">
+            <span class="k">03</span>
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M8 30 22 16l8 8 8-8"/><path d="M8 14h10M8 14v10" stroke-linecap="round"/></svg>
+            <h3>Overriding is a first-class path</h3>
+            <p>The moment a person disagrees with the model is designed as carefully as the happy path, with one clear way back.</p>
+          </article>
+          <article class="pr rv" style="--d:.18s">
+            <span class="k">04</span>
+            <svg viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 6h14l8 8v24H12z"/><path d="M26 6v8h8M17 22h12M17 28h12M17 34h7"/></svg>
+            <h3>Decisions leave a trail</h3>
+            <p>What the system decided, and why, shows in the interface, not in a log file, so it survives an audit.</p>
+          </article>
+        </div>
+        <div class="ai-foot">
+          <p class="ai-quote rv">AI speeds up the draft. <em>I own what ships.</em></p>
+          <ul class="ai-steps rv" style="--d:.08s" aria-label="Where AI is in my process">
+            <li>Research synthesis</li><li>IA options</li><li>Workflow wireframes</li><li>Specs engineering reads</li><li>Test cases before handoff</li><li>Brief to working prototype in days</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec wrap" id="experience" aria-labelledby="xp-title">
+      <div class="sec-head">
+        <div class="rv">
+          <p class="label mono">03 · Experience</p>
+          <h2 id="xp-title">Ten-plus years of interfaces that can’t afford ambiguity</h2>
+        </div>
+      </div>
+      <ol class="xp">
+        <li class="rv"><span class="co">RxLogix</span><span class="dom">Pharmacovigilance &amp; medical data · B2B SaaS</span><span class="what">Clinical workflows and data dashboards. Interaction logic defined with medical staff before design, edge cases documented so engineering doesn’t guess.</span><span class="yr mono">2025 – now</span></li>
+        <li class="rv"><span class="co">NewDay</span><span class="dom">Fintech · KYC</span><span class="what">Identity verification and onboarding flows rebuilt to stop losing people mid-way, from client discovery to usability testing.</span><span class="yr mono">2023 – 2025</span></li>
+        <li class="rv"><span class="co">Carnival</span><span class="dom">Hospitality · multi-device</span><span class="what">One product family across 65-inch displays, tablets and phones, for passengers and crew, on a shared design system.</span><span class="yr mono">2022 – 2023</span></li>
+        <li class="rv"><span class="co">Agencies</span><span class="dom">UK &amp; Ukraine</span><span class="what">HelloClicks, The Yard Design, Silk Design and freelance work: the years that built the method of research first, then removal, then documentation.</span><span class="yr mono">2012 – 2022</span></li>
+      </ol>
+      <div class="xp-foot rv">
+        <p>Full experience, capabilities and earlier work are in my CV.</p>
+        <a class="btn btn-line" href="https://kovalchuk-design.github.io/">Open the full CV <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="contact wrap" id="contact" aria-labelledby="contact-title">
+      <p class="label mono rv">04 · Contact</p>
+      <h2 id="contact-title" class="rv" style="--d:.06s">Have a hard <em>healthcare</em> interface problem?</h2>
+      <p class="contact-lead rv" style="--d:.12s">Open to senior product design roles and contract work with US and EU teams. Remote, from Rivne, Ukraine (EET), with 6–7 hours of overlap with US business hours and a full day with Europe.</p>
+      <div class="links">
+        <a class="lk rv" href="mailto:sergeikovalchuck@gmail.com"><span class="mono">Email</span><b>sergeikovalchuck@gmail.com <span aria-hidden="true">↗</span></b></a>
+        <a class="lk rv" style="--d:.06s" href="https://www.linkedin.com/in/sergii-kovalchuck-014049168/" rel="noopener"><span class="mono">LinkedIn</span><b>in/sergii-kovalchuck <span aria-hidden="true">↗</span></b></a>
+        <a class="lk rv" style="--d:.12s" href="https://telegram.me/serhii_kovalchuck" rel="noopener"><span class="mono">Telegram</span><b>@serhii_kovalchuck <span aria-hidden="true">↗</span></b></a>
+      </div>
+    </section>
   </main>
 
-  <footer class="shell-foot shell-wrap">Concept work. No real patients, payers, EHR vendors or drug brands. Metrics are projected or from usability tests.</footer>
+  <footer class="foot">
+    <div class="wrap">
+      <p>Client work under NDA: company names and logos are replaced with fictional ones. The results shown are real outcomes from the project.</p>
+      <p>© 2026 Serhii Kovalchuk</p>
+    </div>
+  </footer>
+
+  <a class="fab off" id="fab" href="#contact"><span class="dot" aria-hidden="true"></span>Get in touch</a>
 
   <script src="portfolio/cases.js"></script>
-  <script>
-    (function () {
-      var LABEL = { ready: "Ready", wip: "In progress", planned: "Planned" };
-      var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-      var grid = document.getElementById("grid");
-      grid.innerHTML = window.CASES.map(function (c) {
-        var cover = c.cover
-          ? '<img src="' + esc(c.cover) + '" alt="" loading="lazy">'
-          : '<div class="shell-ph" aria-hidden="true"><span class="shell-ph-n">' + esc(c.n) + '</span><span class="shell-ph-t">' + esc(c.title) + '</span></div>';
-        return '<li data-status="' + c.status + '"><a class="shell-card" href="' + (c.studio ? 'studio/?case=' + esc(c.slug) : 'cases/' + esc(c.slug) + '/') + '">' +
-          '<div class="shell-cover" style="--accent:' + esc(c.accent) + '">' + cover + '</div>' +
-          '<div class="shell-body">' +
-            '<div class="shell-row"><h2 class="shell-name"><span class="shell-num">' + esc(c.n) + '</span>' + esc(c.title) + '</h2>' +
-            '<span class="shell-status ' + c.status + '">' + LABEL[c.status] + '</span></div>' +
-            '<p class="shell-tag">' + esc(c.tagline) + '</p>' +
-            '<div class="shell-chips">' + c.tags.map(function (t) { return '<span class="shell-chip">' + esc(t) + '</span>'; }).join("") + '</div>' +
-            '<p class="shell-meta">' + esc(c.platform) + '</p>' +
-          '</div></a></li>';
-      }).join("");
-
-      var counts = { all: window.CASES.length, ready: 0, wip: 0, planned: 0 };
-      window.CASES.forEach(function (c) { counts[c.status]++; });
-      document.querySelectorAll("[data-count]").forEach(function (el) { el.textContent = "· " + counts[el.dataset.count]; });
-
-      var buttons = document.querySelectorAll(".shell-filter");
-      buttons.forEach(function (b) {
-        b.addEventListener("click", function () {
-          buttons.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-          var f = b.dataset.filter;
-          grid.querySelectorAll("li").forEach(function (li) { li.hidden = f !== "all" && li.dataset.status !== f; });
-        });
-      });
-    })();
-  </script>
+  <script src="portfolio/home.js"></script>
 </body>
 </html>
