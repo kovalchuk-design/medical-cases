@@ -21,7 +21,7 @@
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '">' +
           '<iframe src="' + base + 'cover.html?v=6' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
-          '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono">' + esc(c.platform) + '</span></div>' +
+          '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono"><span class="cc-n">' + esc(c.n) + ' ·</span>' + esc(c.platform) + '</span></div>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
           '<p class="cc-metric"><b>' + esc(c.metric.v) + '</b><span>' + esc(c.metric.l) + '</span></p>' +
         '</div></a>' +
