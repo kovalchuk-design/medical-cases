@@ -93,6 +93,8 @@ for (const [i, f] of order.entries()) {
       .replace(/((?:xlink:)?href)="#([^"]+)"/g, (s, a, v) => ids.has(v) ? `${a}="#${p}${v}"` : s)
       .replace(/(aria-(?:labelledby|describedby|controls)|for)="([^"]+)"/g, (s, a, v) => `${a}="${v.split(/\s+/).map(x => ids.has(x) ? p + x : x).join(" ")}"`);
   }
+  // empty links (prototype hotspots) get a name from the slide they open
+  html = html.replace(/<a\b([^>]*?)href="([^"#?]+\.dc\.html)"([^>]*)>(\s*)<\/a>/g, (m, a, t, b, ws) => /aria-label=/.test(a + b) ? m : `<a${a}href="${t}"${b} aria-label="${esc("Go to: " + (cache.get(t)?.title || "next step"))}">${ws}</a>`);
   html = html.replace(/href="([^"#?]+\.dc\.html)"/g, (_, t) => `href="#${idOf.get(t) || ""}"`);
   html = html.replace(/(src|href)="img\//g, '$1="case/img/').replace(/url\((["']?)img\//g, "url($1case/img/");
   const [w, h] = d.size || [1920, 1080];

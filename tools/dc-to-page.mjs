@@ -9,12 +9,13 @@
 // Usage:
 //   node tools/dc-to-page.mjs --slug 01-rosterline --src <dir with project/> --runtime <dc-runtime.js>
 //        --modules "BW-01-Cover.dc.html,BW-02-Overview.dc.html,…" --title Rosterline
-//        [--desc "…"] [--figma <fileKey>] [--cover BAcover.dc.html] [--extra "Label|url,Label|url"]
+//        [--desc "…"] [--figma <fileKey>] [--cover BAcover.dc.html] [--extra "Label|url,Label|url"] [--demo demo/]
 import { createRequire } from "node:module";
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import sharp from "sharp";
+import { FAB_CSS, fabHtml } from "./demo-button.mjs";
 import { setGlobalDispatcher, EnvHttpProxyAgent } from "undici";
 const { chromium } = createRequire(import.meta.url)("playwright");
 if (process.env.HTTPS_PROXY || process.env.https_proxy) setGlobalDispatcher(new EnvHttpProxyAgent());
@@ -24,6 +25,7 @@ const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1]
 const slug = opt("slug"), src = path.resolve(opt("src") || ""), runtime = path.resolve(opt("runtime") || "");
 const modules = (opt("modules") || "").split(",").map(s => s.trim()).filter(Boolean);
 const title = opt("title") || slug, desc = opt("desc") || "", figma = opt("figma"), coverFile = opt("cover");
+const demo = opt("demo");
 const extra = (opt("extra") || "").split(",").filter(Boolean).map(s => s.split("|"));
 if (!slug || !opt("src") || !opt("runtime") || !modules.length) { console.error("see header for usage"); process.exit(1); }
 const OUT = path.resolve("cases", slug), CASE = path.join(OUT, "case"), FONTS = path.join(OUT, "fonts");
@@ -113,7 +115,7 @@ await writeFile(path.join(FONTS, "fonts.css"), fontsCss);
 const fix = h => h.replace(/url\((["']?)img\//g, "url($1case/img/").replace(/(src|href)="img\//g, '$1="case/img/');
 const allStyles = styles.map(fix).join("\n");
 const nav = [`<a href="../../" class="back">← All cases</a>`];
-const links = [`<a href="./" aria-current="page">Case</a>`, ...extra.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
+const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...extra.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
 const bands = parts.map((p, i) => `<div class="band"><i class="bl" style="background:${p.left}"></i><i class="br" style="background:${p.right}"></i><div class="wrap"><section aria-label="Module ${i + 1}">${fix(p.data.html)}</section></div></div>`).join("\n");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
@@ -124,7 +126,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <link rel="stylesheet" href="case/site.css">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>
+<header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${demo ? fabHtml(demo, title) : ""}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>
@@ -151,7 +153,7 @@ header.site nav{display:flex;gap:4px;flex-wrap:wrap}
 header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
 .site-foot{background:#161616;color:#C9D0CA;padding:40px 24px;text-align:center;font:400 14px/1.5 system-ui,sans-serif}
 .site-foot p{margin:0 auto;max-width:760px}
-`);
+` + (demo ? FAB_CSS : ""));
 
 // ---- 5. cover ----
 if (coverFile) {

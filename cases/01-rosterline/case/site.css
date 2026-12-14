@@ -16,3 +16,12 @@ header.site nav{display:flex;gap:4px;flex-wrap:wrap}
 header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
 .site-foot{background:#161616;color:#C9D0CA;padding:40px 24px;text-align:center;font:400 14px/1.5 system-ui,sans-serif}
 .site-foot p{margin:0 auto;max-width:760px}
+/* demo-fab */
+.demo-fab{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 12px;border-radius:999px;background:#161616;color:#fff;font:600 16px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.1px;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px -10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}
+.demo-fab:hover{background:#2b2b2b}
+.demo-fab:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
+.demo-fab-i{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;border-radius:50%;background:#fff;color:#161616}
+.demo-fab-i svg{margin-left:2px}
+.site-foot{padding-bottom:104px}
+@media print{.demo-fab{display:none}}
+/* /demo-fab */
