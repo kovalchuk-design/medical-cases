@@ -136,7 +136,7 @@ ${bands}
 </body></html>
 `;
 await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
-await writeFile(path.join(CASE, "site.css"), `html{scroll-behavior:smooth}
+await writeFile(path.join(CASE, "site.css"), `html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#E9ECE4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .page{width:100%}

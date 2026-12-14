@@ -1,3 +1,4 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* site chrome around the Behance modules; modules keep their own fixed 1400px layout */
 html{scroll-behavior:smooth}
 body{background:var(--outer)}

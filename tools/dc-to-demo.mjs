@@ -87,7 +87,7 @@ const html = `<!doctype html>
 ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <style>${pageStyles.join("\n")}</style>
 <style>
-html,body{margin:0;height:100%;overflow:hidden;background:${bg}}
+html,body{margin:0;height:100%;overflow:hidden;background:${bg};-webkit-text-size-adjust:100%;text-size-adjust:100%}
 #fit{position:absolute;left:0;top:0;transform-origin:0 0}
 .slide{position:absolute;left:0;top:0;overflow:hidden}
 .slide.screen{border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}

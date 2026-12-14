@@ -1,4 +1,4 @@
-html,body{margin:0;height:100%;overflow:hidden;background:#F8FCE3}
+html,body{margin:0;height:100%;overflow:hidden;background:#F8FCE3;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{font:14px/1.4 system-ui,sans-serif}
 #bg{position:fixed;inset:0;overflow:hidden;pointer-events:none}
 #bg>div{transform-origin:0 0}
