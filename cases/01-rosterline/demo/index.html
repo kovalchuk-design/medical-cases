@@ -44,6 +44,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .demo-close:focus-visible,.slide a:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
 .demo-hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;margin:0;padding:6px 12px;border-radius:999px;background:rgba(22,22,22,.72);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
 .demo-hint.on{opacity:1}
+@media (max-width:760px){.demo-hint{font-size:12px;max-width:calc(100% - 24px);text-align:center}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (prefers-reduced-motion:reduce){.demo-hint{transition:none}}
 @media (max-width:760px){.demo-close,.demo-back{top:10px;height:36px;padding:0 12px 0 10px;font-size:13px;gap:6px}.demo-close{right:10px}.demo-back{left:10px}}
@@ -196,8 +197,9 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     live.textContent = el.dataset.title;
   }
   function flash() { hint.classList.add("on"); clearTimeout(t); t = setTimeout(function () { hint.classList.remove("on"); }, 2600); }
-  function go(re) {
+  function go(re, fb) {
     var a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { return re.test(x.textContent.trim()) && x.getAttribute("href").length > 1; })[0];
+    if (!a && fb) a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { var h = x.getAttribute("href"); return h.length > 1 && h !== "#" + cur.id; })[0];
     if (a) location.hash = a.getAttribute("href"); else flash();
   }
   document.addEventListener("click", function (e) {
@@ -207,7 +209,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
   });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\b/i); }
+    if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\b/i, true); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); if (cur.classList.contains("screen")) back.click(); else go(/^back\b/i); }
     else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else location.href = "../"; }
   });
