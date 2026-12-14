@@ -26,3 +26,4 @@ header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outlin
 .site-foot{padding-bottom:104px}
 @media print{.demo-fab{display:none}}
 /* /demo-fab */
+/* narrow-head */@media (max-width:720px){header.site{gap:8px;padding:8px 12px}header.site a{padding:8px 10px;white-space:nowrap}header.site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}header.site nav::-webkit-scrollbar{display:none}header.site .back{flex:none}}

@@ -149,6 +149,7 @@ body{margin:0;background:#E9ECE4}
 header.site{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:10px 24px;background:#F4F5F2e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #DADDD8;font:500 14px/1 system-ui,-apple-system,sans-serif}
 header.site a{color:#161616;text-decoration:none;padding:10px 14px;border-radius:99px;min-height:40px;display:inline-flex;align-items:center}
 header.site a:hover{background:#16161614}
+@media (max-width:720px){header.site{gap:8px;padding:8px 12px}header.site a{padding:8px 10px;white-space:nowrap}header.site nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;min-width:0}header.site nav::-webkit-scrollbar{display:none}header.site .back{flex:none}}
 header.site a[aria-current=page]{background:#161616;color:#fff}
 header.site nav{display:flex;gap:4px;flex-wrap:wrap}
 header.site a:focus-visible,.skip:focus-visible{outline:3px solid #1F63D1;outline-offset:2px}
