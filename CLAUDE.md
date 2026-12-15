@@ -59,6 +59,14 @@ node tools/dc-to-page.mjs --slug <slug> --src <dir> --runtime <dir>/artifact-typ
 ```
 It renders each module in headless Chromium with the canvas runtime (imported screens inlined), writes `cases/<slug>/index.html` (modules on full-bleed bands coloured from each module's edges; then run `node tools/solid-bands.mjs cases/<slug>/index.html` so flat edges become one solid band colour, since Safari draws a flat gradient a shade off a solid fill), `case/` (css, images, site.css), `fonts/` and `cover.webp`. `tools/dc-to-case.mjs` does the same without a browser (static render) and takes `--bleed 1,6`: those modules' glows, beams, shadows and full-size texture run past 1400px into the side fields instead of being cut. Rounds' page was built from a ready `behance.html` instead (assets in `cases/11-rounds/case/`).
 
+## Full-width backgrounds (owner's rule, Dec 15 2026, settled: never come back to it)
+
+The Design artifact is a narrow 1400px canvas; the site is a full web page seen at 1920px (Full HD) and wider. On every case page and demo **every background runs the full width of the window, with no cut edges, seams or strips at the sides**. This is our job to work out when a case is added, not the owner's to spot. Before pushing any new or rebuilt case page or demo:
+- Bands are one solid colour where a module's edge is flat (`tools/solid-bands.mjs`; Safari draws a flat gradient a shade off a solid fill). No visible join between a module and its band.
+- Any module whose glow, beam, noise/texture, gradient or shadow touches the 1400px edge gets `--bleed <n>` in `dc-to-case.mjs`, so it continues into the side fields instead of being cut. Look at every module, not only the hero.
+- Demos paint the slide background across the whole window (`paintBg`), never a 1400px box on a flat field.
+- Check live at 1920px and 2560px wide (and in Safari terms: solid fills, `-webkit-backdrop-filter`) before reporting the case as done. A cut background, a seam or a side strip means the case is not finished.
+
 ## Interactive demos and the floating button
 
 Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
