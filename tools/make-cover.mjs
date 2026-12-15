@@ -9,7 +9,7 @@ import path from "node:path";
 const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..");
 
 function firstBand(html) {
-  const start = html.indexOf('<div class="band"');
+  const start = html.search(/<div class="band[ "]/);
   if (start < 0) throw new Error("no .band in page");
   const re = /<div\b|<\/div>/g;
   re.lastIndex = start;

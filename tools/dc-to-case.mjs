@@ -6,7 +6,7 @@
 //
 // Usage:
 //   node tools/dc-to-case.mjs --slug 06-carefill --src <dir with project/> --title Carefill
-//        --modules "BV-00-cover.dc.html,BV-01-about.dc.html,…" [--desc "…"] [--demo demo/] [--figma <fileKey>]
+//        --modules "BV-00-cover.dc.html,BV-01-about.dc.html,…" [--desc "…"] [--demo demo/] [--figma <fileKey>] [--bleed 1]
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
 import { dcRenderer, assetize, esc } from "./dc-render.mjs";
@@ -17,6 +17,9 @@ const args = process.argv.slice(2);
 const opt = k => { const i = args.indexOf("--" + k); return i >= 0 ? args[i + 1] : null; };
 const slug = opt("slug"), src = path.resolve(opt("src") || ""), title = opt("title") || slug, desc = opt("desc") || "";
 const demo = opt("demo"), figma = opt("figma");
+// --bleed "1,5": 1-based module numbers whose decorative background layers (glows, beams, full-size texture) run past
+// the 1400px artboard into the side fields, so a wide screen shows one continuous background instead of a cut edge.
+const bleed = new Set((opt("bleed") || "").split(",").map(Number).filter(Boolean));
 const modules = (opt("modules") || "").split(",").map(s => s.trim()).filter(Boolean);
 if (!slug || !opt("src") || !modules.length) { console.error("see header for usage"); process.exit(1); }
 const PROJ = path.join(src, "project"), OUT = path.resolve("cases", slug), CASE = path.join(OUT, "case");
@@ -46,14 +49,14 @@ const fontsCss = await readFile(path.join(OUT, "fonts", "fonts.css"), "utf8").ca
 for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { const n = decodeURIComponent(fam[1].replace(/\+/g, " ")); if (!fontsCss.includes(`'${n}'`)) console.warn(`  ! font ${n} missing: node tools/fetch-fonts.mjs ${slug} "${n}:300..700"`); }
 
 const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
-const bands = parts.map((p, i) => `<div class="band" style="background:${esc(p.bg)}"><div class="wrap"><section aria-label="Module ${i + 1}">${p.html}</section></div></div>`).join("\n");
+const bands = parts.map((p, i) => `<div class="band${bleed.has(i + 1) ? " bleed" : ""}" style="background:${esc(p.bg)}"><div class="wrap"><section aria-label="Module ${i + 1}">${p.html}</section></div></div>`).join("\n");
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Case study</title><meta name="description" content="${esc(desc)}">
 <link rel="stylesheet" href="fonts/fonts.css">
 ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <style>${pageStyles.join("\n")}</style>
-<link rel="stylesheet" href="case/site.css?v=6">
+<link rel="stylesheet" href="case/site.css?v=7">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">${BACK_LINK}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
@@ -71,6 +74,8 @@ body{margin:0;background:#E9ECE4}
 .page{width:100%}
 .band{position:relative;width:100%;overflow:hidden}
 .wrap{position:relative;width:1400px;margin:0 auto;overflow:hidden}
+.band.bleed .wrap,.band.bleed .wrap>section>.m{overflow:visible}
+.band.bleed .m>.bh-abs[style*="width:1400px"]{left:-1400px!important;width:4200px!important}
 .skip{position:absolute;left:8px;top:-60px;background:#161616;color:#fff;padding:10px 16px;border-radius:8px;z-index:50;font:500 14px system-ui,sans-serif}
 .skip:focus{top:8px}
 header.site{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:24px;justify-content:space-between;padding:10px 24px;background:#F4F5F2e6;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #DADDD8;font:500 14px/1 system-ui,-apple-system,sans-serif}
