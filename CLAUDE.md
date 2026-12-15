@@ -78,6 +78,16 @@ node tools/nda-copy.mjs
 ```
 The demo is one page: the slide background (root fill and full-size decoration layers) is drawn across the whole window (`paintBg`), links between slides get a hover outline, Close goes back to the page the demo was opened from (same-origin referrer, else the case page); nested links inside card previews are rewritten to spans (`denest` in `tools/dc-render.mjs`), → from the overview starts the first journey, phones in portrait get a "turn sideways" hint. slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
 
+## Demo pages feel like a live site (owner's rule, Dec 15 2026, settled; VisitReady is the reference)
+
+Every case demo must look and behave like a polished, interactive page of a real website, as `cases/03-visitready/demo/` does (built by `tools/dc-to-demo.mjs`). Never ship a demo with blue focus or hover outlines around slide links, or the early "hotspot box" look (Rounds `app/` still has it and gets redone when the owner updates Rounds).
+- Background: the slide's fill and full-size decoration run across the whole window (`paintBg`), see Full-width backgrounds.
+- Cards that open a screen or journey (`.pv-hcard`): lift 4px with a soft shadow on hover; their round arrow button (`.pv-arrow`) fills dark with a white arrow; a click goes to the next page.
+- Buttons and tabs (`.pv-hbtn`, `.pv-seg`, `.pv-btn`): a quiet grey or dark tint on hover, never a coloured outline. Keyboard focus stays visible (`:focus-visible`, dark ring), as WCAG asks.
+- Touch screens (`hover:none`) and `prefers-reduced-motion` turn the lift off.
+- The outline that marks the clickable control on a phone screen ("Click the outlined control…") must sit at **the same offset from its element on every slide**: same gap, same radius logic, same stroke. Before reporting a demo as done, open every slide and check each outline against its control (no shift, no clipped side, no different gap). This is an extra check the owner asked for, every time.
+- Screens shown one after another (steps of one flow) keep shared rows (top bar, step/progress row, title) at the same y, so nothing jumps when the visitor clicks Next. Compare consecutive screens before shipping.
+
 ## Home page (index.html)
 
 - Return to origin: "← All cases" (`BACK_LINK`/`BACK_NAV` in `tools/demo-button.mjs`) goes back in history when the visitor came from the home page, else to `../../#cases`; the demo keeps one history entry (slides use `location.replace`), so Close (`history.back()`) lands where it was opened; the home page saves filter, gallery and scroll position in sessionStorage (`mc-home`) for back navigation.
