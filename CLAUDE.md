@@ -68,7 +68,7 @@ node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --ti
 node tools/add-demo-button.mjs <slug> [demo/]                                                 # or dc-to-page --demo demo/
 node tools/nda-copy.mjs
 ```
-The demo is one page: nested links inside card previews are rewritten to spans (`denest` in `tools/dc-render.mjs`), → from the overview starts the first journey, phones in portrait get a "turn sideways" hint. slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
+The demo is one page: the slide background (root fill and full-size decoration layers) is drawn across the whole window (`paintBg`), links between slides get a hover outline, Close goes back to the page the demo was opened from (same-origin referrer, else the case page); nested links inside card previews are rewritten to spans (`denest` in `tools/dc-render.mjs`), → from the overview starts the first journey, phones in portrait get a "turn sideways" hint. slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
 
 ## Home page (index.html)
 
