@@ -72,6 +72,9 @@ The demo is one page: the slide background (root fill and full-size decoration l
 
 ## Home page (index.html)
 
+- Return to origin: "← All cases" (`BACK_LINK`/`BACK_NAV` in `tools/demo-button.mjs`) goes back in history when the visitor came from the home page, else to `../../#cases`; the demo keeps one history entry (slides use `location.replace`), so Close (`history.back()`) lands where it was opened; the home page saves filter, gallery and scroll position in sessionStorage (`mc-home`) for back navigation.
+- Home type: section labels (`.label.mono`, 13px) are one style everywhere; `.sec-head p:not(.label)` styles only the description text.
+
 - Portfolio intro built from the owner's CV (https://kovalchuk-design.github.io/): hero, proof bento (RxLogix, Carnival), horizontal case gallery, 4 regulated-AI rules, experience, contact, floating "Get in touch". Chrome only: `portfolio/home.css`, `portfolio/home.js`, fonts in `portfolio/fonts/` (Instrument Sans, Geist Mono). `portfolio/shell.css` is still used by the stub pages of planned cases.
 - Gallery shows cases with `status: "ready"` and a `metric` in `portfolio/cases.js` (`kind` drives the filter: patient · clinician · ops · ai; `demo` is the demo path; `coverX: 0` keeps the cover's left edge). Planned cases go into the "In progress" card.
 - Covers are live HTML, no images: `node tools/make-cover.mjs <slug> …` writes `cases/<slug>/cover.html` from the first module of the case page; re-run it after rebuilding a case page. Bump the `?v=` on the assets in `index.html` and on `cover.html` in `home.js` after a change, so browsers do not show the old one. Same for `case/site.css?v=` in case pages and in `tools/dc-to-case.mjs` / `dc-to-page.mjs`.

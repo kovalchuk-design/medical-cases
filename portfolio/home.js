@@ -99,6 +99,26 @@
   track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
   track.addEventListener("dragstart", function (e) { e.preventDefault(); });
 
+  // coming back from a case or a demo: keep the filter and the gallery where they were
+  var KEY = "mc-home";
+  addEventListener("pagehide", function () {
+    var on = chips.querySelector('[aria-pressed="true"]');
+    try { sessionStorage.setItem(KEY, JSON.stringify({ k: on ? on.dataset.k : "all", x: track.scrollLeft, y: scrollY })); } catch (e) {}
+  });
+  var navE = performance.getEntriesByType ? performance.getEntriesByType("navigation")[0] : null;
+  if (navE && navE.type === "back_forward") {
+    var st = null; try { st = JSON.parse(sessionStorage.getItem(KEY)); } catch (e) {}
+    if (st) {
+      if (st.k && st.k !== "all") { var c = chips.querySelector('.chip[data-k="' + st.k + '"]'); if (c) c.click(); }
+      setTimeout(function () {
+        var h = document.documentElement, sb = h.style.scrollBehavior;
+        h.style.scrollBehavior = "auto"; track.style.scrollSnapType = "none";
+        track.scrollLeft = st.x; scrollTo(0, st.y);
+        h.style.scrollBehavior = sb; track.style.scrollSnapType = ""; update();
+      }, 80);
+    }
+  }
+
   // top bar border, floating contact
   var top = document.getElementById("top"), fab = document.getElementById("fab");
   var hero = document.querySelector(".hero"), contact = document.getElementById("contact");

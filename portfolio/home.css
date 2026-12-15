@@ -100,7 +100,7 @@ ul, ol { padding: 0; list-style: none; }
 .sec { padding: clamp(56px, 7vw, 128px) 0; }
 .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px 48px; align-items: end; margin-bottom: clamp(28px, 3vw, 48px); }
 .sec-head h2 { margin-top: 18px; font-weight: 500; font-size: clamp(34px, 4.2vw, 84px); line-height: 1; letter-spacing: -.04em; max-width: 18ch; text-wrap: balance; }
-.sec-head p { margin-top: 18px; color: var(--ink-2); max-width: 56ch; font-size: clamp(16px, 1.1vw, 19px); }
+.sec-head p:not(.label) { margin-top: 18px; color: var(--ink-2); max-width: 56ch; font-size: clamp(16px, 1.1vw, 19px); }
 
 /* gallery */
 .ctrl { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; justify-content: flex-end; }
@@ -152,7 +152,7 @@ ul, ol { padding: 0; list-style: none; }
 /* AI principles */
 .ai { background: var(--night); color: #F4F3EE; border-radius: clamp(28px, 3vw, 48px); margin-inline: clamp(8px, 1vw, 16px); position: relative; overflow: hidden; }
 .ai .label { color: #A3A7AF; }
-.ai .sec-head p { color: #C9CBD1; }
+.ai .sec-head p:not(.label) { color: #C9CBD1; }
 .ai-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1vw, 16px); }
 .pr { border-radius: var(--r); padding: clamp(22px, 2vw, 36px); background: var(--night-2); border: 1px solid #2A2D34; display: flex; flex-direction: column; gap: 14px; min-height: clamp(260px, 20vw, 360px); transition: border-color .3s, transform .3s; }
 .pr:hover { border-color: #4A4F5A; transform: translateY(-4px); }

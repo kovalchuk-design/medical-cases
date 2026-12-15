@@ -10,7 +10,7 @@
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
 import { dcRenderer, assetize, esc } from "./dc-render.mjs";
-import { FAB_CSS, fabHtml } from "./demo-button.mjs";
+import { FAB_CSS, fabHtml, BACK_LINK, BACK_NAV } from "./demo-button.mjs";
 import { NDA_NOTE, FOOTER_LINE, SLIM_FOOT_CSS, copyFixes, applyFixes } from "./nda-copy.mjs";
 
 const args = process.argv.slice(2);
@@ -56,7 +56,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <link rel="stylesheet" href="case/site.css?v=6">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site"><a href="../../" class="back">← All cases</a><nav aria-label="${esc(title)}">${links.join("")}</nav></header>${demo ? fabHtml(demo, title) : ""}
+<header class="site">${BACK_LINK}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>

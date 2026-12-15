@@ -137,7 +137,7 @@ ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id
 <script>
 (function () {
   var fit = document.getElementById("fit"), live = document.getElementById("live"), hint = document.getElementById("hint");
-  var back = document.getElementById("back"), slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, cur = null, t, moved = false;
+  var back = document.getElementById("back"), slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, ret = null, cur = null, t, moved = false;
   var bgfill = document.getElementById("bgfill"), bgin = document.getElementById("bgin"), painted = null;
   // The slide's own background and its full-size decoration layers are drawn once across the whole window, so the
   // background is not cut at the slide's edges; the slide keeps its content on a transparent root.
@@ -180,7 +180,7 @@ ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id
     bgin.style.width = innerWidth / s + "px"; bgin.style.height = innerHeight / s + "px"; bgin.style.transform = "scale(" + s + ")";
   }
   var closeA = document.querySelector(".demo-close");
-  try { var ref = new URL(document.referrer); if (ref.origin === location.origin && ref.pathname !== location.pathname) { closeA.href = ref.href; closeA.setAttribute("aria-label", "Close demo and go back"); } } catch (e) {}
+  try { var ref = new URL(document.referrer); if (ref.origin === location.origin && ref.pathname !== location.pathname) { closeA.href = ref.href; closeA.setAttribute("aria-label", "Close demo and go back"); closeA.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } }); } } catch (e) {}
   function scale() {
     if (!cur) return;
     var w = +cur.dataset.w, h = +cur.dataset.h, pad = cur.classList.contains("screen") ? 88 : 0;
@@ -194,6 +194,7 @@ ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id
     var el = document.getElementById(id);
     if (!el || !el.classList.contains("slide")) el = document.getElementById(first);
     if (cur === el) return;
+    if (el.classList.contains("screen") && cur && !cur.classList.contains("screen")) ret = cur.id;
     if (cur) cur.hidden = true;
     el.hidden = false; cur = el; if (!el.__h) { el.__h = 1; classify(el); } back.hidden = !el.classList.contains("screen"); scale();
     document.title = el.dataset.title + " · ${esc(title).replace(/"/g, '\\"')} demo";
@@ -203,20 +204,21 @@ ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id
   function go(re, fb) {
     var a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { return re.test(x.textContent.trim()) && x.getAttribute("href").length > 1; })[0];
     if (!a && fb) a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { var h = x.getAttribute("href"); return h.length > 1 && h !== "#" + cur.id; })[0];
-    if (a) location.hash = a.getAttribute("href"); else flash();
+    if (a) location.replace(a.getAttribute("href")); else flash();
   }
   document.addEventListener("click", function (e) {
     var a = e.target.closest("a");
-    if (a && a.getAttribute("href") === "#") { e.preventDefault(); flash(); return; }   // screen controls that lead nowhere
+    if (a && a.getAttribute("href") === "#") { e.preventDefault(); flash(); return; }
+    if (a && /^#./.test(a.getAttribute("href")) && a.closest(".slide")) { e.preventDefault(); location.replace(a.getAttribute("href")); return; }   // slides replace each other, so Close and the browser Back leave the demo in one step   // screen controls that lead nowhere
     if (!a && e.target.closest(".slide")) flash();
   });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\\b/i, true); }
     else if (e.key === "ArrowLeft") { e.preventDefault(); if (cur.classList.contains("screen")) back.click(); else go(/^back\\b/i); }
-    else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else location.href = closeA.href; }
+    else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else closeA.click(); }
   });
-  back.addEventListener("click", function () { if (moved) history.back(); else location.hash = first; });
+  back.addEventListener("click", function () { location.replace("#" + (ret || first)); });
   addEventListener("resize", scale); addEventListener("hashchange", function () { moved = true; show(); });
   show(); setTimeout(flash, 600);
 })();

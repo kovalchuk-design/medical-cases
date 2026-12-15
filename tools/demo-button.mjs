@@ -4,6 +4,10 @@ const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(
 // Lifts the button above the footer when the footer scrolls into view, so the page ends on the footer.
 export const FAB_LIFT = `<script>addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".demo-fab"),t=document.querySelector(".site-foot");if(!f||!t)return;function p(){var o=innerHeight-t.getBoundingClientRect().top;f.style.marginBottom=o>0?o+"px":""}addEventListener("scroll",p,{passive:true});addEventListener("resize",p);p()});</script>`;
 
+// "← All cases": back to the exact place on the home page the visitor came from (history), else to the cases section.
+export const BACK_NAV = `<script>(function(){var b=document.querySelector("header.site .back");if(!b)return;b.addEventListener("click",function(e){try{var r=new URL(document.referrer),h=new URL(b.href);if(r.origin===location.origin&&r.pathname.replace(/index\\.html$/,"")===h.pathname&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script>`;
+export const BACK_LINK = `<a href="../../#cases" class="back">← All cases</a>`;
+
 export const fabHtml = (href, title) =>
   `<a class="demo-fab" href="${esc(href)}" aria-label="View the ${esc(title)} interactive demo"><span class="demo-fab-i" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>View interactive demo</a>` + FAB_LIFT;
 

@@ -15,7 +15,7 @@ import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import http from "node:http";
 import path from "node:path";
 import sharp from "sharp";
-import { FAB_CSS, fabHtml } from "./demo-button.mjs";
+import { FAB_CSS, fabHtml, BACK_LINK, BACK_NAV } from "./demo-button.mjs";
 import { NDA_NOTE, FOOTER_LINE, SLIM_FOOT_CSS, copyFixes, applyFixes } from "./nda-copy.mjs";
 import { setGlobalDispatcher, EnvHttpProxyAgent } from "undici";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -115,7 +115,7 @@ await writeFile(path.join(FONTS, "fonts.css"), fontsCss);
 // ---- 4. compose the page ----
 const fix = h => h.replace(/url\((["']?)img\//g, "url($1case/img/").replace(/(src|href)="img\//g, '$1="case/img/');
 const allStyles = styles.map(fix).join("\n");
-const nav = [`<a href="../../" class="back">← All cases</a>`];
+const nav = [BACK_LINK];
 const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...extra.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
 const bands = parts.map((p, i) => `<div class="band"><i class="bl" style="background:${p.left}"></i><i class="br" style="background:${p.right}"></i><div class="wrap"><section aria-label="Module ${i + 1}">${fix(p.data.html)}</section></div></div>`).join("\n");
 const html = `<!doctype html>
@@ -127,7 +127,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <link rel="stylesheet" href="case/site.css?v=6">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${demo ? fabHtml(demo, title) : ""}
+<header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>
