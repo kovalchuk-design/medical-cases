@@ -61,7 +61,7 @@ It renders each module in headless Chromium with the canvas runtime (imported sc
 
 ## Interactive demos and the floating button
 
-Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`).
+Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
 ```
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser

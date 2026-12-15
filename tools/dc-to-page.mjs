@@ -124,7 +124,7 @@ const html = `<!doctype html>
 <link rel="stylesheet" href="fonts/fonts.css">
 ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <style>${allStyles}</style>
-<link rel="stylesheet" href="case/site.css?v=5">
+<link rel="stylesheet" href="case/site.css?v=6">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${demo ? fabHtml(demo, title) : ""}
