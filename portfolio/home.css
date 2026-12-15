@@ -162,7 +162,7 @@ ul, ol { padding: 0; list-style: none; }
 .pr:hover { border-color: #4A4F5A; transform: translateY(-4px); }
 .pr .k { font-family: var(--mono); font-size: 13px; color: var(--lime); }
 .pr svg { width: 44px; height: 44px; margin-top: 6px; color: var(--lime); }
-.pr h3 { margin-top: auto; font-size: clamp(20px, 1.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
+.pr h3 { margin-top: auto; min-height: 2.3em; font-size: clamp(20px, 1.6vw, 28px); font-weight: 600; letter-spacing: -.02em; line-height: 1.15; }
 .pr p { color: #C1C4CB; font-size: 15px; }
 .ai-foot { margin-top: clamp(28px, 3vw, 48px); display: flex; flex-wrap: wrap; gap: 16px 48px; justify-content: space-between; align-items: end; }
 .ai-quote { font-size: clamp(26px, 3vw, 56px); font-weight: 500; letter-spacing: -.035em; line-height: 1.05; max-width: 20ch; }
