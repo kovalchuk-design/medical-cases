@@ -19,7 +19,7 @@ const DRIFT = opt("drift", "");
 const css = `<style id="case-motion">
 html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--mo-d,0ms)}
 html.mo #main section[aria-label^="Module"]>div>*.mo-in{opacity:1;transform:none;filter:none}
-html.mo .mo-bar{transition:width 1.4s cubic-bezier(.16,1,.3,1),left 1.4s cubic-bezier(.16,1,.3,1)}
+html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
 .mo-num{font-variant-numeric:tabular-nums}
 ${CARDS ? `${CARDS.split(",").map(s => "#main " + s.trim()).join(",")}{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
 ${CARDS.split(",").map(s => "#main " + s.trim() + ":hover").join(",")}{translate:0 -4px}` : ""}

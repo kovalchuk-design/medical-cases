@@ -86,7 +86,11 @@ function polish(file) {
       const c = v => (v > 1 ? `-${Math.ceil(v) + 4}px` : "0");
       const clip = `overflow:visible!important;clip-path:inset(${c(need.t)} ${c(need.r)} ${c(need.b)} ${c(need.l)})`;
       const head2 = head.replace(/(<section aria-label="Module \d+"><div[^>]*?style=")/, `$1${clip};`);
-      return `<div class="band${cls} sh-bleed"${rest}>${head2}${body}`;
+      // a shadow that runs down must paint over the next band, which is later in the page: earlier bands sit higher
+      const n = +(head.match(/Module (\d+)/) || [0, 0])[1];
+      const z = need.b > 1 ? 200 - n : 1;
+      const rest2 = /style="/.test(rest) ? rest.replace(/style="/, `style="z-index:${z};`) : ` style="z-index:${z}"${rest}`;
+      return `<div class="band${cls} sh-bleed"${rest2}>${head2}${body}`;
     });
 
   s = s.slice(0, start) + mainHtml + s.slice(end);
