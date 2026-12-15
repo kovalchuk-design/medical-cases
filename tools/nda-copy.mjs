@@ -10,9 +10,9 @@ export const SLIM_FOOT_CSS = "/* slim-foot */.site-foot{padding:12px 24px;font:4
 export async function copyFixes() { return JSON.parse(await readFile(new URL("./copy-fixes.json", import.meta.url), "utf8")).fixes; }
 export function applyFixes(html, fixes) { for (const [a, b] of fixes) html = html.split(a).join(b); return html; }
 // Safari before 18 draws glass cards without blur unless the -webkit- prefix is there.
-export const webkitBackdrop = html => html.replace(/(^|[^-])backdrop-filter\s*:\s*([^;"}]+)(;?)/g,
-  (m, pre, val, semi, off, all) => all.slice(Math.max(0, off - 40), off).includes("-webkit-backdrop-filter") ? m
-    : `${pre}-webkit-backdrop-filter: ${val.trim()}; backdrop-filter: ${val.trim()}${semi}`);
+export const webkitBackdrop = html => html
+  .replace(/-webkit-backdrop-filter\s*:\s*[^;"}]+;?\s*/g, "")
+  .replace(/(^|[^-])backdrop-filter\s*:\s*([^;"}]+)/g, (m, pre, val) => `${pre}-webkit-backdrop-filter: ${val.trim()}; backdrop-filter: ${val.trim()}`);
 
 export function ndaPage(html) {
   return webkitBackdrop(html)
