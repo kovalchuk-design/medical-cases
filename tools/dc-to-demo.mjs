@@ -113,6 +113,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:${bg};-webkit-text-siz
 .slide a[href^="#"]:not([href="#"]){cursor:pointer;transition:outline-color .15s,outline-offset .15s,filter .15s;outline:2px solid transparent;outline-offset:2px}
 .slide a[href^="#"]:not([href="#"]):hover{outline-color:rgba(31,99,209,.7);outline-offset:4px;filter:brightness(1.03)}
 @media (hover:none){.slide a[href^="#"]:not([href="#"]):hover{outline-color:transparent}}
+.slide a[href^="#"]:not([href="#"])[style*="position:absolute"]{outline:0!important}
+.slide :has(> a[href^="#"]:not([href="#"])[style*="position:absolute"]){transition:box-shadow .2s,transform .2s}
+.slide :has(> a[href^="#"]:not([href="#"])[style*="position:absolute"]:hover){transform:translateY(-4px);box-shadow:0 0 0 2px rgba(31,99,209,.7),0 24px 48px -24px rgba(0,0,0,.35)!important}
+@media (hover:none),(prefers-reduced-motion:reduce){.slide :has(> a[href^="#"]:not([href="#"])[style*="position:absolute"]:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
 </style>
 </head><body>
