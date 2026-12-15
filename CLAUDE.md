@@ -57,7 +57,7 @@ The owner builds each case's Behance preview as 1400px `*.dc.html` artboards in 
 node tools/dc-to-page.mjs --slug <slug> --src <dir> --runtime <dir>/artifact-type/dc-runtime.js --title <Name> \
   --modules "<m1.dc.html>,<m2.dc.html>,…" [--cover <808x632 artboard>] [--figma <fileKey>] [--desc "…"]
 ```
-It renders each module in headless Chromium with the canvas runtime (imported screens inlined), writes `cases/<slug>/index.html` (modules on full-bleed bands coloured from each module's edges), `case/` (css, images, site.css), `fonts/` and `cover.webp`. Rounds' page was built from a ready `behance.html` instead (assets in `cases/11-rounds/case/`).
+It renders each module in headless Chromium with the canvas runtime (imported screens inlined), writes `cases/<slug>/index.html` (modules on full-bleed bands coloured from each module's edges; then run `node tools/solid-bands.mjs cases/<slug>/index.html` so flat edges become one solid band colour, since Safari draws a flat gradient a shade off a solid fill), `case/` (css, images, site.css), `fonts/` and `cover.webp`. Rounds' page was built from a ready `behance.html` instead (assets in `cases/11-rounds/case/`).
 
 ## Interactive demos and the floating button
 
