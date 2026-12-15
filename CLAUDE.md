@@ -67,6 +67,18 @@ The Design artifact is a narrow 1400px canvas; the site is a full web page seen 
 - Demos paint the slide background across the whole window (`paintBg`), never a 1400px box on a flat field.
 - Check live at 1920px and 2560px wide (and in Safari terms: solid fills, `-webkit-backdrop-filter`) before reporting the case as done. A cut background, a seam or a side strip means the case is not finished.
 
+## Case page finishing steps (owner's notes, Dec 15 2026)
+
+After building or rebuilding any case page (`dc-to-page` / `dc-to-case`), run, in this order:
+```
+node tools/case-polish.mjs cases/<slug>/index.html      # screens are pictures: no live links (tel:, Continue), no inner scroll over the phone camera; shadows that pass the module box are let through
+python3 -I tools/side-gradients.py cases/<slug>/index.html   # side fields use the module's own vertical gradient where it matches, so there is no faint seam at the 1400px edge
+node tools/solid-bands.mjs cases/<slug>/index.html
+```
+- Why links were live: the case page is rendered from the real app screens, so their `<a href>` (tel:911, Continue, sheet rows) came along. Screens on a case page are illustrations; the clickable version is the demo.
+- A band whose shadow runs down gets a higher `z-index` than the band after it (`200 - module number`), otherwise the next band's background covers the shadow. Check every phone and card shadow at the module edges live.
+- Motion (pilot on Titra, waiting for the owner's verdict before it becomes a rule for every page): `node tools/motion.mjs cases/<slug>/index.html --count "<key number selectors>" --cards "<card selectors>" --drift ".ph"`. Blocks fade and rise in as they enter the view, key numbers count up (A→B counts from A), result bars grow from the baseline, cards lift on hover, phones drift slightly with scroll. All off under prefers-reduced-motion. Count only the key numbers, not every figure.
+
 ## Interactive demos and the floating button
 
 Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
