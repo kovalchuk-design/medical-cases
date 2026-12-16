@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Hotspot map</title>
+<style>body{font:13px/1.45 ui-monospace,monospace;margin:16px}iframe{border:0;position:absolute;left:-99999px;top:0}pre{white-space:pre-wrap}</style>
+</head>
+<body>
+<!--
+  Dev tool: finds the control under every outlined hotspot of a demo, in this (design-exact) browser,
+  and prints one line per hotspot:  <slide id>|<hotspot n in slide>|<target index in slide.querySelectorAll('*')>|gaps l/t/r/b|<target>
+  Open tools/hot-map.html?page=cases/06-carefill/demo/ ; the list ends with "== done".
+  tools/demo-polish.mjs --hot <file> bakes the indexes into the demo as data-t, so the outline follows its control in every browser.
+-->
+<pre id="out">running…</pre>
+<script>
+(function () {
+  var page = new URLSearchParams(location.search).get("page") || "cases/06-carefill/demo/";
+  var out = document.getElementById("out"), lines = ["== " + page];
+  var f = document.createElement("iframe"); f.style.width = "1920px"; f.style.height = "1080px";
+  f.src = "../" + page; document.body.appendChild(f);
+  function hots(sl) {
+    return [].filter.call(sl.querySelectorAll("a"), function (a) {
+      if (a.textContent.trim()) return false;
+      var k = a.ownerDocument.defaultView.getComputedStyle(a);
+      return k.position === "absolute" && (k.outlineStyle === "dashed" || k.borderTopStyle === "dashed");
+    });
+  }
+  function deco(e, k) {
+    return k.backgroundColor !== "rgba(0, 0, 0, 0)" || k.boxShadow !== "none" || parseFloat(k.borderTopWidth) > 0 || /^(A|BUTTON|INPUT|TEXTAREA|LABEL)$/.test(e.tagName) || e.getAttribute("role");
+  }
+  f.onload = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    var st = d.createElement("style"); st.textContent = "*{transition:none!important;animation:none!important}"; d.head.appendChild(st);
+    var slides = [].slice.call(d.querySelectorAll(".slide")), i = 0;
+    (function step() {
+      if (i >= slides.length) { lines.push("== done"); out.textContent = lines.join("\n"); return; }
+      var sl = slides[i++]; w.location.hash = "#" + sl.id;
+      setTimeout(function () {
+        var all = [].slice.call(sl.querySelectorAll("*")), s = sl.getBoundingClientRect().width / (+sl.dataset.w || 1920);
+        hots(sl).forEach(function (h, n) {
+          var hr = h.getBoundingClientRect(), best = -1, bs = 0.3, ha = hr.width * hr.height;
+          all.forEach(function (e, idx) {
+            if (e === h || e.contains(h) || hots(sl).indexOf(e) >= 0) return;
+            var r = e.getBoundingClientRect(); if (r.width < 6 || r.height < 6) return;
+            var ix = Math.min(r.right, hr.right) - Math.max(r.left, hr.left), iy = Math.min(r.bottom, hr.bottom) - Math.max(r.top, hr.top);
+            if (ix <= 0 || iy <= 0) return;
+            var I = ix * iy, sc = I / (r.width * r.height + ha - I);
+            if (deco(e, w.getComputedStyle(e))) sc += 0.05;
+            if (sc > bs) { bs = sc; best = idx; }
+          });
+          if (best < 0) { lines.push(sl.id + "|" + n + "|-1|none"); return; }
+          var t = all[best], r = t.getBoundingClientRect();
+          var g = [r.left - hr.left, r.top - hr.top, hr.right - r.right, hr.bottom - r.bottom].map(function (x) { return (x / s).toFixed(1); }).join("/");
+          lines.push(sl.id + "|" + n + "|" + best + "|" + g + "|" + t.tagName.toLowerCase() + " " + (t.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40) + " | score " + bs.toFixed(2));
+        });
+        out.textContent = lines.join("\n") + "\n…";
+        step();
+      }, 300);
+    })();
+  };
+})();
+</script>
+</body>
+</html>
