@@ -35,7 +35,7 @@ pre{white-space:pre-wrap}
       l.href = "https://fonts.googleapis.com/css2?family=Arimo:wght@200;300;400;500;600&display=swap";
       d.head.appendChild(l);
       var st = d.createElement("style");
-      st.textContent = "#main *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
+      st.textContent = "#main *:not(svg):not(svg *),main *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
       d.head.appendChild(st);
     }
     var st2 = d.createElement("style");
@@ -58,7 +58,7 @@ pre{white-space:pre-wrap}
   function path(el, root) { var p = []; for (var a = el; a && a !== root; a = a.parentElement) { var i = 0, s = a; while ((s = s.previousElementSibling)) i++; p.unshift(a.tagName + i); } return p.join(">"); }
   function run(d, w) {
     var res = [], seen = 0;
-    var parents = d.querySelectorAll("#main *");
+    var parents = d.querySelectorAll("#main *, main *");
     parents.forEach(function (p) {
       if (screen(p)) return;
       var kids = [].filter.call(p.children, function (k) { var r = k.getBoundingClientRect(); return r.width > 120 && r.height > 60; });
