@@ -31,7 +31,7 @@ pre{white-space:pre-wrap}
   var pages = q.get("page") !== null ? [q.get("page")] : ALL;
   var out = document.getElementById("out"), report = [], f;
   var SRC = document.querySelector('script[src$="axe.min.js"]').src;
-  function isScreen(el) { return !!(el && el.closest && el.closest('[class^="vr-"],[class*=" vr-"],.dc-imp,.pv-prev,section.slide.screen')); }
+  function isScreen(el) { return !!(el && el.closest && el.closest('[class^="vr-"],[class*=" vr-"],.dc-imp,.pv-prev,section.slide.screen,.sc-host,[data-sc-name]')); }
   function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
   function inject(d) { return new Promise(function (res) { var s = d.createElement("script"); s.src = SRC; s.onload = res; d.head.appendChild(s); }); }
   function fmtNode(n) {

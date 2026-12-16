@@ -9,7 +9,7 @@ export const BACK_NAV = `<script>(function(){var b=document.querySelector("heade
 export const BACK_LINK = `<a href="../../#cases" class="back">← All cases</a>`;
 
 export const fabHtml = (href, title) =>
-  `<a class="demo-fab" href="${esc(href)}" aria-label="View the ${esc(title)} interactive demo"><span class="demo-fab-i" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>View interactive demo</a>` + FAB_LIFT;
+  `<a class="demo-fab" href="${esc(href)}" aria-label="View interactive demo: ${esc(title)}"><span class="demo-fab-i" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>View interactive demo</a>` + FAB_LIFT;
 
 export const FAB_CSS = `/* demo-fab */
 .demo-fab{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:inline-flex;align-items:center;gap:12px;height:56px;padding:0 26px 0 12px;border-radius:999px;background:#161616;color:#fff;font:600 16px/1 Inter,system-ui,-apple-system,sans-serif;letter-spacing:-.1px;text-decoration:none;white-space:nowrap;box-shadow:0 14px 34px -10px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.14)}

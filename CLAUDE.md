@@ -124,6 +124,7 @@ Every case, new or rebuilt, is checked against the checklist before it is shown 
 The owner's typical errors and the checklist live in the Claude Doc "Medical Cases: типові помилки й чекліст перевірки кейсу" (https://claude.ai/artifact/4YBZUTkpwftUfv3vUpCRc5). Before reporting any case page or demo as done:
 - Open `tools/case-audit.html?page=cases/<slug>/` and `?page=cases/<slug>/demo/` on the live site (also with `&font=arimo`, Mac-like metrics). It reports ROW (matching text in a row of cards wraps to different line counts: rewrite or shorten so all cards match; titles in a row of cards take the same number of lines), ORPHAN, HANG (a heading or lead line ends on a, the, to, for…), UNIT, SIGN, ARROW-TIGHT, SHADOW-CUT / SHADOW-UNDER, SCROLL, CLIPPED, ICON-TINT, OUTLINE-UNEVEN and JUMP. A device cropped by its module by design and the window edge are not reported. Fix every finding or know why it is by design.
 - Demo overview card captions (`.pv-bot span`) take exactly 2 lines (17px).
+- Accessibility: open `tools/a11y-audit.html` (all pages) or `?page=cases/<slug>/` on the live site. It runs axe-core (WCAG 2.2 AA, vendored in `tools/vendor/`) on every page and every demo slide and checks that each focusable element outside product screens shows a focus ring and has a name. Every `SITE` line must be fixed; `SCREEN` lines are inside product screens (pictures of the app) and are known.
 - Then look with your own eyes at 1920 and 2560px and step through every demo slide.
 
 ## Home page (index.html)

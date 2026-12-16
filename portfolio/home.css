@@ -93,7 +93,7 @@ ul, ol { padding: 0; list-style: none; }
 .t-a .ft { margin-top: 0; }
 .t-b { grid-column: span 3; background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .t-b .from, .t-b .ft, .t-b p.note { color: #E3E8FF; }
-.t-b .from s { color: #C7D0FF; }
+.t-b .from s { color: #D3DAFF; }
 .t-c, .t-d { grid-column: span 3; }
 .t-e { grid-column: span 3; background: var(--lime); border-color: #C6E046; text-decoration: none; }
 .t-e .big { font-size: clamp(56px, 5.6vw, 112px); }
