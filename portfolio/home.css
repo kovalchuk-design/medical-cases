@@ -217,7 +217,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
   .t-b, .t-c, .t-d, .t-e { grid-column: span 6; }
   .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .track { --cols: 2.3; --n: 2; }
-  .xp li { grid-template-columns: 1fr auto 2fr auto; }
+  .xp li { grid-template-columns: minmax(8rem, 13rem) 10.5rem minmax(0, 1fr) 7.5rem; }  /* fixed country column: flags line up in every row, close to the company (owner, Dec 16 2026) */
   .xp .dom { display: none; }
 }
 @media (max-width: 860px) {
