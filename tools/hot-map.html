@@ -19,7 +19,7 @@
   var page = new URLSearchParams(location.search).get("page") || "cases/06-carefill/demo/";
   var out = document.getElementById("out"), lines = ["== " + page];
   var f = document.createElement("iframe"); f.style.width = "1920px"; f.style.height = "1080px";
-  f.src = "../" + page; document.body.appendChild(f);
+  f.src = "../" + page + "?nc=" + Date.now(); document.body.appendChild(f);
   function hots(sl) {
     return [].filter.call(sl.querySelectorAll("a"), function (a) {
       if (a.textContent.trim()) return false;
