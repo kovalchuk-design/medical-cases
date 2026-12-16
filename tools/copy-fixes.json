@@ -116,6 +116,10 @@
     [
       "Red flags escalated within 1 hour in clinic hours<",
       "Red flags escalated in 1 hour, clinic hours<"
+    ],
+    [
+      "<span style=\"display:inline-block;margin:0 1.1em;font-size:0.3em;font-weight:300;color:#8A93A3;vertical-align:0.62em;letter-spacing:0\">→</span>",
+      "<span class=\"kpi-arr\" style=\"color:#8A93A3\">→</span>"
     ]
   ]
 }

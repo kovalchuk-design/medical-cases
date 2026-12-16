@@ -163,7 +163,8 @@ pre{white-space:pre-wrap}
     for (var n; (n = tw.nextNode());) {
       var p = n.parentElement; if (!p || screen(p) || p.closest("svg,script,style")) continue;
       var fs = parseFloat(w.getComputedStyle(p).fontSize); if (!visible(p, w)) continue;
-      var big = p.closest(".u,.u-pre,.kpi-arr") ? parseFloat(w.getComputedStyle(p.closest(".u,.u-pre,.kpi-arr").parentElement).fontSize) : fs;
+      var wrap = p.closest(".u,.u-pre,.kpi-arr") || (p.textContent.trim() === "→" ? p : null);
+      var big = wrap ? parseFloat(w.getComputedStyle(wrap.parentElement).fontSize) : fs;
       if (big < 40) continue;
       var v = n.nodeValue;
       if (!p.closest(".u") && /\d[\s ]?(%|min|h|d|s|x|pts?)(?![a-z])/i.test(v))
@@ -172,7 +173,7 @@ pre{white-space:pre-wrap}
         res.push("SIGN " + tag + where(p) + " | sign at full size in " + short(p.textContent));
       var ai = v.indexOf("→");
       if (ai >= 0) {
-        var host = p.closest(".kpi-arr") || p;
+        var host = wrap || p;
         var ratio = (parseFloat(w.getComputedStyle(p).fontSize) / big).toFixed(2);
         var r = d.createRange(); r.setStart(n, ai); r.setEnd(n, ai + 1); var ar = r.getBoundingClientRect();
         var blk = host.parentElement, wr = blk.getBoundingClientRect();

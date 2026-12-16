@@ -109,6 +109,17 @@ body{margin:0}.vr-LimeBooked a{color:#1F1F1E}.vr-LimeBooked a:hover{color:#00000
 </style>
 
 <style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
+<style id="case-motion">
+html.mo #main section[aria-label^="Module"]>*>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
+html.mo #main section[aria-label^="Module"]>*>*.mo-in{opacity:1;transform:none;filter:none}
+html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
+.mo-num{font-variant-numeric:tabular-nums}
+#main section[aria-label="Module 9"] .bh-abs:has(>div[style*="58px"]){transition:translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){#main section[aria-label="Module 9"] .bh-abs:has(>div[style*="58px"]):hover{translate:0 -4px;box-shadow:0 30px 70px rgba(39,56,105,.12)}}
+
+@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>*>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}#main section[aria-label="Module 9"] .bh-abs:has(>div[style*="58px"]){translate:none!important;transition:none!important}}
+</style>
+<script id="case-motion-head">if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><a href="../../#cases" class="back">← All cases</a><nav aria-label="VisitReady"><a href="./" aria-current="page">Case</a><a href="demo/">Interactive demo</a><a href="https://www.figma.com/design/YxaZkKeULhsAPNH6qI1GjX" rel="noopener">Figma file</a></nav></header><script>(function(){var b=document.querySelector("header.site .back");if(!b)return;b.addEventListener("click",function(e){try{var r=new URL(document.referrer),h=new URL(b.href);if(r.origin===location.origin&&r.pathname.replace(/index\.html$/,"")===h.pathname&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script><a class="demo-fab" href="demo/" aria-label="View the VisitReady interactive demo"><span class="demo-fab-i" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>View interactive demo</a><script>addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".demo-fab"),t=document.querySelector(".site-foot");if(!f||!t)return;function p(){var o=innerHeight-t.getBoundingClientRect().top;f.style.marginBottom=o>0?o+"px":""}addEventListener("scroll",p,{passive:true});addEventListener("resize",p);p()});</script>
@@ -259,4 +270,30 @@ body{margin:0}.vr-LimeBooked a{color:#1F1F1E}.vr-LimeBooked a:hover{color:#00000
 </main>
 <footer class="site-foot"><p><span class="fc">© 2026 Serhii Kovalchuk · </span>Client work under NDA · names and logos changed, results are real</p></footer>
 <script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
+<script id="case-motion-js">(function(){
+var root=document.documentElement;if(!root.classList.contains('mo')||!('IntersectionObserver' in window)){root.classList.remove('mo');return}
+var COUNT="section[aria-label=\"Module 3\"] .bh-abs>div[style*=\"font-weight:300\"],section[aria-label=\"Module 9\"] .bh-abs>div[style*=\"58px\"]";
+function ease(t){return 1-Math.pow(1-t,4)}
+function fmt(v,src){var d=(src.split('.')[1]||'').length;var s=v.toFixed(d);if(src.indexOf(',')>=0){var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');s=p.join('.')}return s}
+function counter(el){var tn=null,ar=null,pre='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===1&&c.classList.contains('kpi-arr')){ar=c;break}}var n0=el.firstChild;if(ar){for(var q=el.firstChild;q!==ar;q=q.nextSibling)pre+=q.textContent;n0=ar.nextSibling;if(!/\d/.test(pre))ar=null}for(var n=n0;n;n=n.nextSibling){if(n.nodeType===3&&/\d/.test(n.nodeValue)){tn=n;break}}if(!tn)return null;var t=tn.nodeValue;if(ar){el.dataset.moFrom=(pre.match(/[\d][\d.,]*/)||['0'])[0].replace(/,/g,'')}
+ if(/^\s*</.test(t)||/^\s*[<\u2264]/.test(el.textContent))return null;var to,from,head='',tail='',src;
+ var a=t.indexOf('\u2192');
+ if(a>=0){var left=t.slice(0,a+1),right=t.slice(a+1);var m=right.match(/[\d][\d.,]*/);var f=left.match(/[\d][\d.,]*/);if(!m||!f)return null;src=m[0];to=parseFloat(src.replace(/,/g,''));from=parseFloat(f[0].replace(/,/g,''));head=left+right.slice(0,m.index);tail=right.slice(m.index+src.length)}
+ else{var m2=t.match(/[\d][\d.,]*/);if(!m2)return null;src=m2[0];to=parseFloat(src.replace(/,/g,''));from=el.dataset.moFrom?parseFloat(el.dataset.moFrom):0;head=t.slice(0,m2.index);tail=t.slice(m2.index+src.length)}
+ if(!to&&to!==0||to===0||from===to)return null;
+ if(!el.hasAttribute('aria-label'))el.setAttribute('aria-label',el.textContent.trim());tn.nodeValue=head+fmt(from,src)+tail;
+ return function(){el.classList.add('mo-num');var t0=performance.now(),D=1400;(function step(now){var k=Math.max(0,Math.min(1,(now-t0)/D));tn.nodeValue=head+fmt(from+(to-from)*ease(k),src)+tail;if(k<1)requestAnimationFrame(step);else{tn.nodeValue=t;el.classList.remove('mo-num')}})(t0)}}
+function bar(b){var fill=b.querySelector('.bfill');if(!fill)return null;var w=fill.style.width,fr=b.querySelector('.bfrom'),bub=b.querySelector('.bub');var start=fr?fr.style.left:'0%';
+ fill.classList.add('mo-bar');fill.style.width=start;var bl=null;if(bub){bl=bub.style.left;bub.classList.add('mo-bar');bub.style.left='calc('+start+' - 25px)'}
+ if(bub&&fr){var fb=(fr.textContent.match(/[\d.]+/)||[])[0];if(fb)bub.dataset.moFrom=fb}var c=bub?counter(bub):null;
+ return function(){fill.style.width=w;if(bub)bub.style.left=bl;if(c)c()}}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target;el.classList.add('mo-in');(el.__mo||[]).forEach(function(f){setTimeout(f,250)})})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
+document.querySelectorAll('#main section[aria-label^="Module"]>*').forEach(function(mod){var kids=[].slice.call(mod.children),i=0;
+ kids.forEach(function(k){var cs=getComputedStyle(k);if(k.offsetWidth>=1300&&k.offsetHeight>=mod.offsetHeight*.9){k.classList.add('mo-skip');return}
+  k.style.setProperty('--mo-d',Math.min(i*70,420)+'ms');i++;k.__mo=[];
+  k.querySelectorAll(COUNT).forEach(function(n){var f=counter(n);if(f)k.__mo.push(f)});
+  if(k.matches&&k.matches(COUNT)){var f0=counter(k);if(f0)k.__mo.push(f0)}
+  k.querySelectorAll('.bar').forEach(function(b){var f=bar(b);if(f)k.__mo.push(f)});
+  io.observe(k)})});
+})();</script>
 </body></html>

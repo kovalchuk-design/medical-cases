@@ -17,15 +17,15 @@ const CARDS = opt("cards", "");
 const DRIFT = opt("drift", "");
 
 const css = `<style id="case-motion">
-html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
-html.mo #main section[aria-label^="Module"]>div>*.mo-in{opacity:1;transform:none;filter:none}
+html.mo #main section[aria-label^="Module"]>*>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
+html.mo #main section[aria-label^="Module"]>*>*.mo-in{opacity:1;transform:none;filter:none}
 html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
 .mo-num{font-variant-numeric:tabular-nums}
 ${CARDS ? `${CARDS.split(",").map(s => "#main " + s.trim()).join(",")}{transition:translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){${CARDS.split(",").map(s => "#main " + s.trim() + ":hover").join(",")}{translate:0 -4px;box-shadow:0 30px 70px rgba(39,56,105,.12)}}` : ""}
 ${DRIFT ? `@supports (animation-timeline: view()){${DRIFT.split(",").map(s => "#main " + s.trim()).join(",")}{animation:mo-drift linear both;animation-timeline:view();animation-range:cover}}
 @keyframes mo-drift{from{translate:0 18px}to{translate:0 -18px}}` : ""}
-@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}${CARDS ? CARDS.split(",").map(s => "#main " + s.trim()).join(",") + "{translate:none!important;transition:none!important}" : ""}${DRIFT ? DRIFT.split(",").map(s => "#main " + s.trim()).join(",") + "{animation:none!important}" : ""}}
+@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>*>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}${CARDS ? CARDS.split(",").map(s => "#main " + s.trim()).join(",") + "{translate:none!important;transition:none!important}" : ""}${DRIFT ? DRIFT.split(",").map(s => "#main " + s.trim()).join(",") + "{animation:none!important}" : ""}}
 </style>
 <script id="case-motion-head">if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>`;
 
@@ -47,7 +47,7 @@ function bar(b){var fill=b.querySelector('.bfill');if(!fill)return null;var w=fi
  if(bub&&fr){var fb=(fr.textContent.match(/[\\d.]+/)||[])[0];if(fb)bub.dataset.moFrom=fb}var c=bub?counter(bub):null;
  return function(){fill.style.width=w;if(bub)bub.style.left=bl;if(c)c()}}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target;el.classList.add('mo-in');(el.__mo||[]).forEach(function(f){setTimeout(f,250)})})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
-document.querySelectorAll('#main section[aria-label^="Module"]>div').forEach(function(mod){var kids=[].slice.call(mod.children),i=0;
+document.querySelectorAll('#main section[aria-label^="Module"]>*').forEach(function(mod){var kids=[].slice.call(mod.children),i=0;
  kids.forEach(function(k){var cs=getComputedStyle(k);if(k.offsetWidth>=1300&&k.offsetHeight>=mod.offsetHeight*.9){k.classList.add('mo-skip');return}
   k.style.setProperty('--mo-d',Math.min(i*70,420)+'ms');i++;k.__mo=[];
   k.querySelectorAll(COUNT).forEach(function(n){var f=counter(n);if(f)k.__mo.push(f)});

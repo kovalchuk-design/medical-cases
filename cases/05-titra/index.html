@@ -717,19 +717,20 @@ body{margin:0}
 
 
 
+
+<style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
 <style id="case-motion">
-html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
-html.mo #main section[aria-label^="Module"]>div>*.mo-in{opacity:1;transform:none;filter:none}
+html.mo #main section[aria-label^="Module"]>*>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
+html.mo #main section[aria-label^="Module"]>*>*.mo-in{opacity:1;transform:none;filter:none}
 html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
 .mo-num{font-variant-numeric:tabular-nums}
 #main .kp>div,#main .rs>div,#main .cd{transition:translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
 @media (hover:hover){#main .kp>div:hover,#main .rs>div:hover,#main .cd:hover{translate:0 -4px;box-shadow:0 30px 70px rgba(39,56,105,.12)}}
 @supports (animation-timeline: view()){#main .ph{animation:mo-drift linear both;animation-timeline:view();animation-range:cover}}
 @keyframes mo-drift{from{translate:0 18px}to{translate:0 -18px}}
-@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}#main .kp>div,#main .rs>div,#main .cd{translate:none!important;transition:none!important}#main .ph{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>*>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}#main .kp>div,#main .rs>div,#main .cd{translate:none!important;transition:none!important}#main .ph{animation:none!important}}
 </style>
 <script id="case-motion-head">if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>
-<style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="site"><a href="../../#cases" class="back">← All cases</a><nav aria-label="Titra"><a href="./" aria-current="page">Case</a><a href="demo/">Interactive demo</a></nav></header><script>(function(){var b=document.querySelector("header.site .back");if(!b)return;b.addEventListener("click",function(e){try{var r=new URL(document.referrer),h=new URL(b.href);if(r.origin===location.origin&&r.pathname.replace(/index\.html$/,"")===h.pathname&&history.length>1){e.preventDefault();history.back()}}catch(_){}})})();</script><a class="demo-fab" href="demo/" aria-label="View the Titra interactive demo"><span class="demo-fab-i" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5Z"/></svg></span>View interactive demo</a><script>addEventListener("DOMContentLoaded",function(){var f=document.querySelector(".demo-fab"),t=document.querySelector(".site-foot");if(!f||!t)return;function p(){var o=innerHeight-t.getBoundingClientRect().top;f.style.marginBottom=o>0?o+"px":""}addEventListener("scroll",p,{passive:true});addEventListener("resize",p);p()});</script>
@@ -4179,6 +4180,7 @@ class Component extends DCLogic {
 
 
 
+
 <script id="case-motion-js">(function(){
 var root=document.documentElement;if(!root.classList.contains('mo')||!('IntersectionObserver' in window)){root.classList.remove('mo');return}
 var COUNT=".kp .big,.cd .big,.gl .n,.rs .big,.big2,.side .n";
@@ -4197,7 +4199,7 @@ function bar(b){var fill=b.querySelector('.bfill');if(!fill)return null;var w=fi
  if(bub&&fr){var fb=(fr.textContent.match(/[\d.]+/)||[])[0];if(fb)bub.dataset.moFrom=fb}var c=bub?counter(bub):null;
  return function(){fill.style.width=w;if(bub)bub.style.left=bl;if(c)c()}}
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);var el=e.target;el.classList.add('mo-in');(el.__mo||[]).forEach(function(f){setTimeout(f,250)})})},{rootMargin:'0px 0px -12% 0px',threshold:0.12});
-document.querySelectorAll('#main section[aria-label^="Module"]>div').forEach(function(mod){var kids=[].slice.call(mod.children),i=0;
+document.querySelectorAll('#main section[aria-label^="Module"]>*').forEach(function(mod){var kids=[].slice.call(mod.children),i=0;
  kids.forEach(function(k){var cs=getComputedStyle(k);if(k.offsetWidth>=1300&&k.offsetHeight>=mod.offsetHeight*.9){k.classList.add('mo-skip');return}
   k.style.setProperty('--mo-d',Math.min(i*70,420)+'ms');i++;k.__mo=[];
   k.querySelectorAll(COUNT).forEach(function(n){var f=counter(n);if(f)k.__mo.push(f)});
