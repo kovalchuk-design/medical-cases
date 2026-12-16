@@ -63,10 +63,12 @@ pre{white-space:pre-wrap}
       if (screen(p)) return;
       var kids = [].filter.call(p.children, function (k) { var r = k.getBoundingClientRect(); return r.width > 120 && r.height > 60; });
       if (kids.length < 2) return;
-      // a row: same top, same width, same tag
-      var r0 = kids[0].getBoundingClientRect();
-      var row = kids.filter(function (k) { var r = k.getBoundingClientRect(); return Math.abs(r.top - r0.top) < 6 && Math.abs(r.width - r0.width) < 8 && k.tagName === kids[0].tagName; });
-      if (row.length < 2) return;
+      // rows: children with the same top, the same width and the same tag
+      var groups = {};
+      kids.forEach(function (k) { var r = k.getBoundingClientRect(); var key = k.tagName + "|" + Math.round(r.top / 8) + "|" + Math.round(r.width / 10); (groups[key] = groups[key] || []).push(k); });
+      Object.keys(groups).forEach(function (gk) { var row = groups[gk]; if (row.length < 2) return; check(row, p); });
+    });
+    function check(row, p) {
       seen++;
       var map = {};
       row.forEach(function (card, ci) {
@@ -85,7 +87,7 @@ pre{white-space:pre-wrap}
           res.push(lab + " | " + a.map(function (x) { return x.n + "× " + JSON.stringify(x.t); }).join("  ||  "));
         }
       });
-    });
+    }
     out.textContent = "page " + page + " font " + (font || "page") + " rows " + seen + "\n\n" + (res.length ? res.join("\n") : "no mismatches");
     out.setAttribute("data-done", "1");
   }
