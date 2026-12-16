@@ -105,7 +105,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:${bg};-webkit-text-siz
 @media (prefers-reduced-motion:reduce){.demo-hint{transition:none}}
 @media (max-width:760px){.demo-close,.demo-back{top:10px;height:36px;padding:0 12px 0 10px;font-size:13px;gap:6px}.demo-close{right:10px}.demo-back{left:10px}}
 .demo-rotate{position:fixed;left:50%;transform:translateX(-50%);z-index:19;margin:0;display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(22,22,22,.86);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
-@media (orientation:portrait) and (max-width:760px){.demo-rotate{display:inline-flex}}
+@media (orientation:portrait) and (max-width:1100px){.demo-rotate{display:inline-flex}}
 #bgfill{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
 #bgin{position:absolute;left:0;top:0;transform-origin:0 0}
 #bgin>*{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
@@ -134,7 +134,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:${bg};-webkit-text-siz
 ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id}" data-title="${esc(s.title)}" data-w="${s.w}" data-h="${s.h}" style="width:${s.w}px;height:${s.h}px" aria-label="${esc(s.title)}" hidden>${s.html}</section>`).join("\n")}
 </main>
 <p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
-<p class="demo-rotate" id="rotate" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 3-5M21 15a9 9 0 0 1-3 5"/></svg>Turn your phone sideways for a bigger view</p>
+<p class="demo-rotate" id="rotate" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 3-5M21 15a9 9 0 0 1-3 5"/></svg>Turn your screen sideways for a bigger view</p>
 <p class="sr" id="live" aria-live="polite"></p>
 <script>
 (function () {
