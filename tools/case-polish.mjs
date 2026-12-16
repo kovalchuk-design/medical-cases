@@ -167,8 +167,15 @@ function polish(file) {
 
   // 3. shadows past the module box
   let nBands = 0;
-  mainHtml = mainHtml.replace(/<div class="band([^"]*)"([^>]*)>(<div class="wrap"><section aria-label="Module \d+"><(?:div|section)[^>]*?style="[^"]*?height:\s*([\d.]+)px[^"]*"[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
+  mainHtml = mainHtml.replace(/<div class="band([^"]*)"([^>]*)>((?:<div [^>]*><\/div>)*<div class="wrap"><section aria-label="Module \d+"><(?:div|section)[^>]*?style="[^"]*?height:\s*([\d.]+)px[^"]*"[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
     (m, cls, rest, head, hStr, body) => {
+      // re-run: undo this pass's own marks first, so the clip is worked out again from the current markup
+      if (/\bsh-bleed\b/.test(cls)) {
+        cls = cls.replace(/\s*\bsh-bleed\b/, "");
+        rest = rest.replace(/z-index:\d+;?/, "").replace(/\sstyle=""/, "");
+        head = head.replace(/overflow:visible!important;clip-path:inset\([^)]*\);/, "");
+        m = `<div class="band${cls}"${rest}>${head}${body}`;
+      }
       const H = px(hStr), W = 1400;
       const need = { t: 0, r: 0, b: 0, l: 0 };
       const re = /style="([^"]*box-shadow:[^"]*)"/g; let mm;
@@ -183,8 +190,23 @@ function polish(file) {
         need.t = Math.max(need.t, sh.t - y); need.b = Math.max(need.b, y + h + sh.b - H);
         need.l = Math.max(need.l, sh.l - x); need.r = Math.max(need.r, x + w + sh.r - W);
       }
+      // a device or picture that runs past the 1400px column by design runs on to the window edge instead of being
+      // cut in the middle of a wide screen (owner, Dec 16 2026: Carefill hero laptop). Full-size layers (0..1400) don't count.
+      const cross = { l: false, r: false };
+      const re2 = /style="([^"]*)"/g; let m2;
+      while ((m2 = re2.exec(body))) {
+        const st = m2[1];
+        if (!/position:\s*absolute/.test(st)) continue;
+        const L = st.match(/(?:^|;)\s*left:\s*(-?[\d.]+)px/), Wd = st.match(/(?:^|;)\s*width:\s*([\d.]+)px/);
+        if (!L || !Wd) continue;
+        const x = px(L[1]), w = px(Wd[1]);
+        if (w >= 200 && x > 0 && x + w > W + 8) cross.r = true;
+        if (w >= 200 && x < -8 && x + w < W) cross.l = true;
+      }
+      if (cross.r) need.r = Math.max(need.r, 2000);
+      if (cross.l) need.l = Math.max(need.l, 2000);
       // a .bleed band (dc-to-case --bleed) keeps its own overflow: opening it lets its glows spill into the next band
-      if (Math.max(need.t, need.r, need.b, need.l) <= 1 || /sh-bleed|\bbleed\b/.test(cls)) return m;
+      if (Math.max(need.t, need.r, need.b, need.l) <= 1 || /\bbleed\b/.test(cls)) return m;
       nBands++;
       const c = v => (v > 1 ? `-${Math.ceil(v) + 4}px` : "0");
       // a .bleed band's glows run past 1400px on purpose (dc-to-case --bleed): never clip its sides
