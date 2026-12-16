@@ -40,7 +40,7 @@ def css_sizes(soup):
         txt = re.sub(r"/\*[\s\S]*?\*/", "", st.string or "")
         txt = re.sub(r"@media[^{]*\{([\s\S]*?\})\s*\}", "", txt)  # skip media blocks
         for sel, body in re.findall(r"([^{}]+)\{([^{}]*)\}", txt):
-            m = re.search(r"font-size:\s*(\d+(?:\.\d+)?)px", body)
+            m = re.search(r"font-size:\s*(\d+(?:\.\d+)?)px", body) or re.search(r"(?:^|;)\s*font:[^;]*?(\d+(?:\.\d+)?)px", body)
             if not m or "@" in sel:
                 continue
             for one in sel.split(","):
@@ -59,7 +59,7 @@ def font_px(el, sizes):
     scale = 1.0
     while el is not None and getattr(el, "name", None) and el.name != "[document]":
         st = el.get("style", "") or ""
-        m = re.search(r"font-size:\s*(\d+(?:\.\d+)?)(px|em)", st)
+        m = re.search(r"font-size:\s*(\d+(?:\.\d+)?)(px|em)", st) or re.search(r"(?:^|;)\s*font:[^;]*?(\d+(?:\.\d+)?)(px|em)", st)
         if m:
             if m.group(2) == "px":
                 return float(m.group(1)) * scale
