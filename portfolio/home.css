@@ -174,10 +174,14 @@ ul, ol { padding: 0; list-style: none; }
 
 /* experience */
 .xp { border-top: 1px solid var(--ink); }
-.xp li { display: grid; grid-template-columns: 1.1fr 1.3fr 2.6fr .9fr; gap: 24px; align-items: baseline; padding: clamp(20px, 2vw, 32px) 0; border-bottom: 1px solid var(--line); transition: background .2s; }
+.xp li { display: grid; grid-template-columns: 1fr .75fr 1.2fr 2.5fr .8fr; gap: 24px; align-items: baseline; padding: clamp(20px, 2vw, 32px) 0; border-bottom: 1px solid var(--line); transition: background .2s; }
 .xp li:hover { background: linear-gradient(90deg, transparent, #11121406, transparent); }
 .xp .co { font-size: clamp(24px, 2.2vw, 40px); font-weight: 600; letter-spacing: -.03em; line-height: 1.05; }
 .xp .dom { color: var(--ink-2); }
+.xp .geo { display: inline-flex; align-items: center; gap: 10px; color: var(--ink-2); font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+.xp .flags { display: inline-flex; }
+.xp .flag { width: 22px; height: 22px; flex: none; border-radius: 50%; }
+.xp .flag + .flag { margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
 .xp .what { color: var(--ink-2); max-width: 60ch; }
 .xp .yr { text-align: right; color: var(--ink-3); }
 .xp-foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; color: var(--ink-2); }
@@ -212,7 +216,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
   .t-b, .t-c, .t-d, .t-e { grid-column: span 6; }
   .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .track { --cols: 2.3; --n: 2; }
-  .xp li { grid-template-columns: 1fr 2fr auto; }
+  .xp li { grid-template-columns: 1fr auto 2fr auto; }
   .xp .dom { display: none; }
 }
 @media (max-width: 860px) {
@@ -223,6 +227,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
   .arrows { margin-left: 0; }
   .links { grid-template-columns: 1fr; }
   .xp li { grid-template-columns: 1fr auto; }
+  .xp .geo { grid-column: 1 / -1; grid-row: 2; }
   .xp .what { grid-column: 1 / -1; }
 }
 @media (max-width: 640px) {
