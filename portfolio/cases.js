@@ -11,7 +11,7 @@ window.CASES = [
   {
     n: "01", slug: "01-rosterline", title: "Rosterline",
     kind: ["ops","clinician"], metric: { v: "120 → 35 min", l: "to rebook a provider’s sick day" }, demo: "demo/",
-    tagline: "Rebook a sick day in 35 minutes, not 2 hours.",
+    tagline: "Rebook a sick day in 35 minutes, not two hours.",
     tags: ["Healthcare SaaS", "Provider scheduling"],
     platform: "Web SaaS + iOS", status: "ready",
     figma: "https://www.figma.com/design/Xpl0Fa7f8VpRiwWe2F6znZ",

@@ -21,7 +21,7 @@
     return '<li data-kind="' + esc((c.kind || []).join(" ")) + '">' +
       '<a class="cc-link" href="' + base + '">' +
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '">' +
-          '<iframe src="' + base + 'cover.html?v=7' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
+          '<iframe src="' + base + 'cover.html?v=8' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
           '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono"><span class="cc-n">' + esc(c.n) + ' ·</span>' + esc(c.platform) + '</span></div>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
@@ -32,7 +32,7 @@
     '</li>';
   });
   if (later.length) {
-    cards.push('<li data-kind="all"><div class="cc-more"><p class="mono" style="color:var(--ink-3)">In progress</p><h3>' + later.length + ' more cases on the way</h3><p>Same format: a full case page and a clickable demo.</p><ul>' +
+    cards.push('<li data-kind="all"><div class="cc-more"><p class="mono" style="color:var(--ink-3)">In progress</p><h3>' + later.length + ' more cases on the way</h3><p>Same format: a full case page and an interactive demo.</p><ul>' +
       later.map(function (c) { return "<li>" + esc(c.title) + "<span>" + esc(c.tags[0]) + "</span></li>"; }).join("") + '</ul></div></li>');
   }
   track.innerHTML = cards.join("");

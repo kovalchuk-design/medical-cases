@@ -1,6 +1,6 @@
 # Repo rules for Claude
 
-- Owner: Sergei K., Senior UX/UI Product Designer. Reply in Ukrainian; UI copy, case text and commit messages in English.
+- Owner: Serhii K. (Serhii Kovalchuk; owner, Dec 16 2026: this spelling everywhere), Senior UX/UI Product Designer. Reply in Ukrainian; UI copy, case text and commit messages in English.
 - Purpose: **Case Studio** — a Figma-like workspace for 11 healthcare cases, and the place where new projects are designed in code (Claude Design is no longer available). Desktop only.
 - Push straight to `main` (agreed fast mode); GitHub Pages deploys on push: https://kovalchuk-design.github.io/medical-cases/
 - Static HTML/CSS/vanilla ES modules, no build step, no frameworks unless the owner asks. Node scripts in `tools/` run only locally (`npm i` first).
