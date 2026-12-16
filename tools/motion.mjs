@@ -35,7 +35,7 @@ var COUNT=${JSON.stringify(COUNT)};
 function ease(t){return 1-Math.pow(1-t,4)}
 function fmt(v,src){var d=(src.split('.')[1]||'').length;var s=v.toFixed(d);if(src.indexOf(',')>=0){var p=s.split('.');p[0]=p[0].replace(/\\B(?=(\\d{3})+(?!\\d))/g,',');s=p.join('.')}return s}
 function counter(el){var tn=null,ar=null,pre='';for(var c=el.firstChild;c;c=c.nextSibling){if(c.nodeType===1&&c.classList.contains('kpi-arr')){ar=c;break}}var n0=el.firstChild;if(ar){for(var q=el.firstChild;q!==ar;q=q.nextSibling)pre+=q.textContent;n0=ar.nextSibling;if(!/\\d/.test(pre))ar=null}for(var n=n0;n;n=n.nextSibling){if(n.nodeType===3&&/\\d/.test(n.nodeValue)){tn=n;break}}if(!tn)return null;var t=tn.nodeValue;if(ar){el.dataset.moFrom=(pre.match(/[\\d][\\d.,]*/)||['0'])[0].replace(/,/g,'')}
- if(/^\\s*</.test(t))return null;var to,from,head='',tail='',src;
+ if(/^\\s*</.test(t)||/^\\s*[<\\u2264]/.test(el.textContent))return null;var to,from,head='',tail='',src;
  var a=t.indexOf('\\u2192');
  if(a>=0){var left=t.slice(0,a+1),right=t.slice(a+1);var m=right.match(/[\\d][\\d.,]*/);var f=left.match(/[\\d][\\d.,]*/);if(!m||!f)return null;src=m[0];to=parseFloat(src.replace(/,/g,''));from=parseFloat(f[0].replace(/,/g,''));head=left+right.slice(0,m.index);tail=right.slice(m.index+src.length)}
  else{var m2=t.match(/[\\d][\\d.,]*/);if(!m2)return null;src=m2[0];to=parseFloat(src.replace(/,/g,''));from=el.dataset.moFrom?parseFloat(el.dataset.moFrom):0;head=t.slice(0,m2.index);tail=t.slice(m2.index+src.length)}

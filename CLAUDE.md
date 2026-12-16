@@ -74,8 +74,10 @@ After building or rebuilding any case page (`dc-to-page` / `dc-to-case`), run, i
 node tools/case-polish.mjs cases/<slug>/index.html      # screens are pictures: no live links (tel:, Continue), no inner scroll over the phone camera; shadows that pass the module box are let through
 python3 -I tools/side-gradients.py cases/<slug>/index.html   # side fields use the module's own vertical gradient where it matches, so there is no faint seam at the 1400px edge
 node tools/solid-bands.mjs cases/<slug>/index.html
+python3 -I tools/kpi-units.py cases/<slug>/index.html  # units and leading signs in big numbers a step smaller
 ```
 - Arrow between two values (owner, Dec 16 2026, everywhere: case pages, demos, home): always a clear space between the arrow and each value (about .3em of the digits), never touching. In demo KPI cards (60px digits) the arrow icon is 0.51em; on case pages with massive digits it is half the digit size.
+- Units and signs in big numbers (owner, Dec 16 2026, everywhere: case pages, demos, home): the unit after a number (%, min, h, d, s) is 0.75 of the digit size on the same baseline (`.u`); a leading sign (<, ≥, ≈, ~) is .58em raised to the middle of the digits (`.u-pre`). `tools/kpi-units.py` does it for figures ≥ 40px outside product screens; home does it in `units()` in `portfolio/home.js` and in `index.html`. Units that are already smaller in the artifact (Rosterline, Carefill labels) stay as they are.
 - Big "A→B" numbers (KPI cards): the arrow is half the digit size (owner, Dec 16 2026). `case-polish.mjs` wraps it in `.kpi-arr` (font-size .5em, raised .2em); `motion.mjs` counts the number after it from the number before it.
 - Why links were live: the case page is rendered from the real app screens, so their `<a href>` (tel:911, Continue, sheet rows) came along. Screens on a case page are illustrations; the clickable version is the demo.
 - A band whose shadow runs down gets a higher `z-index` than the band after it (`200 - module number`), otherwise the next band's background covers the shadow. Check every phone and card shadow at the module edges live.
@@ -88,6 +90,7 @@ Each case page has a fixed "View interactive demo" button (`tools/demo-button.mj
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser
 node tools/demo-polish.mjs cases/<slug>/demo/index.html                              # screens fixed (no inner scroll), previews static on hover, ex-button labels centred
+python3 -I tools/kpi-units.py cases/<slug>/demo/index.html                          # units/signs in big numbers .75em / .58em
 node tools/add-demo-button.mjs <slug> [demo/]                                                 # or dc-to-page --demo demo/
 node tools/nda-copy.mjs
 ```

@@ -241,3 +241,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
   .js .rv { opacity: 1; transform: none; }
 }
 @media print { .top, .fab, .arrows { display: none; } }
+
+/* units and leading signs a step smaller than the digits (owner, Dec 16 2026) */
+.u { font-size: .75em; }
+.u-pre { font-size: .58em; vertical-align: .16em; margin-right: .14em; }

@@ -1,6 +1,8 @@
 // Home page: case gallery (live HTML covers), filter, arrows, reveal, floating contact.
 (function () {
   var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  // units and leading signs a step smaller than the digits (owner, Dec 16 2026)
+  function units(h) { return h.replace(/^(\s*)(&lt;|&gt;|[≤≥≈~])/, '$1<span class="u-pre">$2</span>').replace(/(\d)(\s?)(%|min|h|d|s)(?![A-Za-z0-9])/g, '$1$2<span class="u">$3</span>'); }
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var KINDS = [
     { id: "all", label: "All" },
@@ -23,7 +25,7 @@
         '<div class="cc-body">' +
           '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono"><span class="cc-n">' + esc(c.n) + ' ·</span>' + esc(c.platform) + '</span></div>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
-          '<p class="cc-metric"><b>' + esc(c.metric.v) + '</b><span>' + esc(c.metric.l) + '</span></p>' +
+          '<p class="cc-metric"><b>' + units(esc(c.metric.v)) + '</b><span>' + esc(c.metric.l) + '</span></p>' +
         '</div></a>' +
       '<div class="cc-foot"><ul class="cc-tags" aria-label="Tags">' + c.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>' +
         '<a class="cc-demo" href="' + base + esc(c.demo || "demo/") + '" aria-label="Open the ' + esc(c.title) + ' interactive demo"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>Demo</a>' +
