@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Line audit</title>
+<link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{font:14px/1.5 system-ui,sans-serif;margin:16px}
+iframe{width:1920px;height:1200px;border:0;position:absolute;left:-99999px;top:0}
+pre{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<!--
+  Dev check (owner's rule, Dec 16 2026): in a row of cards, matching text (title, description, label)
+  takes the same number of lines in every card. Open:
+  tools/line-audit.html?page=cases/05-titra/            (fonts as the page has them)
+  tools/line-audit.html?page=cases/05-titra/&font=arimo (Helvetica-like metrics, as on a Mac)
+  The report lists each row whose matching text wraps differently.
+-->
+<pre id="out">running…</pre>
+<iframe id="f"></iframe>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var page = q.get("page") || "cases/05-titra/";
+  var font = q.get("font");
+  var f = document.getElementById("f"), out = document.getElementById("out");
+  f.src = "../" + page;
+  f.onload = function () {
+    var d = f.contentDocument, w = f.contentWindow;
+    if (font === "arimo") {
+      var l = d.createElement("link"); l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Arimo:wght@200;300;400;500;600&display=swap";
+      d.head.appendChild(l);
+      var st = d.createElement("style");
+      st.textContent = "#main *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
+      d.head.appendChild(st);
+    }
+    var st2 = d.createElement("style");
+    st2.textContent = "*{transition:none!important;animation:none!important}.mo-in,.mo *{opacity:1!important;transform:none!important;translate:none!important;filter:none!important}";
+    d.head.appendChild(st2);
+    setTimeout(function () { run(d, w); }, 2500);
+  };
+  function screen(el) {
+    for (var a = el; a && a.classList; a = a.parentElement) {
+      for (var i = 0; i < a.classList.length; i++) { var c = a.classList[i]; if (/^vr-/.test(c) || c === "sc-host" || c === "dc-imp") return true; }
+    }
+    return false;
+  }
+  function lines(el, w) {
+    var cs = w.getComputedStyle(el), lh = parseFloat(cs.lineHeight);
+    if (!lh) lh = parseFloat(cs.fontSize) * 1.2;
+    var r = d2(el); return Math.max(1, Math.round(r / lh));
+  }
+  function d2(el) { var r = el.getBoundingClientRect(); return r.height; }
+  function path(el, root) { var p = []; for (var a = el; a && a !== root; a = a.parentElement) { var i = 0, s = a; while ((s = s.previousElementSibling)) i++; p.unshift(a.tagName + i); } return p.join(">"); }
+  function run(d, w) {
+    var res = [], seen = 0;
+    var parents = d.querySelectorAll("#main *");
+    parents.forEach(function (p) {
+      if (screen(p)) return;
+      var kids = [].filter.call(p.children, function (k) { var r = k.getBoundingClientRect(); return r.width > 120 && r.height > 60; });
+      if (kids.length < 2) return;
+      // a row: same top, same width, same tag
+      var r0 = kids[0].getBoundingClientRect();
+      var row = kids.filter(function (k) { var r = k.getBoundingClientRect(); return Math.abs(r.top - r0.top) < 6 && Math.abs(r.width - r0.width) < 8 && k.tagName === kids[0].tagName; });
+      if (row.length < 2) return;
+      seen++;
+      var map = {};
+      row.forEach(function (card, ci) {
+        card.querySelectorAll("*").forEach(function (el) {
+          if (screen(el)) return;
+          var txt = [].filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }).length;
+          if (!txt) return;
+          var k = path(el, card); (map[k] = map[k] || []).push({ ci: ci, n: lines(el, w), t: el.textContent.trim().slice(0, 70) });
+        });
+      });
+      Object.keys(map).forEach(function (k) {
+        var a = map[k]; if (a.length < 2) return;
+        var ns = a.map(function (x) { return x.n; });
+        if (Math.max.apply(0, ns) !== Math.min.apply(0, ns)) {
+          var mod = p.closest("section"); var lab = mod ? mod.getAttribute("aria-label") : "";
+          res.push(lab + " | " + a.map(function (x) { return x.n + "× " + JSON.stringify(x.t); }).join("  ||  "));
+        }
+      });
+    });
+    out.textContent = "page " + page + " font " + (font || "page") + " rows " + seen + "\n\n" + (res.length ? res.join("\n") : "no mismatches");
+    out.setAttribute("data-done", "1");
+  }
+})();
+</script>
+</body>
+</html>
