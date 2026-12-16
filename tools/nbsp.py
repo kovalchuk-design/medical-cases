@@ -2,6 +2,9 @@
 """Keep short groups on one line (owner, Dec 16 2026): "1 in 12", "3 of 6", "6 min", "60 s", "0.5 mg",
 "Step 2", "4 weeks" never break across lines. Spaces inside such groups become no-break spaces.
 
+Short words (a, an, the, to, of, in, for, with, and…) are glued to the word after them, so a line
+never ends on one of them (owner, Dec 16 2026: "Every decision leaves a / visible trail").
+
 The last two words of every text block are glued too, so no paragraph, title or caption ends on one
 lonely word (an orphan). That only changes a line break where the last word would stand alone.
 
@@ -28,6 +31,8 @@ RULES = [
     (re.compile(r"\b(Step|Week|Wave|Day|Month|Year|Insight|Problem) (\d+)\b"), lambda m: m.group(1) + NB + m.group(2)),
     # short words that should not end a line before a number: "at 9", "by 5"
 ]
+SHORT = re.compile(r"(?<![\w’'.\-])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) (?=\S)")
+RULES.append((SHORT, lambda m: m.group(1) + NB))
 WIDOW = re.compile(r"(\S+) (\S+)(\s*)$")
 SCREEN = re.compile(r"^(vr-|sc-host$|dc-imp$)")
 
@@ -73,7 +78,7 @@ def run(path, dry=False):
             continue
         s = str(t)
         widow = id(t) in last
-        if not widow and not re.search(r"\d", s):
+        if not widow and not re.search(r"\d", s) and not SHORT.search(s):
             continue
         el = t.parent
         if el is None or skip(el):
