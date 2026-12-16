@@ -77,7 +77,7 @@ node tools/solid-bands.mjs cases/<slug>/index.html
 ```
 - Why links were live: the case page is rendered from the real app screens, so their `<a href>` (tel:911, Continue, sheet rows) came along. Screens on a case page are illustrations; the clickable version is the demo.
 - A band whose shadow runs down gets a higher `z-index` than the band after it (`200 - module number`), otherwise the next band's background covers the shadow. Check every phone and card shadow at the module edges live.
-- Motion (pilot on Titra, waiting for the owner's verdict before it becomes a rule for every page): `node tools/motion.mjs cases/<slug>/index.html --count "<key number selectors>" --cards "<card selectors>" --drift ".ph"`. Blocks fade and rise in as they enter the view, key numbers count up (A→B counts from A), result bars grow from the baseline, cards lift on hover, phones drift slightly with scroll. All off under prefers-reduced-motion. Count only the key numbers, not every figure.
+- Motion (pilot on Titra, waiting for the owner's verdict before it becomes a rule for every page): `node tools/motion.mjs cases/<slug>/index.html --count "<key number selectors>" --cards "<card selectors>" --drift ".ph"`. Blocks fade and rise in as they enter the view, key numbers count up (A→B counts from A), result bars grow from the baseline, cards lift 4px on hover over 0.6s (hover devices only; the reveal transition list must include translate and box-shadow with 0s delay, or the reveal rule overrides the hover transition and the card jumps), phones drift slightly with scroll. All off under prefers-reduced-motion. Count only the key numbers, not every figure.
 
 ## Interactive demos and the floating button
 

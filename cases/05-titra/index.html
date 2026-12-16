@@ -713,16 +713,18 @@ body{margin:0}
 </style>
 
 
+
+
 <style id="case-motion">
-html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--mo-d,0ms)}
+html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
 html.mo #main section[aria-label^="Module"]>div>*.mo-in{opacity:1;transform:none;filter:none}
 html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
 .mo-num{font-variant-numeric:tabular-nums}
-#main .kp>div,#main .rs>div,#main .cd{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-#main .kp>div:hover,#main .rs>div:hover,#main .cd:hover{translate:0 -4px}
+#main .kp>div,#main .rs>div,#main .cd{transition:translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){#main .kp>div:hover,#main .rs>div:hover,#main .cd:hover{translate:0 -4px;box-shadow:0 30px 70px rgba(39,56,105,.12)}}
 @supports (animation-timeline: view()){#main .ph{animation:mo-drift linear both;animation-timeline:view();animation-range:cover}}
 @keyframes mo-drift{from{translate:0 18px}to{translate:0 -18px}}
-@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}#main .ph{animation:none!important}}
+@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}#main .kp>div,#main .rs>div,#main .cd{translate:none!important;transition:none!important}#main .ph{animation:none!important}}
 </style>
 <script id="case-motion-head">if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>
 </head><body>
@@ -4169,6 +4171,8 @@ class Component extends DCLogic {
 </main>
 <footer class="site-foot"><p><span class="fc">© 2026 Serhii Kovalchuk · </span>Client work under NDA · names and logos changed, results are real</p></footer>
 <script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
+
+
 
 
 <script id="case-motion-js">(function(){

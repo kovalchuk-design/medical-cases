@@ -17,15 +17,15 @@ const CARDS = opt("cards", "");
 const DRIFT = opt("drift", "");
 
 const css = `<style id="case-motion">
-html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1),filter .9s cubic-bezier(.2,.7,.2,1);transition-delay:var(--mo-d,0ms)}
+html.mo #main section[aria-label^="Module"]>div>*:not(.mo-skip){opacity:0;transform:translate3d(0,24px,0);filter:blur(6px);transition:opacity .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),transform .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),filter .9s cubic-bezier(.2,.7,.2,1) var(--mo-d,0ms),translate .6s cubic-bezier(.22,1,.36,1) 0s,box-shadow .6s cubic-bezier(.22,1,.36,1) 0s}
 html.mo #main section[aria-label^="Module"]>div>*.mo-in{opacity:1;transform:none;filter:none}
 html.mo .mo-bar{transition:width 1.4s cubic-bezier(.25,1,.5,1),left 1.4s cubic-bezier(.25,1,.5,1)}
 .mo-num{font-variant-numeric:tabular-nums}
-${CARDS ? `${CARDS.split(",").map(s => "#main " + s.trim()).join(",")}{transition:translate .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
-${CARDS.split(",").map(s => "#main " + s.trim() + ":hover").join(",")}{translate:0 -4px}` : ""}
+${CARDS ? `${CARDS.split(",").map(s => "#main " + s.trim()).join(",")}{transition:translate .6s cubic-bezier(.22,1,.36,1),box-shadow .6s cubic-bezier(.22,1,.36,1)}
+@media (hover:hover){${CARDS.split(",").map(s => "#main " + s.trim() + ":hover").join(",")}{translate:0 -4px;box-shadow:0 30px 70px rgba(39,56,105,.12)}}` : ""}
 ${DRIFT ? `@supports (animation-timeline: view()){${DRIFT.split(",").map(s => "#main " + s.trim()).join(",")}{animation:mo-drift linear both;animation-timeline:view();animation-range:cover}}
 @keyframes mo-drift{from{translate:0 18px}to{translate:0 -18px}}` : ""}
-@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}${DRIFT ? DRIFT.split(",").map(s => "#main " + s.trim()).join(",") + "{animation:none!important}" : ""}}
+@media (prefers-reduced-motion:reduce){html.mo #main section[aria-label^="Module"]>div>*{opacity:1!important;transform:none!important;filter:none!important;transition:none!important;translate:none!important}${CARDS ? CARDS.split(",").map(s => "#main " + s.trim()).join(",") + "{translate:none!important;transition:none!important}" : ""}${DRIFT ? DRIFT.split(",").map(s => "#main " + s.trim()).join(",") + "{animation:none!important}" : ""}}
 </style>
 <script id="case-motion-head">if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('mo')</script>`;
 
