@@ -33,6 +33,8 @@ RULES = [
 ]
 SHORT = re.compile(r"(?<![\w’'.\-])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) (?=\S)")
 RULES.append((SHORT, lambda m: m.group(1) + NB))
+# a short word that ends a text run before an inline tag: "Two patients and the <em>clinician…"
+RULES.append((re.compile(r"(?<![\w’'.\-])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) $"), lambda m: m.group(1) + NB))
 WIDOW = re.compile(r"(\S+) (\S+)(\s*)$")
 SCREEN = re.compile(r"^(vr-|sc-host$|dc-imp$)")
 
@@ -78,7 +80,7 @@ def run(path, dry=False):
             continue
         s = str(t)
         widow = id(t) in last
-        if not widow and not re.search(r"\d", s) and not SHORT.search(s):
+        if not widow and not re.search(r"\d", s) and not SHORT.search(s) and not re.search(r"\b\w{1,4} $", s):
             continue
         el = t.parent
         if el is None or skip(el):
