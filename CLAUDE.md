@@ -75,6 +75,7 @@ node tools/case-polish.mjs cases/<slug>/index.html      # screens are pictures: 
 python3 -I tools/side-gradients.py cases/<slug>/index.html   # side fields use the module's own vertical gradient where it matches, so there is no faint seam at the 1400px edge
 node tools/solid-bands.mjs cases/<slug>/index.html
 python3 -I tools/kpi-units.py cases/<slug>/index.html  # units and leading signs in big numbers a step smaller
+python3 -I tools/nbsp.py cases/<slug>/index.html cases/<slug>/demo/index.html   # "1 in 12", "6 min", "Step 2" never split; last two words of every block kept together (no orphans)
 ```
 - Arrow between two values (owner, Dec 16 2026, everywhere: case pages, demos, home): always a clear space between the arrow and each value (about .3em of the digits), never touching. In demo KPI cards (60px digits) the arrow icon is 0.51em; on case pages with massive digits it is half the digit size.
 - Units and signs in big numbers (owner, Dec 16 2026, everywhere: case pages, demos, home): the unit after a number (%, min, h, d, s) is 0.75 of the digit size on the same baseline (`.u`); a leading sign (<, ≥, ≈, ~) is .58em raised to the middle of the digits (`.u-pre`). `tools/kpi-units.py` does it for figures ≥ 40px outside product screens; home does it in `units()` in `portfolio/home.js` and in `index.html`. Units that are already smaller in the artifact (Rosterline, Carefill labels) stay as they are.
@@ -105,7 +106,16 @@ Every case demo must look and behave like a polished, interactive page of a real
 - Touch screens (`hover:none`) and `prefers-reduced-motion` turn the lift off.
 - The outline that marks the clickable control on a phone screen ("Click the outlined control…") must sit at **the same offset from its element on every slide**: same gap, same radius logic, same stroke. Before reporting a demo as done, open every slide and check each outline against its control (no shift, no clipped side, no different gap). This is an extra check the owner asked for, every time.
 - **Screens inside a demo are fixed** (owner, Dec 16 2026): nothing scrolls inside a phone or laptop screen (content would slide under the camera and the outline would leave its control), and a card's screen preview never reacts to hover: only the card lifts. `tools/demo-polish.mjs` does both; run it after every demo build.
+- **Fixed footer height.** In a flow, the primary button sits at the same y on every screen: a footer with one button keeps an invisible second row (`<span aria-hidden="true" style="height: 52px">`) and the same gap as footers with a secondary link (10px), so "Skip this question" or "Remind me tonight" on one screen does not move Continue on the next. Then check the screen's content still fits above the footer (audit: CLIPPED).
+- **Logo and icon links** in demo slides fade softly on hover (`.pv-logo`), never get the grey button tint box. Phone shadows run past the slide edge (`overflow:visible` on non-screen slides, `demo-polish.mjs`).
 - **Nothing jumps between screens.** Rows that repeat from screen to screen (top bar, date/badge row, step/progress row, title, tab bar) start at exactly the same y on every screen of a flow, so nothing shifts when the visitor clicks Next. A 2px jump already reads as unprofessional. Before shipping or after any change, check **every screen of every demo**: compare the root padding, gap and the first rows' sizes of consecutive screens in the code, then step through all slides in the browser. Fix it in the artifact screen and every inlined copy (demo, case page modules, cover).
+
+## QA before showing a case (owner, Dec 16 2026)
+
+The owner's typical errors and the checklist live in the Claude Doc "Medical Cases: типові помилки й чекліст перевірки кейсу" (https://claude.ai/artifact/4YBZUTkpwftUfv3vUpCRc5). Before reporting any case page or demo as done:
+- Open `tools/case-audit.html?page=cases/<slug>/` and `?page=cases/<slug>/demo/` on the live site (also with `&font=arimo`, Mac-like metrics). It reports ROW (matching text in a row of cards wraps to different line counts: rewrite or shorten so all cards match), ORPHAN, UNIT, SIGN, ARROW-TIGHT, SHADOW-CUT / SHADOW-UNDER, SCROLL, CLIPPED, ICON-TINT, OUTLINE-UNEVEN and JUMP. A device cropped by its module by design and the window edge are not reported. Fix every finding or know why it is by design.
+- Demo overview card captions (`.pv-bot span`) take exactly 2 lines (17px).
+- Then look with your own eyes at 1920 and 2560px and step through every demo slide.
 
 ## Home page (index.html)
 
