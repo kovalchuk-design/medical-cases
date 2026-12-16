@@ -218,6 +218,8 @@ pre{white-space:pre-wrap}
         var k = w.getComputedStyle(a);
         if (/hidden|clip|auto|scroll/.test(k.overflowX + k.overflowY)) {
           var ar = a.getBoundingClientRect(), cut = [];
+          // a device that is itself cropped by the frame (a hero laptop running off the bottom) is a crop by design
+          if (r.bottom > ar.bottom + 1 || r.top < ar.top - 1 || r.right > ar.right + 1 || r.left < ar.left - 1) break;
           if (/hidden|clip|auto|scroll/.test(k.overflowY)) { if (box.b > ar.bottom + 2) cut.push("bottom " + Math.round(box.b - ar.bottom)); if (box.t < ar.top - 2) cut.push("top " + Math.round(ar.top - box.t)); }
           if (/hidden|clip|auto|scroll/.test(k.overflowX)) { if (box.r > ar.right + 2) cut.push("right " + Math.round(box.r - ar.right)); if (box.l < ar.left - 2) cut.push("left " + Math.round(ar.left - box.l)); }
           if (cut.length) {

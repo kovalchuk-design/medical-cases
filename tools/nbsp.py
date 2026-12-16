@@ -2,6 +2,9 @@
 """Keep short groups on one line (owner, Dec 16 2026): "1 in 12", "3 of 6", "6 min", "60 s", "0.5 mg",
 "Step 2", "4 weeks" never break across lines. Spaces inside such groups become no-break spaces.
 
+The last two words of every text block are glued too, so no paragraph, title or caption ends on one
+lonely word (an orphan). That only changes a line break where the last word would stand alone.
+
 Only page text is touched: product screens (vr-*, .sc-host, .dc-imp), <style>, <script> and <svg>
 are left as they are. Idempotent.
 Usage: python3 -I tools/nbsp.py cases/<slug>/index.html [cases/<slug>/demo/index.html index.html ...]
@@ -25,6 +28,7 @@ RULES = [
     (re.compile(r"\b(Step|Week|Wave|Day|Month|Year|Insight|Problem) (\d+)\b"), lambda m: m.group(1) + NB + m.group(2)),
     # short words that should not end a line before a number: "at 9", "by 5"
 ]
+WIDOW = re.compile(r"(\S+) (\S+)(\s*)$")
 SCREEN = re.compile(r"^(vr-|sc-host$|dc-imp$)")
 
 
@@ -55,17 +59,28 @@ def run(path, dry=False):
     offs = [0]
     for ln in lines:
         offs.append(offs[-1] + len(ln) + 1)
+    # Widows: the last two words of every text block stay together, so no block ends on one lonely word.
+    last = set()
+    for el in soup.find_all(True):
+        if el.name in ("style", "script", "svg", "head", "title", "textarea") or skip(el):
+            continue
+        strs = [x for x in el.find_all(string=True) if type(x) is NavigableString and x.strip()]
+        if strs and len(" ".join(strs).split()) >= 4:
+            last.add(id(strs[-1]))
     edits = []
     for t in soup.find_all(string=True):
         if type(t) is not NavigableString:
             continue
         s = str(t)
-        if not re.search(r"\d", s):
+        widow = id(t) in last
+        if not widow and not re.search(r"\d", s):
             continue
         el = t.parent
         if el is None or skip(el):
             continue
         new = fix(s)
+        if widow:
+            new = WIDOW.sub(lambda m: m.group(1) + NB + m.group(2) + m.group(3) if len(m.group(1) + m.group(2)) <= 22 else m.group(0), new)
         if new == s:
             continue
         start = offs[el.sourceline - 1] + el.sourcepos

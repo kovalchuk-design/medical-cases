@@ -112,6 +112,10 @@
     [
       "Struck through, replaced by the next in line",
       "Struck through, replaced by next in line"
+    ],
+    [
+      "Red flags escalated within 1 hour in clinic hours<",
+      "Red flags escalated in 1 hour, clinic hours<"
     ]
   ]
 }
