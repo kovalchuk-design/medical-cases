@@ -20,29 +20,42 @@ pre{white-space:pre-wrap}
   The report lists each row whose matching text wraps differently.
 -->
 <pre id="out">running…</pre>
-<iframe id="f"></iframe>
 <script>
 (function () {
   var q = new URLSearchParams(location.search);
-  var page = q.get("page") || "cases/05-titra/";
-  var font = q.get("font");
-  var f = document.getElementById("f"), out = document.getElementById("out");
-  f.src = "../" + page;
-  f.onload = function () {
-    var d = f.contentDocument, w = f.contentWindow;
-    if (font === "arimo") {
-      var l = d.createElement("link"); l.rel = "stylesheet";
-      l.href = "https://fonts.googleapis.com/css2?family=Arimo:wght@200;300;400;500;600&display=swap";
-      d.head.appendChild(l);
-      var st = d.createElement("style");
-      st.textContent = "#main *:not(svg):not(svg *),main *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
-      d.head.appendChild(st);
-    }
-    var st2 = d.createElement("style");
-    st2.textContent = "*{transition:none!important;animation:none!important}.mo-in,.mo *{opacity:1!important;transform:none!important;translate:none!important;filter:none!important}";
-    d.head.appendChild(st2);
-    setTimeout(function () { run(d, w); }, 2500);
-  };
+  var ALL = ["cases/01-rosterline/", "cases/03-visitready/", "cases/05-titra/", "cases/06-carefill/",
+             "cases/01-rosterline/demo/", "cases/03-visitready/demo/", "cases/05-titra/demo/", "cases/06-carefill/demo/", ""];
+  var pages = q.get("page") ? [q.get("page")] : ALL;
+  var fonts = q.get("font") ? [q.get("font")] : ["page", "arimo"];
+  var jobs = []; pages.forEach(function (p) { fonts.forEach(function (fo) { jobs.push([p, fo]); }); });
+  var out = document.getElementById("out"), report = [];
+  var page, font, f;
+  function next() {
+    if (f) f.remove();
+    var j = jobs.shift();
+    if (!j) { out.textContent = report.join("\n\n"); out.setAttribute("data-done", "1"); return; }
+    page = j[0]; font = j[1];
+    out.textContent = "running " + page + " " + font + " (" + jobs.length + " left)";
+    f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.setAttribute("tabindex", "-1");
+    document.body.appendChild(f);
+    f.onload = function () {
+      var d = f.contentDocument, w = f.contentWindow;
+      if (font === "arimo") {
+        var l = d.createElement("link"); l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600&display=swap";
+        d.head.appendChild(l);
+        var st = d.createElement("style");
+        st.textContent = "#main *:not(svg):not(svg *),main *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
+        d.head.appendChild(st);
+      }
+      var st2 = d.createElement("style");
+      st2.textContent = "*{transition:none!important;animation:none!important}";
+      d.head.appendChild(st2);
+      setTimeout(function () { run(d, w); next(); }, 2500);
+    };
+    f.src = "../" + page;
+  }
+  setTimeout(next, 1500);
   function screen(el) {
     for (var a = el; a && a.classList; a = a.parentElement) {
       for (var i = 0; i < a.classList.length; i++) { var c = a.classList[i]; if (/^vr-/.test(c) || c === "sc-host" || c === "dc-imp") return true; }
@@ -88,8 +101,7 @@ pre{white-space:pre-wrap}
         }
       });
     }
-    out.textContent = "page " + page + " font " + (font || "page") + " rows " + seen + "\n\n" + (res.length ? res.join("\n") : "no mismatches");
-    out.setAttribute("data-done", "1");
+    report.push("== " + (page || "home") + " [" + font + "] rows " + seen + "\n" + (res.length ? res.join("\n") : "ok"));
   }
 })();
 </script>
