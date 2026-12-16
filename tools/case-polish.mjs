@@ -17,7 +17,7 @@ const CSS = `<style id="${STYLE_ID}">
 #main [style*="overflow-y: auto"],#main [style*="overflow-y:auto"],#main [style*="overflow: auto"],#main [style*="overflow:auto"],#main [style*="overflow-y: scroll"],#main [style*="overflow-y:scroll"],#main [style*="overflow: scroll"],#main [style*="overflow:scroll"],#main [style*="overflow-x: auto"],#main [style*="overflow-x:auto"]{overflow:hidden!important}
 .band.sh-bleed,.band.sh-bleed>.wrap{overflow:visible!important}
 .band.sh-bleed{z-index:1}
-#main .kpi-arr{display:inline-block;font-size:.5em;vertical-align:.2em;margin:0 .18em;letter-spacing:0}
+#main .kpi-arr{display:inline-block;font-size:.5em;vertical-align:.2em;margin:0 .6em;letter-spacing:0}
 </style>`;
 
 function px(v) { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
