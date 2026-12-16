@@ -3,20 +3,21 @@
 // The bar is the width of the content column (its text lines up with the module's 96px margin), sits 16px
 // below the top of the window over the hero, blurs what is behind it and takes its tint from the band it
 // floats over: light glass with dark text on light bands, dark glass with light text on dark ones.
+// The bar is 48px tall at 14px from the top (ends at 62px): hero content starts at 80px or lower, so nothing is covered.
 // Left: "← All cases"; right: the case name, quiet. Idempotent.
 // Usage: node tools/float-header.mjs cases/<slug>/index.html [...]   (patches that case's case/site.css too)
 import fs from "node:fs";
 import path from "node:path";
 
 const CSS = `/* float-head */
-header.site{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));z-index:40;justify-content:space-between;padding:6px 8px 6px 4px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(246,247,244,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 28px -16px rgba(16,18,20,.28);font:500 14px/1 system-ui,-apple-system,sans-serif;color:#161616;transition:background-color .35s,border-color .35s,color .35s}
-header.site a{color:inherit}
+header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));height:48px;box-sizing:border-box;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 4px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(246,247,244,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 28px -16px rgba(16,18,20,.28);font:500 14px/1 system-ui,-apple-system,sans-serif;color:#161616;transition:background-color .35s,border-color .35s,color .35s}
+header.site a{color:inherit;min-height:38px;padding:0 14px}
 header.site a:hover{background:rgba(22,22,22,.07)}
 header.site .hd-title{padding:0 14px;opacity:.62;white-space:nowrap}
 header.site.on-dark{background:rgba(24,26,28,.38);border-color:rgba(255,255,255,.12);color:#F4F5F2;box-shadow:0 8px 28px -16px rgba(0,0,0,.5)}
 header.site.on-dark a:hover{background:rgba(255,255,255,.1)}
 header.site.on-dark a:focus-visible{outline-color:#fff}
-@media (max-width:720px){header.site{top:10px;width:calc(100% - 20px);padding:4px 6px 4px 2px}header.site .hd-title{padding:0 10px}}
+@media (max-width:720px){header.site{top:8px;height:44px;width:calc(100% - 16px);padding:0 4px 0 2px}header.site .hd-title{padding:0 10px}}
 @media (prefers-reduced-motion:reduce){header.site{transition:none}}
 /* /float-head */
 `;
