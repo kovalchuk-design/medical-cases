@@ -19,7 +19,8 @@ pre{white-space:pre-wrap}
   Without ?page it runs the 4 case pages, their demos and the home page.
   Checks: card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
   arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
-  screens, icon links with a button tint; in demos also the outline gap around the control on every slide and
+  screens, icon links with a button tint; in demos also the outline gap around the control on every slide (all
+  demos, OUTLINE-FIXED when an outline is not tied to its control, OUTLINE-RING when the ring is not 2 to 4 px out) and
   rows that move between consecutive steps of a journey.
   The report ends with "== done"; each block starts with "== <page> [<font>]".
 -->
@@ -281,23 +282,33 @@ pre{white-space:pre-wrap}
   // 6. The outline around the clickable control keeps the same gap on every side and on every slide.
   function outlines(sl, w, res, tag) {
     var s = scaleOf(sl);
-    sl.querySelectorAll(".pv-hs").forEach(function (hs) {
+    // every outline link of every demo (Titra .pv-hs, Rosterline .pv-hot, inline dashed links in VisitReady and Carefill)
+    var hots = [].filter.call(sl.querySelectorAll("a"), function (a) {
+      if (a.textContent.trim()) return false;
+      var k = w.getComputedStyle(a);
+      return k.position === "absolute" && (k.outlineStyle === "dashed" || k.borderTopStyle === "dashed");
+    });
+    hots.forEach(function (hs) {
+      if (!hs.hasAttribute("data-hk")) res.push("OUTLINE-FIXED " + tag + "the outline is placed by fixed coordinates, so on a Mac it can slide off its control (run tools/hot-map.html + hot-anchor.mjs + demo-polish.mjs)");
+      var hk = w.getComputedStyle(hs), ring = hk.outlineStyle === "dashed" ? (parseFloat(hk.outlineWidth) || 0) + (parseFloat(hk.outlineOffset) || 0) : 0;
       var h = hs.getBoundingClientRect(), d = sl.ownerDocument;
       hs.style.pointerEvents = "none";
       var cands = d.elementsFromPoint(h.left + h.width / 2, h.top + h.height / 2);
       hs.style.pointerEvents = "";
-      var best = null;
-      cands.forEach(function (c) {
+      var best = hs.hasAttribute("data-hk") ? sl.querySelectorAll("*")[+hs.getAttribute("data-hk")] || null : null;
+      if (!best) cands.forEach(function (c) {
         if (best || c === hs || !sl.contains(c)) return;
         var r = c.getBoundingClientRect();
         if (r.left >= h.left - 1 && r.top >= h.top - 1 && r.right <= h.right + 1 && r.bottom <= h.bottom + 1 && r.width * r.height >= h.width * h.height * 0.35) best = c;
       });
       if (!best) { res.push("OUTLINE " + tag + "no control found inside the outline"); return; }
-      var ctl = best.closest("a,button,[role=button]"); if (ctl && sl.contains(ctl) && ctl !== hs) best = ctl;
+      if (!hs.hasAttribute("data-hk")) { var ctl = best.closest("a,button,[role=button]"); if (ctl && sl.contains(ctl) && ctl !== hs) best = ctl; }
       var r = best.getBoundingClientRect();
       var g = [r.left - h.left, r.top - h.top, h.right - r.right, h.bottom - r.bottom].map(function (x) { return +(x / s).toFixed(1); });
       var rad = parseFloat(w.getComputedStyle(hs).borderTopLeftRadius), crad = parseFloat(w.getComputedStyle(best).borderTopLeftRadius) * (best.getBoundingClientRect().width / best.offsetWidth || 1) / s;
       var even = Math.max.apply(0, g) - Math.min.apply(0, g) <= 1;
+      var outer = g.map(function (x) { return +(x + ring).toFixed(1); });
+      if (Math.max.apply(0, outer) > 4.6 || Math.min.apply(0, outer) < 3.4) res.push("OUTLINE-RING " + tag + "the dashed line should end 4 px outside the control on every side in every demo; it ends at " + outer.join("/") + " px");
       res.push((even ? "outline " : "OUTLINE-UNEVEN ") + tag + "gaps l/t/r/b " + g.join("/") + " px, radius " + rad.toFixed(1) + " vs control " + crad.toFixed(1) + " (" + desc(best) + " " + short(best.textContent) + ")");
     });
   }

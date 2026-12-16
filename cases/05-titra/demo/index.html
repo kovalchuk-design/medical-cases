@@ -200,8 +200,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .slide .pv-hcard .pv-prev{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
 .slide .pv-arrow{transition:background-color .18s,box-shadow .18s}
 .slide .pv-arrow svg,.slide .pv-arrow svg *{transition:stroke .18s}
-.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
-.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
 @media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
@@ -209,8 +209,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <style id="demo-polish">
 .slide:not(.screen),.slide:not(.screen)>:first-child{overflow:visible!important}
 .slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
-.slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *{pointer-events:none!important}
+.slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *,.slide .pv-hcard .dc-imp,.slide .pv-hcard .dc-imp *{pointer-events:none!important}
 .slide [data-btn]{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.slide .navp>[data-t]{display:inline-grid!important;justify-items:center;align-content:center}
+.slide .navp>[data-t]::before{content:attr(data-t);font-weight:600;height:0;overflow:hidden;visibility:hidden}
 </style>
 <style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
 </head><body>
@@ -864,7 +866,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </nav>
   
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J1-1" href="#pv-j1-2" aria-label="Next" style="left: 1228px; top: 428px; width: 318px; height: 60px; border-radius: 30.0px; border-color: #FFFFFF"></a>
+<a data-hk="54" class="pv-hs pv-hs-J1-1" href="#pv-j1-2" aria-label="Next" style="left: 1228px; top: 428px; width: 318px; height: 60px; border-radius: 30.0px; border-color: #FFFFFF"></a>
 </div></section>
 <section class="slide" id="pv-j2-1" data-title="Something feels wrong step 1" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Something feels wrong step 1" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><span class="pv-cur" aria-current="page">Something feels wrong</span><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Any day</span><span>Step 1 of 3</span></div><h1>Help is one tap away, any day</h1><p>Tuesday evening the stomach pain gets worse. Megan doesn’t wait for Sunday’s check-in: she taps + in the tab bar.</p></div>
@@ -944,7 +946,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </nav>
   
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J2-1" href="#pv-j2-2" aria-label="Next" style="left: 1385.74px; top: 919px; width: 56px; height: 56px; border-radius: 28px; border-color: #273869"></a>
+<a data-hk="113" class="pv-hs pv-hs-J2-1" href="#pv-j2-2" aria-label="Next" style="left: 1385.74px; top: 919px; width: 56px; height: 56px; border-radius: 28px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j3-1" data-title="Dose decision step 1" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Dose decision step 1" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><span class="pv-cur" aria-current="page">Dose decision</span><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">End of a dose step</span><span>Step 1 of 4</span></div><h1>Read the case as one argument</h1><p>The card asks the question, quotes Megan, checks the step-up rule and shows 8 weeks on one timeline. Moderate nausea twice in a row suggests Hold.</p></div>
@@ -1242,7 +1244,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     
   </aside>
 </div></div></div></div></div>
-<a class="pv-hs pv-hs-J3-1" href="#pv-j3-2" aria-label="Next" style="left: 1581.36px; top: 359.8px; width: 211.84px; height: 54.2px; border-radius: 19.4px; border-color: #273869"></a>
+<a data-hk="245" class="pv-hs pv-hs-J3-1" href="#pv-j3-2" aria-label="Next" style="left: 1581.36px; top: 359.8px; width: 211.84px; height: 54.2px; border-radius: 19.4px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j4-1" data-title="Missed week step 1" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Missed week step 1" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><span class="pv-cur" aria-current="page">Missed week</span></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">After a missed week</span><span>Step 1 of 3</span></div><h1>Come back without starting over</h1><p>Say Megan skips a Sunday. Titra shows what synced and what it will ask, with no blame and no lost progress.</p></div>
@@ -1305,7 +1307,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <a href="#" style="height: 52px; border-radius: 999px; color: #273869; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Remind me tonight</a>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J4-1" href="#pv-j4-2" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="87" class="pv-hs pv-hs-J4-1" href="#pv-j4-2" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j1-2" data-title="Weekly check-in step 2" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Weekly check-in step 2" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><span class="pv-cur" aria-current="page">Weekly check-in</span><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Every Sunday</span><span>Step 2 of 5</span></div><h1>Weight arrives from the scale</h1><p>The smart scale already sent 182.4 lb, 1.6 lb less than last week. Megan only confirms it; just she and her care team see the number.</p></div>
@@ -1373,7 +1375,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <a href="#" style="height: 52px; border-radius: 999px; color: #273869; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Skip this question</a>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J1-2" href="#pv-j1-3" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="73" class="pv-hs pv-hs-J1-2" href="#pv-j1-3" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j2-2" data-title="Something feels wrong step 2" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Something feels wrong step 2" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><span class="pv-cur" aria-current="page">Something feels wrong</span><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Any day</span><span>Step 2 of 3</span></div><h1>Urgent help stands apart</h1><p>The Log sheet lists everyday actions first. Something feels wrong sits apart in red, so it is found in seconds.</p></div>
@@ -1504,7 +1506,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </a>
   </section>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J2-2" href="#pv-j2-3" aria-label="Next" style="left: 1208px; top: 906px; width: 358px; height: 68px; border-radius: 26px; border-color: #A3241A"></a>
+<a data-hk="187" class="pv-hs pv-hs-J2-2" href="#pv-j2-3" aria-label="Next" style="left: 1208px; top: 906px; width: 358px; height: 68px; border-radius: 26px; border-color: #A3241A"></a>
 </div></section>
 <section class="slide" id="pv-j3-2" data-title="Dose decision step 2" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Dose decision step 2" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><span class="pv-cur" aria-current="page">Dose decision</span><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">End of a dose step</span><span>Step 2 of 4</span></div><h1>Sign the decision</h1><p>Rachel keeps Hold at 0.5 mg, edits the message if needed and signs with ⌘ Enter: about 3 minutes per patient instead of 6.</p></div>
@@ -1802,7 +1804,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     
   </aside>
 </div></div></div></div></div>
-<a class="pv-hs pv-hs-J3-2" href="#pv-j3-3" aria-label="Next" style="left: 1581.36px; top: 897.4px; width: 211.84px; height: 45.8px; border-radius: 22.9px; border-color: #273869"></a>
+<a data-hk="267" class="pv-hs pv-hs-J3-2" href="#pv-j3-3" aria-label="Next" style="left: 1581.36px; top: 897.4px; width: 211.84px; height: 45.8px; border-radius: 22.9px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j4-2" data-title="Missed week step 2" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Missed week step 2" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><span class="pv-cur" aria-current="page">Missed week</span></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">After a missed week</span><span>Step 2 of 3</span></div><h1>Missed doses get safe guidance</h1><p>She marks the dose as missed. Titra says not to double up; after two missed weeks the clinician decides where to restart.</p></div>
@@ -1877,7 +1879,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <span aria-hidden="true" style="height: 52px"></span>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J4-2" href="#pv-j4-3" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="72" class="pv-hs pv-hs-J4-2" href="#pv-j4-3" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j1-3" data-title="Weekly check-in step 3" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Weekly check-in step 3" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><span class="pv-cur" aria-current="page">Weekly check-in</span><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Every Sunday</span><span>Step 3 of 5</span></div><h1>Tap what bothered you, then rate it</h1><p>Megan picks nausea, constipation and fatigue and rates only those. Nausea is moderate for the second week; severe would open Get care now.</p></div>
@@ -2040,7 +2042,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <span aria-hidden="true" style="height: 52px"></span>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J1-3" href="#pv-j1-4" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="93" class="pv-hs pv-hs-J1-3" href="#pv-j1-4" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j2-3" data-title="Something feels wrong step 3" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Something feels wrong step 3" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><span class="pv-cur" aria-current="page">Something feels wrong</span><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Any day</span><span>Step 3 of 3</span></div><h1>Clear steps, and the team is alerted</h1><p>Call 911 for severe pain with fever or vomiting, skip the next dose, and expect a call within 1 hour. After hours the nurse line answers.</p></div>
@@ -2141,7 +2143,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <a href="#" aria-current="page" style="height: 48px; padding: 0 16px 0 14px; border-radius: 24px; background: #E8EEF7; display: flex; align-items: center; gap: 8px; text-decoration: none; color: #273869; font-size: 14px; font-weight: 600; white-space: nowrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#273869" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Care team</a>
   </nav>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J3-3" href="#pv-j3-4" aria-label="Next" style="left: 1208px; top: 716px; width: 309px; height: 72px; border-radius: 24px; border-color: #273869"></a>
+<a data-hk="62" class="pv-hs pv-hs-J3-3" href="#pv-j3-4" aria-label="Next" style="left: 1208px; top: 716px; width: 309px; height: 72px; border-radius: 24px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j4-3" data-title="Missed week step 3" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Missed week step 3" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><span class="pv-cur" aria-current="page">Missed week</span></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">After a missed week</span><span>Step 3 of 3</span></div><h1>Back on track in about a minute</h1><p>The check-in covers both weeks. Tips arrive now and Rachel Lin reviews the dose by Monday.</p></div>
@@ -2192,7 +2194,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <a href="#" style="height: 52px; box-sizing: border-box; border-radius: 999px; background: rgba(255,255,255,0.85); border: 1px solid #FFFFFF; color: #273869; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Message care team</a>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J4-3" href="#pv-overview" aria-label="All journeys" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="78" class="pv-hs pv-hs-J4-3" href="#pv-overview" aria-label="All journeys" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j1-4" data-title="Weekly check-in step 4" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Weekly check-in step 4" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><span class="pv-cur" aria-current="page">Weekly check-in</span><a href="#pv-j2-1">Something feels wrong</a><a href="#pv-j3-1">Dose decision</a><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">Every Sunday</span><span>Step 4 of 5</span></div><h1>Protect muscle while losing weight</h1><p>Protein on 4 of 7 days and one strength session. Small goals set by her clinician, never calorie counting.</p></div>
@@ -2290,7 +2292,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <span aria-hidden="true" style="height: 52px"></span>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J1-4" href="#pv-j1-5" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="90" class="pv-hs pv-hs-J1-4" href="#pv-j1-5" aria-label="Next" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 <section class="slide" id="pv-j3-4" data-title="Dose decision step 4" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Dose decision step 4" hidden><div class="pv">
 <a href="#pv-overview" class="pv-mark"><span><svg width="22" height="22" viewBox="16 16 88 88" aria-hidden="true"><path d="M24 46 Q24 38 32 38 H56 V30 Q56 26 60 26 H88 Q96 26 96 34 V40 Q96 46 90 46 H68 V90 Q68 96 62 96 H58 Q52 96 52 90 V54 H32 Q24 54 24 46 Z" fill="#FFFFFF"/></svg></span><span>T<span style="position:relative;display:inline-block">ı<span style="position:absolute;left:50%;top:-0.02em;width:0.13em;height:0.13em;margin-left:-0.065em;background:currentColor;border-radius:0.02em"></span></span>tra</span></a><nav class="pv-nav" aria-label="Journeys"><a href="#pv-overview">All journeys</a><a href="#pv-j1-1">Weekly check-in</a><a href="#pv-j2-1">Something feels wrong</a><span class="pv-cur" aria-current="page">Dose decision</span><a href="#pv-j4-1">Missed week</a></nav><div class="pv-text"><div class="pv-sr"><span class="pv-stage">End of a dose step</span><span>Step 4 of 4</span></div><h1>The plan explains the hold</h1><p>Journey shows 0.5 mg for 4 more weeks in Rachel’s words, what to expect, and when the next review is.</p></div>
@@ -2453,7 +2455,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     <a href="#" style="height: 52px; box-sizing: border-box; border-radius: 999px; background: rgba(255,255,255,0.85); border: 1px solid #FFFFFF; color: #273869; font-size: 15px; font-weight: 500; display: flex; align-items: center; justify-content: center; text-decoration: none">Message care team</a>
   </footer>
 </div></div></div><span class="pv-di"></span></div>
-<a class="pv-hs pv-hs-J1-5" href="#pv-overview" aria-label="All journeys" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
+<a data-hk="80" class="pv-hs pv-hs-J1-5" href="#pv-overview" aria-label="All journeys" style="left: 1208px; top: 850px; width: 358px; height: 62px; border-radius: 31.0px; border-color: #273869"></a>
 </div></section>
 </main>
 <p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
@@ -2481,7 +2483,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
       else if (/(^|\s|-)(mark|logo)(\s|$)/.test(a.className)) a.classList.add("pv-logo");
       else a.classList.add("pv-hbtn");
     });
-    function host(c) { [].forEach.call(c.querySelectorAll("span,div"), function (e) { if (isArrow(e)) e.classList.add("pv-arrow"); }); }
+    function host(c) { [].forEach.call(c.querySelectorAll("span,div"), function (e) { if (isArrow(e) && !e.closest(".pv-prev,.dc-imp")) e.classList.add("pv-arrow"); }); }
   }
   function paintBg(s) {
     if (cur.classList.contains("screen")) return;
@@ -2549,4 +2551,30 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
   show(); setTimeout(flash, 600);
 })();
 </script>
+<script id="hot-fit">(function(){
+var RING=4;
+function fit(sl){
+  var all=null;
+  [].forEach.call(sl.querySelectorAll("a[data-hk]"),function(h){
+    all=all||sl.querySelectorAll("*");
+    var t=all[+h.getAttribute("data-hk")],p=h.offsetParent;
+    if(!t||!p||!t.getBoundingClientRect().width)return;
+    var pr=p.getBoundingClientRect(),k=pr.width/p.offsetWidth||1,r=t.getBoundingClientRect(),cs=getComputedStyle(h);
+    var g=cs.outlineStyle==="dashed"?RING-(parseFloat(cs.outlineWidth)||2):RING;
+    var w=r.width/k,ht=r.height/k,tr=parseFloat(getComputedStyle(t).borderTopLeftRadius)||0,tk=(t.offsetWidth?r.width/t.offsetWidth:1)/k;
+    h.style.boxSizing="border-box";
+    h.style.left=((r.left-pr.left)/k-p.clientLeft-g)+"px";
+    h.style.top=((r.top-pr.top)/k-p.clientTop-g)+"px";
+    h.style.width=(w+2*g)+"px";
+    h.style.height=(ht+2*g)+"px";
+    if(tr>0)h.style.borderRadius=(Math.min(tr*tk,Math.min(w,ht)/2)+g)+"px";
+  });
+}
+function run(){[].forEach.call(document.querySelectorAll(".slide"),function(sl){if(sl.offsetParent||sl.getClientRects().length)fit(sl);});}
+function later(){requestAnimationFrame(function(){requestAnimationFrame(run);});}
+addEventListener("hashchange",later);addEventListener("resize",later);addEventListener("load",later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+later();setTimeout(run,600);
+if(window.MutationObserver)new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+})();</script>
 </body></html>

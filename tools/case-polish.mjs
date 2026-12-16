@@ -8,7 +8,18 @@
 //     its module, the module (and its band) may paint that far, and the band sits above the next one.
 //  4. In a big "A→B" number the arrow is set at half the size of the digits (owner, Dec 16 2026):
 //     the → between two numbers at the start of an element is wrapped in <span class="kpi-arr">.
-// Idempotent. Usage: node tools/case-polish.mjs cases/<slug>/index.html [...]
+//  5. Full-bleed photos and textures (owner's rule: every background runs the full window width).
+//     A photo that covers its module (an <img> with object-fit:cover, or a layer with a raster url()
+//     background) is moved from the 1400px module onto its band: <img class="band-photo"> /
+//     <div class="band-photo">, left:0;right:0, the band's height, object-fit:cover; any full-size
+//     overlay layers right after it (legibility gradients) move with it, and the module's own
+//     background becomes transparent so the text stays in place over the photo. The wider crop at
+//     1920/2560px cuts the photo vertically: set the crop with --photo-pos "<module n>=<x y>" (e.g.
+//     "3=50% 0%" keeps heads in frame) and check it at 1920 and 2560px.
+//     A repeating texture that covers its module (repeating-linear-gradient line grid, tiled url())
+//     gets a copy on the band (<div class="band-tex">) aligned to the module's own tiles, so the
+//     grid runs on into the side fields. Bands marked .bleed (dc-to-case --bleed) are left alone.
+// Idempotent. Usage: node tools/case-polish.mjs cases/<slug>/index.html [...] [--photo-pos "3=50% 0%;7=50% 20%"]
 import fs from "node:fs";
 
 const STYLE_ID = "case-polish";
@@ -41,6 +52,87 @@ function shadowExtent(value) {
     out.l = Math.max(out.l, reach - x); out.r = Math.max(out.r, reach + x);
   }
   return out;
+}
+
+const argv = process.argv.slice(2);
+const files = [], photoPos = {};
+for (let i = 0; i < argv.length; i++) {
+  if (argv[i] === "--photo-pos") { for (const kv of (argv[++i] || "").split(";")) { const [k, v] = kv.split("="); if (k && v) photoPos[k.trim()] = v.trim(); } }
+  else files.push(argv[i]);
+}
+
+// style value of a property in an inline style ("left: 0px" and "left:0" alike)
+const prop = (st, name) => { const m = st.match(new RegExp(`(?:^|;)\\s*${name}:\\s*([^;]+)`)); return m ? m[1].trim() : null; };
+// does an absolutely placed layer cover the whole module (W x H)?
+function covers(st, H) {
+  if (/(?:^|;)\s*inset:\s*0(?:px)?\s*(?:;|$)/.test(st)) return true;
+  const L = prop(st, "left"), T = prop(st, "top"), Wd = prop(st, "width"), Ht = prop(st, "height");
+  return /^0(px)?$/.test(L || "") && /^0(px)?$/.test(T || "") && /^(100%|1400px)$/.test(Wd || "") && (Ht === "100%" || px(Ht) === H);
+}
+// the module root's leading childless layers: <img …> or <div …></div> / <i …></i>, in paint order
+function leadingLayers(body) {
+  const out = []; let pos = 0;
+  for (;;) {
+    const m = body.slice(pos).match(/^\s*(<img\b[^>]*>|<(div|i)\b[^>]*><\/\2>)/);
+    if (!m) break;
+    out.push({ html: m[1], start: pos + m[0].indexOf(m[1]), end: pos + m[0].length });
+    pos += m[0].length;
+  }
+  return out;
+}
+
+// 5. full-bleed photos (moved to the band) and textures (copied to the band)
+function bleedPhotos(mainHtml, counts) {
+  return mainHtml.replace(/<div class="band([^"]*)"([^>]*)>([\s\S]*?)(<div class="wrap"><section aria-label="Module (\d+)">)(<div\b[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
+    (m, cls, rest, pre, wrapHead, n, rootTag, body) => {
+      if (/\bbleed\b/.test(cls) || /class="band-tex"/.test(pre)) return m;
+      const rootSt = (rootTag.match(/style="([^"]*)"/) || [])[1] || "";
+      const H = px(prop(rootSt, "height"));
+      if (!H) return m;
+      const leading = leadingLayers(body);
+      const layers = leading.filter(l => { const st = (l.html.match(/style="([^"]*)"/) || [])[1] || ""; return covers(st, H); });
+      const style = l => (l.html.match(/style="([^"]*)"/) || [])[1] || "";
+      const isPhoto = l => (/^<img\b/.test(l.html) && /object-fit:\s*cover/.test(style(l))) || /url\((?:&quot;|["'])?[^)]*\.(?:jpe?g|png|webp|avif)/i.test(style(l));
+      const iPhoto = leading.findIndex(l => isPhoto(l) && layers.includes(l));
+      if (iPhoto >= 0) {
+        // move every covering layer from the first one through the photo and the overlays straight after it
+        let last = iPhoto; while (last + 1 < leading.length && layers.includes(leading[last + 1])) last++;
+        const moved = leading.slice(0, last + 1).filter(l => layers.includes(l));
+        if (moved.length !== last + 1) return m;          // a non-covering layer sits under the photo: leave it to a person
+        const pos = photoPos[n];
+        const toBand = moved.map(l => {
+          let st = style(l).replace(/(?:^|;)\s*(?:inset|left|right|top|bottom|width|height|position):[^;]*/g, "").replace(/^;+/, "");
+          if (pos && isPhoto(l)) st = /object-position:/.test(st) ? st.replace(/object-position:\s*[^;]*/, `object-position:${pos}`) : /^<img/.test(l.html) ? st + `;object-position:${pos}` : st.replace(/background-position:\s*[^;]*/, "") + `;background-position:${pos}`;
+          const tag = l.html.match(/^<(\w+)/)[1];
+          const attrs = l.html.replace(/^<\w+/, "").replace(/\sstyle="[^"]*"/, "").replace(/\sclass="([^"]*)"/, "").replace(/><\/\w+>$|>$/, "");
+          const cls2 = isPhoto(l) ? "band-photo" : "band-overlay";
+          const aria = tag === "img" || /aria-hidden/.test(attrs) ? "" : ' aria-hidden="true"';
+          const open = `<${tag} class="${cls2}"${attrs}${aria} style="position:absolute;left:0;right:0;top:0;width:100%;height:100%;pointer-events:none;${st.replace(/;\s*;/g, ";").replace(/^[\s;]+|[\s;]+$/g, "")}">`;
+          return tag === "img" ? open : open + `</${tag}>`;
+        }).join("");
+        const body2 = body.slice(0, moved[0].start) + body.slice(moved[moved.length - 1].end);
+        const rootTag2 = rootTag.replace(/(style="[^"]*?)(background:\s*[^;"]*)/, "$1background:transparent");
+        counts.photo++;
+        return `<div class="band${cls}"${rest}>${pre}${toBand}${wrapHead}${rootTag2}${body2}`;
+      }
+      // textures: a copy on the band, tiles lined up with the module's
+      const tex = layers.filter(l => /repeating-linear-gradient\(\s*(?:90deg|to right)/.test(style(l)) || /url\([^)]*\)/.test(style(l)) && /background-size:\s*\d/.test(style(l)));
+      if (!tex.length) return m;
+      const copies = tex.map(l => {
+        const st = style(l);
+        let P = 0;
+        const g = st.match(/repeating-linear-gradient\(([^]*)\)/);
+        if (g) P = Math.max(...(g[1].match(/(\d+(?:\.\d+)?)px/g) || ["0"]).map(px));
+        else P = px((st.match(/background-size:\s*([\d.]+)px/) || [])[1]);
+        if (!P) return "";
+        const K = Math.ceil(2100 / P) * P;              // side reach, a whole number of tiles
+        const bg = st.replace(/(?:^|;)\s*(?:inset|left|right|top|bottom|width|height|position|z-index):[^;]*/g, "").replace(/^;+/, "").replace(/;+$/, "");
+        return `<div class="band-tex" aria-hidden="true" style="position:absolute;top:0;bottom:0;left:calc(50% - ${700 + K}px);width:${1400 + 2 * K}px;pointer-events:none;${bg}"></div>`;
+      }).join("");
+      if (!copies) return m;
+      counts.tex++;
+      return `<div class="band${cls}"${rest}>${pre}${copies}${wrapHead}${rootTag}${body}`;
+    });
 }
 
 function polish(file) {
@@ -102,11 +194,15 @@ function polish(file) {
       return `<div class="band${cls} sh-bleed"${rest2}>${head2}${body}`;
     });
 
+  // 5. photos and textures run the full window width
+  const counts = { photo: 0, tex: 0 };
+  mainHtml = bleedPhotos(mainHtml, counts);
+
   s = s.slice(0, start) + mainHtml + s.slice(end);
   if (s.includes(`id="${STYLE_ID}"`)) s = s.replace(new RegExp(`<style id="${STYLE_ID}">[\\s\\S]*?</style>`), () => CSS);
   else s = s.replace("</head>", CSS + "\n</head>");
   fs.writeFileSync(file, s);
-  console.log(`${file}: ${nArr} big arrows halved, ${nLinks} links and ${nCtl} controls made static, ${nBands} band(s) let shadows through`);
+  console.log(`${file}: ${nArr} big arrows halved, ${nLinks} links and ${nCtl} controls made static, ${nBands} band(s) let shadows through, ${counts.photo} photo(s) moved to their band, ${counts.tex} texture(s) run into the side fields`);
 }
 
-for (const f of process.argv.slice(2)) polish(f);
+for (const f of files) polish(f);
