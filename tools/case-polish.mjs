@@ -183,7 +183,8 @@ function polish(file) {
         need.t = Math.max(need.t, sh.t - y); need.b = Math.max(need.b, y + h + sh.b - H);
         need.l = Math.max(need.l, sh.l - x); need.r = Math.max(need.r, x + w + sh.r - W);
       }
-      if (Math.max(need.t, need.r, need.b, need.l) <= 1 || /sh-bleed/.test(cls)) return m;
+      // a .bleed band (dc-to-case --bleed) keeps its own overflow: opening it lets its glows spill into the next band
+      if (Math.max(need.t, need.r, need.b, need.l) <= 1 || /sh-bleed|\bbleed\b/.test(cls)) return m;
       nBands++;
       const c = v => (v > 1 ? `-${Math.ceil(v) + 4}px` : "0");
       // a .bleed band's glows run past 1400px on purpose (dc-to-case --bleed): never clip its sides
