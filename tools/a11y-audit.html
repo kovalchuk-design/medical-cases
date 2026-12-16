@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Accessibility audit</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;margin:16px}
+iframe{border:0;position:absolute;left:-99999px;top:0}
+pre{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<!--
+  WCAG 2.2 AA check (axe-core 4, vendored in tools/vendor/axe.min.js, MPL-2.0) for the site chrome and the demos.
+    tools/a11y-audit.html?page=cases/05-titra/        one page
+    tools/a11y-audit.html?page=cases/05-titra/demo/   a demo: every slide is shown and checked in turn
+  Without ?page it runs the home page, the 4 case pages and their demos.
+  Findings inside product screens (pictures of the app on case pages, phones in demos) are counted apart as
+  "in screens": they are illustrations, not the site's own UI. Findings outside them are the site's and must be fixed.
+  Also checked: every focusable element outside screens shows a focus ring (FOCUS), and has a visible name (NAME).
+  The report ends with "== done".
+-->
+<pre id="out">running…</pre>
+<script src="vendor/axe.min.js"></script>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ALL = ["", "cases/01-rosterline/", "cases/03-visitready/", "cases/05-titra/", "cases/06-carefill/",
+             "cases/01-rosterline/demo/", "cases/03-visitready/demo/", "cases/05-titra/demo/", "cases/06-carefill/demo/"];
+  var pages = q.get("page") !== null ? [q.get("page")] : ALL;
+  var out = document.getElementById("out"), report = [], f;
+  var SRC = document.querySelector('script[src$="axe.min.js"]').src;
+  function isScreen(el) { return !!(el && el.closest && el.closest('[class^="vr-"],[class*=" vr-"],.dc-imp,.pv-prev,section.slide.screen')); }
+  function wait(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function inject(d) { return new Promise(function (res) { var s = d.createElement("script"); s.src = SRC; s.onload = res; d.head.appendChild(s); }); }
+  function fmtNode(n) {
+    var d = (n.any[0] || n.all[0] || n.none[0] || {}).data || {};
+    var c = d.contrastRatio ? " " + d.fgColor + " on " + d.bgColor + " = " + d.contrastRatio + ":1 (needs " + d.expectedContrastRatio + ")" : "";
+    return n.target.join(" ").slice(0, 110) + c;
+  }
+  async function axeRun(w, d, ctx, label, lines, seen) {
+    var r = await w.axe.run(ctx || d, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"] }, resultTypes: ["violations"] });
+    r.violations.forEach(function (v) {
+      var site = [], scr = 0;
+      v.nodes.forEach(function (n) { var el = d.querySelector(n.target[0]); if (isScreen(el)) scr++; else site.push(n); });
+      site = site.filter(function (n) { var k = v.id + n.target.join(" "); if (seen[k]) return false; seen[k] = 1; return true; });
+      if (!site.length && !scr) return;
+      lines.push((site.length ? "SITE " : "SCREEN ") + v.id + " [" + v.impact + "] " + label + ": " + site.length + " on the site, " + scr + " in screens · " + v.help);
+      site.slice(0, 6).forEach(function (n) { lines.push("    " + fmtNode(n)); });
+    });
+  }
+  function focusCheck(w, d, lines) {
+    var els = [].slice.call(d.querySelectorAll('a[href],button,input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(function (e) {
+      if (isScreen(e) || e.closest("[hidden]") || e.disabled) return false;
+      var r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && w.getComputedStyle(e).visibility !== "hidden";
+    });
+    var bad = [], noname = [];
+    els.forEach(function (e) {
+      var b = w.getComputedStyle(e); var before = b.outlineStyle + b.outlineWidth + b.boxShadow;
+      e.focus({ preventScroll: true });
+      var a = w.getComputedStyle(e);
+      var ring = (a.outlineStyle !== "none" && parseFloat(a.outlineWidth) > 0) || (a.boxShadow !== "none" && a.outlineStyle + a.outlineWidth + a.boxShadow !== before);
+      if (!ring) bad.push(e);
+      var name = (e.getAttribute("aria-label") || e.innerText || e.title || (e.querySelector("img[alt]") || {}).alt || "").trim();
+      if (!name) noname.push(e);
+      e.blur();
+    });
+    function desc(e) { return e.tagName.toLowerCase() + (e.className && typeof e.className === "string" ? "." + e.className.split(" ")[0] : "") + " \"" + ((e.innerText || e.getAttribute("aria-label") || "").trim().slice(0, 40)) + "\""; }
+    if (bad.length) { lines.push("SITE FOCUS: " + bad.length + " of " + els.length + " focusable elements show no focus ring"); bad.slice(0, 8).forEach(function (e) { lines.push("    " + desc(e)); }); }
+    if (noname.length) { lines.push("SITE NAME: " + noname.length + " focusable elements have no name"); noname.slice(0, 8).forEach(function (e) { lines.push("    " + desc(e)); }); }
+    lines.push("focusable on the site: " + els.length);
+  }
+  async function run(page) {
+    var demo = /demo\/$/.test(page);
+    f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.setAttribute("tabindex", "-1");
+    f.style.width = "1440px"; f.style.height = "900px";
+    document.body.appendChild(f);
+    await new Promise(function (r) { f.onload = r; f.src = "../" + page + "?nc=" + Date.now(); });
+    var d = f.contentDocument, w = f.contentWindow;
+    var st = d.createElement("style"); st.textContent = "*{transition:none!important;animation:none!important}[data-reveal],.rv,.reveal{opacity:1!important;transform:none!important}";
+    d.head.appendChild(st);
+    await wait(900); await inject(d);
+    var lines = ["== " + (page || "home")], seen = {};
+    if (demo) {
+      var slides = [].slice.call(d.querySelectorAll("section.slide[id]"));
+      for (var i = 0; i < slides.length; i++) {
+        w.location.hash = "#" + slides[i].id; await wait(350);
+        await axeRun(w, d, slides[i], slides[i].id, lines, seen);
+      }
+      lines.push("slides checked: " + slides.length);
+    } else {
+      await axeRun(w, d, null, "page", lines, seen);
+    }
+    focusCheck(w, d, lines);
+    report.push(lines.join("\n"));
+    f.remove();
+  }
+  (async function () {
+    for (var i = 0; i < pages.length; i++) { out.textContent = "running " + (pages[i] || "home") + " (" + (pages.length - i - 1) + " left)"; try { await run(pages[i]); } catch (e) { report.push("== " + pages[i] + "\nERROR " + e); } }
+    report.push("== done"); out.textContent = report.join("\n\n"); out.setAttribute("data-done", "1");
+  })();
+})();
+</script>
+</body>
+</html>
