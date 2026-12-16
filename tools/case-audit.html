@@ -17,7 +17,7 @@ pre{white-space:pre-wrap}
     tools/case-audit.html?page=cases/05-titra/demo/   a demo (every slide is shown in turn)
     tools/case-audit.html?page=cases/05-titra/&font=arimo   Helvetica-like metrics, as on a Mac
   Without ?page it runs the 4 case pages, their demos and the home page.
-  Checks: card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
+  Checks: WIDE (the page scrolls sideways), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
   arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
   screens, icon links with a button tint; in demos also the outline gap around the control on every slide (all
   demos, OUTLINE-FIXED when an outline is not tied to its control, OUTLINE-RING when the ring is not 2 to 4 px out) and
@@ -61,7 +61,7 @@ pre{white-space:pre-wrap}
       setTimeout(function () {
         var res = [];
         if (demo) runDemo(d, w, res, function () { finish(res); });
-        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); finish(res); }
+        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); finish(res); }
       }, 2500);
     };
     f.src = "../" + page + "?r=" + Date.now();
@@ -101,6 +101,18 @@ pre{white-space:pre-wrap}
     numbers(root, w, res, tag);
     shadows(root, w, res, tag);
     scrolls(root, w, res, tag);
+  }
+  // 0. The page never scrolls sideways (a horizontal scrollbar shows on Windows and with a mouse on a Mac).
+  function wide(d, w, res) {
+    var de = d.documentElement, cw = de.clientWidth;
+    if (de.scrollWidth <= cw + 1) return;
+    var worst = null, wr = 0;
+    d.body.querySelectorAll("*").forEach(function (el) {
+      var r = el.getBoundingClientRect(); if (r.right <= cw + 1 || r.width === 0) return;
+      for (var a = el.parentElement; a && a !== d.body; a = a.parentElement) { var o = w.getComputedStyle(a).overflowX; if (o !== "visible") return; }
+      if (r.right > wr) { wr = r.right; worst = el; }
+    });
+    res.push("WIDE | the page scrolls sideways by " + (de.scrollWidth - cw) + " px" + (worst ? " (" + where(worst) + " " + desc(worst) + " reaches " + Math.round(wr) + " px)" : ""));
   }
   // 1. In a row of cards, matching text takes the same number of lines.
   function rows(root, w, res, tag) {
