@@ -152,6 +152,13 @@ pre{white-space:pre-wrap}
       var ls = [], cur = null;
       words.forEach(function (x) { if (!cur || x.top > cur.top + lh * 0.5) { cur = { top: x.top, w: [] }; ls.push(cur); } cur.w.push(x.t); });
       if (ls.length < 2) return;
+      // a short word (a, the, to…) left hanging at the end of a line in a heading or lead (≥ 18px)
+      if (parseFloat(w.getComputedStyle(b).fontSize) >= 18)
+        ls.slice(0, -1).forEach(function (l) {
+          var e = l.w[l.w.length - 1];
+          if (/^(a|an|the|to|of|in|on|at|by|for|with|and|or|is|as|I|&)$/i.test(e))
+            res.push("HANG " + tag + where(b) + " | line ends on \"" + e + "\" in " + short(b.textContent));
+        });
       var last = ls[ls.length - 1].w;
       if (last.length === 1 && !/^[\d$<≥≈~→–-]/.test(last[0]))
         res.push("ORPHAN " + tag + where(b) + " | last line \"" + last[0] + "\" in " + short(b.textContent));
