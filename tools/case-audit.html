@@ -246,6 +246,7 @@ pre{white-space:pre-wrap}
       if (!screen(el)) return;
       var k = w.getComputedStyle(el);
       if (/auto|scroll/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 1) res.push("SCROLL " + tag + where(el) + " | " + desc(el) + " scrolls inside the screen");
+      else if (el.tagName === "MAIN" && /hidden|clip/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 2) res.push("CLIPPED " + tag + where(el) + " | screen content is cut by " + (el.scrollHeight - el.clientHeight) + " px (it runs under the footer)");
     });
   }
 
