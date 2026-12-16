@@ -216,6 +216,7 @@ pre{white-space:pre-wrap}
       var box = { l: r.left - e.l * 0.6, t: r.top - e.t * 0.6, r: r.right + e.r * 0.6, b: r.bottom + e.b * 0.6 }; // the faint outer 40% does not count
       for (var a = el.parentElement; a && a !== root.ownerDocument.documentElement; a = a.parentElement) {
         var k = w.getComputedStyle(a);
+        if (a === root.ownerDocument.body) break;
         if (/hidden|clip|auto|scroll/.test(k.overflowX + k.overflowY)) {
           var ar = a.getBoundingClientRect(), cut = [];
           // a device that is itself cropped by the frame (a hero laptop running off the bottom) is a crop by design
@@ -246,7 +247,7 @@ pre{white-space:pre-wrap}
       if (!screen(el)) return;
       var k = w.getComputedStyle(el);
       if (/auto|scroll/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 1) res.push("SCROLL " + tag + where(el) + " | " + desc(el) + " scrolls inside the screen");
-      else if (el.tagName === "MAIN" && /hidden|clip/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 2) res.push("CLIPPED " + tag + where(el) + " | screen content is cut by " + (el.scrollHeight - el.clientHeight) + " px (it runs under the footer)");
+      else if (el.tagName === "MAIN" && el.nextElementSibling && el.nextElementSibling.tagName === "FOOTER" && /hidden|clip/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 2) res.push("CLIPPED " + tag + where(el) + " | screen content is cut by " + (el.scrollHeight - el.clientHeight) + " px (it runs under the footer)");
     });
   }
 
@@ -284,6 +285,7 @@ pre{white-space:pre-wrap}
         if (r.left >= h.left - 1 && r.top >= h.top - 1 && r.right <= h.right + 1 && r.bottom <= h.bottom + 1 && r.width * r.height >= h.width * h.height * 0.35) best = c;
       });
       if (!best) { res.push("OUTLINE " + tag + "no control found inside the outline"); return; }
+      var ctl = best.closest("a,button,[role=button]"); if (ctl && sl.contains(ctl) && ctl !== hs) best = ctl;
       var r = best.getBoundingClientRect();
       var g = [r.left - h.left, r.top - h.top, h.right - r.right, h.bottom - r.bottom].map(function (x) { return +(x / s).toFixed(1); });
       var rad = parseFloat(w.getComputedStyle(hs).borderTopLeftRadius), crad = parseFloat(w.getComputedStyle(best).borderTopLeftRadius) * (best.getBoundingClientRect().width / best.offsetWidth || 1) / s;
