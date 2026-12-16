@@ -43,7 +43,7 @@ pre{white-space:pre-wrap}
     var demo = /demo\/$/.test(page);
     out.textContent = "running " + (page || "home") + " " + font + " (" + jobs.length + " left)";
     f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.setAttribute("tabindex", "-1");
-    f.style.width = "1920px"; f.style.height = demo ? "1080px" : "1200px";
+    var AW = +(q.get("w") || 1920); f.style.width = AW + "px"; f.style.height = (demo ? Math.round(AW * 1080 / 1920) : 1200) + "px";  /* &w=820 or &w=1180: tablet widths (owner, Dec 16 2026) */
     document.body.appendChild(f);
     f.onload = function () {
       var d = f.contentDocument, w = f.contentWindow;
@@ -61,7 +61,7 @@ pre{white-space:pre-wrap}
       setTimeout(function () {
         var res = [];
         if (demo) runDemo(d, w, res, function () { finish(res); });
-        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); fabHero(d, w, res); header(d, res); dropShadow(d, w, res); coverRefs(page, res); finish(res); }
+        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); fabHero(d, w, res); header(d, res); noZoom(d, w, res); dropShadow(d, w, res); coverRefs(page, res); finish(res); }
       }, 2500);
     };
     f.src = "../" + page + "?r=" + Date.now();
@@ -122,6 +122,12 @@ pre{white-space:pre-wrap}
     if (cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05) res.push("FAB-HERO | the View interactive demo button shows over the hero at the top of the page");
   }
   // 0c. The case page header holds only "← All cases": no Case pill, no demo or Figma links (owner, Dec 16 2026).
+  /* ZOOM: CSS zoom scales boxes but iPad Safari keeps the text size, so text runs over text. Case modules are scaled with transform (owner, Dec 16 2026). */
+  function noZoom(d, w, res) {
+    var n = 0; [].forEach.call(d.querySelectorAll("#main *"), function (el) { if (n < 5 && el.style && el.style.zoom && el.style.zoom !== "1" && el.style.zoom !== "normal") { n++; res.push("ZOOM  " + (el.className || el.tagName) + " uses CSS zoom " + el.style.zoom + "; scale it with transform instead"); } });
+    var W = d.querySelectorAll("#main .wrap"), cw = d.documentElement.clientWidth;
+    if (cw < 1400) [].forEach.call(W, function (el, i) { var b = el.parentNode.getBoundingClientRect(), r = el.getBoundingClientRect(); if (r.right > cw + 2 || Math.abs(r.bottom - b.bottom) > 3) res.push("SCALE  module " + (i + 1) + " is " + Math.round(r.width) + "px wide / ends " + Math.round(r.bottom - b.bottom) + "px off its band at " + cw + "px"); });
+  }
   function header(d, res) {
     var n = [].filter.call(d.querySelectorAll("header.site a:not(.back)"), function (a) { return !/^\.\.\/\.\.\/#/.test(a.getAttribute("href") || ""); }).length;
     if (n) res.push("HEADER | the header has " + n + " link(s) besides \u2190 All cases (Case pill, Interactive demo, Figma file are not wanted)");

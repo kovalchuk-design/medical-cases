@@ -213,7 +213,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
 .js .rv.in { opacity: 1; transform: none; }
 
 @media (max-width: 1280px) {
-  .t-a { grid-column: span 12; grid-row: auto; min-height: 340px; }
+  .t-a { grid-column: span 12; grid-row: auto; min-height: 300px; }
   /* tablet: the big number on the left, its title, figures and note beside it, so the wide card has no empty right half (owner, Dec 16 2026) */
   .t-a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "ft ft" ". ." "big h3" "big from" "big note"; column-gap: clamp(32px, 5vw, 64px); row-gap: 10px; }
   .t-a .ft { grid-area: ft; }
