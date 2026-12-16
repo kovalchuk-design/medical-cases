@@ -1,0 +1,40 @@
+#!/usr/bin/env node
+// Case pages: the header is a floating glass bar, not a white strip across the top (owner, Dec 16 2026).
+// The bar is the width of the content column (its text lines up with the module's 96px margin), sits 16px
+// below the top of the window over the hero, blurs what is behind it and takes its tint from the band it
+// floats over: light glass with dark text on light bands, dark glass with light text on dark ones.
+// Left: "← All cases"; right: the case name, quiet. Idempotent.
+// Usage: node tools/float-header.mjs cases/<slug>/index.html [...]   (patches that case's case/site.css too)
+import fs from "node:fs";
+import path from "node:path";
+
+const CSS = `/* float-head */
+header.site{position:fixed;top:16px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));z-index:40;justify-content:space-between;padding:6px 8px 6px 4px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(246,247,244,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 28px -16px rgba(16,18,20,.28);font:500 14px/1 system-ui,-apple-system,sans-serif;color:#161616;transition:background-color .35s,border-color .35s,color .35s}
+header.site a{color:inherit}
+header.site a:hover{background:rgba(22,22,22,.07)}
+header.site .hd-title{padding:0 14px;opacity:.62;white-space:nowrap}
+header.site.on-dark{background:rgba(24,26,28,.38);border-color:rgba(255,255,255,.12);color:#F4F5F2;box-shadow:0 8px 28px -16px rgba(0,0,0,.5)}
+header.site.on-dark a:hover{background:rgba(255,255,255,.1)}
+header.site.on-dark a:focus-visible{outline-color:#fff}
+@media (max-width:720px){header.site{top:10px;width:calc(100% - 20px);padding:4px 6px 4px 2px}header.site .hd-title{padding:0 10px}}
+@media (prefers-reduced-motion:reduce){header.site{transition:none}}
+/* /float-head */
+`;
+const SCRIPT = `<script id="float-head">(function(){var h=document.querySelector("header.site");if(!h)return;var y=0,q=0;
+function lum(c){var m=c&&c.match(/rgba?\\(([^)]+)\\)/);if(m){var p=m[1].split(/[ ,\\/]+/).map(parseFloat);if(p.length>3&&p[3]===0)return -1;return (0.2126*p[0]+0.7152*p[1]+0.0722*p[2])/255}m=c&&c.match(/#([0-9a-f]{6})/i);if(m){var n=parseInt(m[1],16);return (0.2126*(n>>16)+0.7152*(n>>8&255)+0.0722*(n&255))/255}return -1}
+function tint(){q=0;var mid=h.getBoundingClientRect(),cy=mid.top+mid.height/2,b=null;[].some.call(document.querySelectorAll("#main .band"),function(e){var r=e.getBoundingClientRect();if(r.top<=cy&&r.bottom>cy){b=e;return true}});var l=-1;if(b){var cs=getComputedStyle(b);l=lum(cs.backgroundColor);if(l<0)l=lum(cs.backgroundImage)}h.classList.toggle("on-dark",l>=0&&l<.42)}
+function req(){if(!q)q=requestAnimationFrame(tint)}addEventListener("scroll",req,{passive:true});addEventListener("resize",req);addEventListener("load",tint);tint()})();</script>`;
+
+for (const file of process.argv.slice(2)) {
+  let s = fs.readFileSync(file, "utf8");
+  const name = ((s.match(/<title>([^<]+)/) || [])[1] || "").split(/ [·—|–-] /)[0].trim();
+  s = s.replace(/<span class="hd-title">[^<]*<\/span>/, "");
+  s = s.replace(/(<header class="site">[\s\S]*?)(<\/header>)/, (m, a, b) => `${a}${name ? `<span class="hd-title">${name}</span>` : ""}${b}`);
+  s = s.replace(/<script id="float-head">[\s\S]*?<\/script>/, "");
+  s = s.replace(/<\/header>/, `</header>${SCRIPT}`);
+  fs.writeFileSync(file, s);
+  const cssFile = path.join(path.dirname(file), "case", "site.css");
+  let css = fs.readFileSync(cssFile, "utf8").replace(/\/\* float-head \*\/[\s\S]*?\/\* \/float-head \*\/\n?/, "");
+  fs.writeFileSync(cssFile, css.trimEnd() + "\n" + CSS);
+  console.log(`${file}: floating header (${name})`);
+}
