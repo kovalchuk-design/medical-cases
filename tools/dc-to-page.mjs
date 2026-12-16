@@ -133,7 +133,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 ${bands}
 </main>
 <footer class="site-foot"><p>${FOOTER_LINE}</p></footer>
-<script>(function(){function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);document.querySelectorAll('.wrap').forEach(function(el){el.style.zoom=s})}fit();addEventListener('resize',fit)})();</script>
+<script>/* fit: modules below 1400px are scaled as a whole with transform, never CSS zoom (iPad Safari zoomed the boxes but not the text, so text ran over text; owner, Dec 16 2026) */(function(){var W=document.querySelectorAll('.wrap');function fit(){var s=Math.min(1,document.documentElement.clientWidth/1400);W.forEach(function(el){var b=el.parentNode;if(s<1){el.style.transform='scale('+s+')';el.style.transformOrigin='0 0';el.style.marginLeft='0';b.style.height=el.offsetHeight*s+'px'}else{el.style.transform='';el.style.transformOrigin='';el.style.marginLeft='';b.style.height=''}})}fit();addEventListener('resize',fit);addEventListener('load',fit);if(window.ResizeObserver){var ro=new ResizeObserver(fit);W.forEach(function(el){ro.observe(el)})}})();</script>
 </body></html>
 `;
 await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
