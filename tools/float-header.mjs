@@ -30,7 +30,13 @@ for (const file of process.argv.slice(2)) {
   let s = fs.readFileSync(file, "utf8");
   const name = ((s.match(/<title>([^<]+)/) || [])[1] || "").split(/ [·—|–-] /)[0].trim();
   s = s.replace(/<span class="hd-title">[^<]*<\/span>/, "");
-  s = s.replace(/(<header class="site">[\s\S]*?)(<\/header>)/, (m, a, b) => `${a}${name ? `<span class="hd-title">${name}</span>` : ""}${b}`);
+  // start in the right tint, so the bar does not flash light over a dark hero before the script runs
+  const band = (s.slice(s.indexOf("<main")).match(/<div class="band[^"]*"[^>]*>/) || [""])[0];
+  const c0 = (band.match(/background:[^;"]*?(#[0-9a-fA-F]{6}|rgb\([^)]*\))/) || [])[1];
+  let dark = false;
+  if (c0) { const v = c0.startsWith("#") ? [1, 3, 5].map(i => parseInt(c0.slice(i, i + 2), 16)) : c0.match(/\d+/g).map(Number); dark = (0.2126 * v[0] + 0.7152 * v[1] + 0.0722 * v[2]) / 255 < 0.42; }
+  s = s.replace(/<header class="site[^"]*">/, `<header class="site${dark ? " on-dark" : ""}">`);
+  s = s.replace(/(<header class="site[^"]*">[\s\S]*?)(<\/header>)/, (m, a, b) => `${a}${name ? `<span class="hd-title">${name}</span>` : ""}${b}`);
   s = s.replace(/<script id="float-head">[\s\S]*?<\/script>/, "");
   s = s.replace(/<\/header>/, `</header>${SCRIPT}`);
   fs.writeFileSync(file, s);
