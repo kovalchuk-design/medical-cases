@@ -167,7 +167,7 @@ function polish(file) {
 
   // 3. shadows past the module box
   let nBands = 0;
-  mainHtml = mainHtml.replace(/<div class="band([^"]*)"([^>]*)>(<div class="wrap"><section aria-label="Module \d+"><div[^>]*?style="[^"]*?height:\s*([\d.]+)px[^"]*"[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
+  mainHtml = mainHtml.replace(/<div class="band([^"]*)"([^>]*)>(<div class="wrap"><section aria-label="Module \d+"><(?:div|section)[^>]*?style="[^"]*?height:\s*([\d.]+)px[^"]*"[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
     (m, cls, rest, head, hStr, body) => {
       const H = px(hStr), W = 1400;
       const need = { t: 0, r: 0, b: 0, l: 0 };
@@ -186,8 +186,10 @@ function polish(file) {
       if (Math.max(need.t, need.r, need.b, need.l) <= 1 || /sh-bleed/.test(cls)) return m;
       nBands++;
       const c = v => (v > 1 ? `-${Math.ceil(v) + 4}px` : "0");
-      const clip = `overflow:visible!important;clip-path:inset(${c(need.t)} ${c(need.r)} ${c(need.b)} ${c(need.l)})`;
-      const head2 = head.replace(/(<section aria-label="Module \d+"><div[^>]*?style=")/, `$1${clip};`);
+      // a .bleed band's glows run past 1400px on purpose (dc-to-case --bleed): never clip its sides
+      const side = v => (/\bbleed\b/.test(cls) ? "-2000px" : c(v));
+      const clip = `overflow:visible!important;clip-path:inset(${c(need.t)} ${side(need.r)} ${c(need.b)} ${side(need.l)})`;
+      const head2 = head.replace(/(<section aria-label="Module \d+"><(?:div|section)[^>]*?style=")/, `$1${clip};`);
       // a shadow that runs down must paint over the next band, which is later in the page: earlier bands sit higher
       const n = +(head.match(/Module (\d+)/) || [0, 0])[1];
       const z = need.b > 1 ? 200 - n : 1;
