@@ -55,7 +55,7 @@
     ],
     [
       "rebooked visits get lost when changes are re-typed by hand",
-      "rebooked visits lost when re-typed"
+      "rebooked visits get lost"
     ],
     [
       "Provider comes back early",
@@ -100,6 +100,18 @@
     [
       "Hidden with the reason, never dropped silently",
       "Hidden with a reason, never silently"
+    ],
+    [
+      "letter-spacing: -0.01em;\">Can move to a colleague",
+      "letter-spacing: -0.01em;\">Move to a colleague"
+    ],
+    [
+      "letter-spacing: -0.01em;\">Needs this provider",
+      "letter-spacing: -0.01em;\">Only this provider"
+    ],
+    [
+      "Struck through, replaced by the next in line",
+      "Struck through, replaced by next in line"
     ]
   ]
 }
