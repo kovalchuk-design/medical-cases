@@ -1,5 +1,5 @@
 {
-  "_why": "Cases are real client work under NDA (names and logos replaced; results are real). Labels that call results synthetic, projected or targets are removed from the built pages. Applied by dc-to-page, dc-to-demo and nda-copy.",
+  "_why": "Cases are real client work under NDA (names and logos replaced; results are real). Labels that call results synthetic, projected or targets are removed from the built pages. Applied by dc-to-page, dc-to-demo and nda-copy. Later entries (Dec 16 2026) shorten captions so matching text in a row of cards takes the same number of lines.",
   "fixes": [
     [
       " · synthetic data<",
@@ -52,6 +52,54 @@
     [
       "front-desk time freed, est.<",
       "front-desk time freed<"
+    ],
+    [
+      "rebooked visits get lost when changes are re-typed by hand",
+      "rebooked visits lost when re-typed"
+    ],
+    [
+      "Provider comes back early",
+      "A provider comes back early from leave"
+    ],
+    [
+      "of patients check in before arriving",
+      "check in before arriving"
+    ],
+    [
+      "freed at the desk each day, 216 min",
+      "freed at the desk each day"
+    ],
+    [
+      "Weeks with a check-in sit at 45%.",
+      "Weeks with a check-in sit at 45%; most weeks go unreported."
+    ],
+    [
+      "dose changes without a clinician’s signature",
+      "unsigned dose changes"
+    ],
+    [
+      "Product designer, research to UI",
+      "Product designer"
+    ],
+    [
+      "7 core screens, 31 states and edge cases",
+      "7 core screens, 31 states"
+    ],
+    [
+      "Open call-outs come first, because this is what changes minute by minute.",
+      "Open call-outs come first: they change by the minute."
+    ],
+    [
+      "Empty box and a quiet label: goes out if no one accepts",
+      "Empty box: goes out if no one accepts"
+    ],
+    [
+      "A blue chip counts past visits with this client",
+      "A blue chip counts visits with this client"
+    ],
+    [
+      "Hidden with the reason, never dropped silently",
+      "Hidden with a reason, never silently"
     ]
   ]
 }

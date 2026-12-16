@@ -44,14 +44,14 @@ window.CASES = [
   {
     n: "05", slug: "05-titra", title: "Titra",
     kind: ["patient","clinician"], metric: { v: "6 → 3 min", l: "of clinician time per dose decision" }, demo: "demo/",
-    tagline: "A GLP-1 weight-management program patients stay on.",
+    tagline: "A GLP-1 program patients stay on.",
     tags: ["Patient app", "Chronic care"],
     platform: "iOS · web queue", status: "ready", figma: null, cover: "cases/05-titra/cover.webp", accent: "#B4532A"
   },
   {
     n: "06", slug: "06-carefill", title: "Carefill",
     kind: ["ops"], metric: { v: "45 → 20 min", l: "to fill a caregiver call-out" }, demo: "demo/",
-    tagline: "Home care: fill a caregiver call-out in 20 minutes, with EVV built in.",
+    tagline: "Fill a caregiver call-out in 20 minutes.",
     tags: ["Home care", "Workforce"],
     platform: "Web + mobile", status: "ready", figma: null, cover: null, accent: "#7A4FA3"
   },
@@ -82,7 +82,7 @@ window.CASES = [
   {
     n: "11", slug: "11-rounds", title: "Rounds",
     kind: ["ai","clinician"], metric: { v: "$285 → $308", l: "take-home per hour on a locum" }, demo: "app/",
-    tagline: "Take-home up from $285 to $308 an hour, with an agent on your side.",
+    tagline: "Take-home up from $285 to $308 an hour.",
     tags: ["Healthcare staffing", "Mobile app"],
     platform: "iOS 26 · 157 screens", status: "ready",
     figma: "https://www.figma.com/design/WJLm1lMxLmretjcMmGhqRy",
