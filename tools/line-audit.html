@@ -53,7 +53,7 @@ pre{white-space:pre-wrap}
       d.head.appendChild(st2);
       setTimeout(function () { run(d, w); next(); }, 2500);
     };
-    f.src = "../" + page;
+    f.src = "../" + page + "?r=" + Date.now();
   }
   setTimeout(next, 1500);
   function screen(el) {
