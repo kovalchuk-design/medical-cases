@@ -123,6 +123,14 @@ Every case demo must look and behave like a polished, interactive page of a real
 - **Logo and icon links** in demo slides fade softly on hover (`.pv-logo`), never get the grey button tint box. Phone shadows run past the slide edge (`overflow:visible` on non-screen slides, `demo-polish.mjs`).
 - **Nothing jumps between screens.** Rows that repeat from screen to screen (top bar, date/badge row, step/progress row, title, tab bar) start at exactly the same y on every screen of a flow, so nothing shifts when the visitor clicks Next. A 2px jump already reads as unprofessional. Before shipping or after any change, check **every screen of every demo**: compare the root padding, gap and the first rows' sizes of consecutive screens in the code, then step through all slides in the browser. Fix it in the artifact screen and every inlined copy (demo, case page modules, cover).
 
+## Tablet and phone (owner, Dec 16 2026)
+
+The owner checks the site on an iPad in both orientations; tablet and phone must look finished, not like a squeezed desktop.
+- Case pages: below 1400px each `.wrap` is scaled as a whole with `transform: scale()` and its band gets the scaled height (the `fit` script in `dc-to-case.mjs` / `dc-to-page.mjs`). Never CSS `zoom`: iPad Safari zoomed the boxes but kept the text size, so text ran over text. The hero band gets 56px on top so the floating header does not cover it. Audit: ZOOM, SCALE.
+- Home on tablet (≤1280px): section titles use the full width (2 lines, not 3 in a narrow column) with the description under them; the wide RxLogix card puts the number on the left and its title, figures and note on the right; gallery cards line up (number beside the title, platform one line, no tag chips, tagline and result label heights matched by `evenCards` in `home.js`).
+- Demos: the "turn your screen sideways" hint shows on portrait tablets too (≤1100px).
+- Before reporting: run `tools/case-audit.html?w=820` and `?w=1180` as well as the default 1920 (at tablet widths the pixel-vs-em arrow and shadow checks are skipped on case pages, since the layout is the 1920 one scaled), and look at home, a case page and a demo at 820 and 1180 wide.
+
 ## QA before showing a case (owner, Dec 16 2026)
 
 Every case, new or rebuilt, is checked against the checklist before it is shown to the owner. **Every new comment the owner makes about an error is added to the checklist Doc the same day** (a row in "Типові помилки" and a line in "Чекліст"), and to `tools/case-audit.html` when a script can catch it, then the other cases are checked for the same error.
