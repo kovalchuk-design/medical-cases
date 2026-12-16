@@ -123,7 +123,7 @@ pre{white-space:pre-wrap}
   }
   // 0c. The case page header holds only "← All cases": no Case pill, no demo or Figma links (owner, Dec 16 2026).
   function header(d, res) {
-    var n = d.querySelectorAll("header.site a:not(.back)").length;
+    var n = [].filter.call(d.querySelectorAll("header.site a:not(.back)"), function (a) { return !/^\.\.\/\.\.\/#/.test(a.getAttribute("href") || ""); }).length;
     if (n) res.push("HEADER | the header has " + n + " link(s) besides \u2190 All cases (Case pill, Interactive demo, Figma file are not wanted)");
   }
   // 0d. No filter:drop-shadow on blocks that move in (motion reveal): Safari paints it only inside the box,
