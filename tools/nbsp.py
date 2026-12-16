@@ -31,7 +31,10 @@ RULES = [
     (re.compile(r"\b(Step|Week|Wave|Day|Month|Year|Insight|Problem) (\d+)\b"), lambda m: m.group(1) + NB + m.group(2)),
     # short words that should not end a line before a number: "at 9", "by 5"
 ]
-SHORT = re.compile(r"(?<![\w’'.\-])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) (?=\S)")
+SHORT = re.compile(r"(?<![\w’'.\-\u00a0])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) (?=\S)")
+# phrasal verbs keep their particle: "check in", "walk in", "clock in", "sign in" (the particle is not glued forward)
+PHRASAL = re.compile(r"\b(check|walk|clock|sign|log|fill|drop|opt|stop|pop|move|come|go|get|give|hand|keep|lock|logs|signs|checks|clocks|walks) (in|on|out|up|off|back)\b")
+RULES.insert(0, (PHRASAL, lambda m: m.group(1) + NB + m.group(2)))
 RULES.append((SHORT, lambda m: m.group(1) + NB))
 # a short word that ends a text run before an inline tag: "Two patients and the <em>clinician…"
 RULES.append((re.compile(r"(?<![\w’'.\-])(a|an|the|to|of|in|on|at|by|for|and|or|is|as|with|A|An|The|To|Of|In|On|At|By|For|And|Or|Is|As|With|I|&) $"), lambda m: m.group(1) + NB))
