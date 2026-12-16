@@ -60,9 +60,10 @@ ul, ol { padding: 0; list-style: none; }
 .hero h1 { margin-top: clamp(28px, 3.4vw, 56px); font-weight: 500; font-size: clamp(42px, 6.6vw, 136px); line-height: .96; letter-spacing: -.045em; max-width: 15.5em; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .pulse { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 1.7em; height: .78em; margin: 0 .06em .12em; border-radius: 99px; background: var(--ink); overflow: hidden; }
-.pulse svg { width: 86%; height: 70%; }
-.pulse path { fill: none; stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 120; stroke-dashoffset: 120; animation: trace 3.2s ease-in-out infinite; }
-@keyframes trace { 0% { stroke-dashoffset: 120; } 45%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -120; } }
+.pulse svg { width: 86%; height: 70%; overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent); }
+/* a monitor trace: two identical beats side by side slide left by one beat, so the line never breaks */
+.pulse path { fill: none; stroke: var(--lime); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; animation: trace 2.6s linear infinite; }
+@keyframes trace { from { transform: translateX(0); } to { transform: translateX(-120px); } }
 .hero-foot { margin-top: clamp(32px, 4vw, 64px); display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: end; }
 .hero-lead { max-width: 62ch; font-size: clamp(17px, 1.35vw, 22px); line-height: 1.5; color: var(--ink-2); }
 .hero-lead b { color: var(--ink); font-weight: 600; }
@@ -237,7 +238,7 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
-  .pulse path { stroke-dashoffset: 0; }
+  .pulse path { animation: none; }
   .js .rv { opacity: 1; transform: none; }
 }
 @media print { .top, .fab, .arrows { display: none; } }
