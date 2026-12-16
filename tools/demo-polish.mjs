@@ -11,6 +11,7 @@ import fs from "node:fs";
 
 const ID = "demo-polish";
 const CSS = `<style id="${ID}">
+.slide:not(.screen),.slide:not(.screen)>:first-child{overflow:visible!important}
 .slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
 .slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *{pointer-events:none!important}
 .slide [data-btn]{display:inline-flex;align-items:center;justify-content:center;text-align:center}
