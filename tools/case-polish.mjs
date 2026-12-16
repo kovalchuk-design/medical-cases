@@ -6,6 +6,8 @@
 //     under the camera).
 //  3. Shadows are not cut at the edge of a 1400px module: when an element's box-shadow runs past
 //     its module, the module (and its band) may paint that far, and the band sits above the next one.
+//  4. In a big "A→B" number the arrow is set at half the size of the digits (owner, Dec 16 2026):
+//     the → between two numbers at the start of an element is wrapped in <span class="kpi-arr">.
 // Idempotent. Usage: node tools/case-polish.mjs cases/<slug>/index.html [...]
 import fs from "node:fs";
 
@@ -15,6 +17,7 @@ const CSS = `<style id="${STYLE_ID}">
 #main [style*="overflow-y: auto"],#main [style*="overflow-y:auto"],#main [style*="overflow: auto"],#main [style*="overflow:auto"],#main [style*="overflow-y: scroll"],#main [style*="overflow-y:scroll"],#main [style*="overflow: scroll"],#main [style*="overflow:scroll"],#main [style*="overflow-x: auto"],#main [style*="overflow-x:auto"]{overflow:hidden!important}
 .band.sh-bleed,.band.sh-bleed>.wrap{overflow:visible!important}
 .band.sh-bleed{z-index:1}
+#main .kpi-arr{display:inline-block;font-size:.5em;vertical-align:.2em;margin:0 .18em;letter-spacing:0}
 </style>`;
 
 function px(v) { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
@@ -46,6 +49,12 @@ function polish(file) {
   const end = s.lastIndexOf("</main>");
   if (start < 0 || end < 0) { console.log(file, "no main, skipped"); return; }
   let mainHtml = s.slice(start, end);
+
+  // 4. half-size arrow in "A→B" numbers (element text starts with a number, then →, then a number)
+  let nArr = 0;
+  mainHtml = mainHtml.replace(/(<(?:span|p|div|b|strong)\b[^>]*>\s*[≈~$<]?\s*[\d][\d.,]*\s*[%x×]?)\s*→\s*(?=[$<]?\s*\d)/g, (m, head) => {
+    nArr++; return `${head.replace(/\s+$/, "")}<span class="kpi-arr">→</span>`;
+  });
 
   // 1. inert links and controls
   let nLinks = 0, nCtl = 0;
@@ -94,9 +103,10 @@ function polish(file) {
     });
 
   s = s.slice(0, start) + mainHtml + s.slice(end);
-  if (!s.includes(`id="${STYLE_ID}"`)) s = s.replace("</head>", CSS + "\n</head>");
+  if (s.includes(`id="${STYLE_ID}"`)) s = s.replace(new RegExp(`<style id="${STYLE_ID}">[\\s\\S]*?</style>`), () => CSS);
+  else s = s.replace("</head>", CSS + "\n</head>");
   fs.writeFileSync(file, s);
-  console.log(`${file}: ${nLinks} links and ${nCtl} controls made static, ${nBands} band(s) let shadows through`);
+  console.log(`${file}: ${nArr} big arrows halved, ${nLinks} links and ${nCtl} controls made static, ${nBands} band(s) let shadows through`);
 }
 
 for (const f of process.argv.slice(2)) polish(f);
