@@ -23,11 +23,11 @@
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '">' +
           '<iframe src="' + base + 'cover.html?v=9' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
-          '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-plat mono"><span class="cc-n">' + esc(c.n) + ' ·</span>' + esc(c.platform) + '</span></div>' +
+          '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-n mono">' + esc(c.n) + '</span></div>' +
+          '<p class="cc-plat mono">' + esc(c.platform) + '</p>' +
           '<p class="cc-tag">' + esc(c.tagline) + '</p>' +
           '<p class="cc-metric"><b>' + units(esc(c.metric.v)) + '</b><span>' + esc(c.metric.l) + '</span></p>' +
         '</div></a>' +
-      '<div class="cc-foot"><ul class="cc-tags" aria-label="Tags">' + c.tags.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + '</ul></div>' +
         '<a class="cc-demo" href="' + base + esc(c.demo || "demo/") + '" aria-label="Open the ' + esc(c.title) + ' interactive demo"><span class="play" aria-hidden="true"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg></span>Demo</a>' +
     '</li>';
   });
@@ -80,6 +80,19 @@
   next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: reduce ? "auto" : "smooth" }); });
   track.addEventListener("scroll", update, { passive: true });
   addEventListener("resize", update);
+
+  // cards in the gallery line up: taglines and result labels take the height of the tallest one, so the rule above each result sits at the same height in every card (owner, Dec 16 2026)
+  function evenCards() {
+    [".cc-row", ".cc-tag", ".cc-metric span"].forEach(function (sel) {
+      var els = Array.prototype.slice.call(track.querySelectorAll(sel));
+      els.forEach(function (el) { el.style.minHeight = ""; });
+      var h = Math.max.apply(null, els.map(function (el) { return el.getBoundingClientRect().height; }).concat(0));
+      els.forEach(function (el) { el.style.minHeight = h + "px"; });
+    });
+  }
+  evenCards();
+  addEventListener("resize", evenCards);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(evenCards);
   update();
 
   // drag to scroll with a mouse (touch already scrolls)
