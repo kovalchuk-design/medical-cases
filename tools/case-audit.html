@@ -17,7 +17,7 @@ pre{white-space:pre-wrap}
     tools/case-audit.html?page=cases/05-titra/demo/   a demo (every slide is shown in turn)
     tools/case-audit.html?page=cases/05-titra/&font=arimo   Helvetica-like metrics, as on a Mac
   Without ?page it runs the 4 case pages, their demos and the home page.
-  Checks: WIDE (the page scrolls sideways), FAB-HERO (the demo button shows over the hero), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
+  Checks: WIDE (the page scrolls sideways), FAB-HERO (the demo button shows over the hero), HEADER (links besides All cases), DROP-SHADOW (filter shadows Safari cuts to a rectangle), COVER-REF (cover.html misses an SVG id), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
   arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
   screens, icon links with a button tint; in demos also the outline gap around the control on every slide (all
   demos, OUTLINE-FIXED when an outline is not tied to its control, OUTLINE-RING when the ring is not 2 to 4 px out) and
@@ -61,7 +61,7 @@ pre{white-space:pre-wrap}
       setTimeout(function () {
         var res = [];
         if (demo) runDemo(d, w, res, function () { finish(res); });
-        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); fabHero(d, w, res); finish(res); }
+        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); fabHero(d, w, res); header(d, res); dropShadow(d, w, res); coverRefs(page, res); finish(res); }
       }, 2500);
     };
     f.src = "../" + page + "?r=" + Date.now();
@@ -120,6 +120,30 @@ pre{white-space:pre-wrap}
     w.scrollTo(0, 0); w.dispatchEvent(new w.Event("scroll"));
     var cs = w.getComputedStyle(f);
     if (cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05) res.push("FAB-HERO | the View interactive demo button shows over the hero at the top of the page");
+  }
+  // 0c. The case page header holds only "← All cases": no Case pill, no demo or Figma links (owner, Dec 16 2026).
+  function header(d, res) {
+    var n = d.querySelectorAll("header.site a:not(.back)").length;
+    if (n) res.push("HEADER | the header has " + n + " link(s) besides \u2190 All cases (Case pill, Interactive demo, Figma file are not wanted)");
+  }
+  // 0d. No filter:drop-shadow on blocks that move in (motion reveal): Safari paints it only inside the box,
+  // a dark rectangle behind a rounded phone, until the page repaints (owner, Dec 16 2026). Use box-shadow (tools/shadow-fix.mjs).
+  function dropShadow(d, w, res) {
+    var n = 0, first = null;
+    [].forEach.call(d.querySelectorAll("#main *"), function (el) {
+      if (/drop-shadow/.test(w.getComputedStyle(el).filter)) { n++; if (!first) first = el; }
+    });
+    if (n) res.push("DROP-SHADOW " + where(first) + "| " + n + " element(s) use filter:drop-shadow, e.g. " + desc(first) + " (run tools/shadow-fix.mjs)");
+  }
+  // 0e. The home-page cover must keep the ids its SVG gradients and clips point to, or a logo mark paints black (owner, Dec 16 2026).
+  function coverRefs(page, res) {
+    try {
+      var x = new XMLHttpRequest(); x.open("GET", "../" + page + "cover.html?nc=" + Date.now(), false); x.send();
+      if (x.status !== 200) return;
+      var t = x.responseText, miss = [];
+      t.replace(/url\(#([^)\s"']+)\)/g, function (_, id) { if (t.indexOf('id="' + id + '"') < 0 && miss.indexOf(id) < 0) miss.push(id); });
+      if (miss.length) res.push("COVER-REF | cover.html points to missing ids " + miss.join(", ") + " (a gradient or clip falls back to black)");
+    } catch (e) {}
   }
   // 1. In a row of cards, matching text takes the same number of lines.
   function rows(root, w, res, tag) {

@@ -116,6 +116,7 @@ await writeFile(path.join(FONTS, "fonts.css"), fontsCss);
 const fix = h => h.replace(/url\((["']?)img\//g, "url($1case/img/").replace(/(src|href)="img\//g, '$1="case/img/');
 const allStyles = styles.map(fix).join("\n");
 const nav = [BACK_LINK];
+// Header holds only "← All cases" (owner, Dec 16 2026): no Case pill, no Figma link; the demo has its floating button.
 const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...extra.map(([l, u]) => `<a href="${esc(u)}">${esc(l)}</a>`), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
 const bands = parts.map((p, i) => `<div class="band"><i class="bl" style="background:${p.left}"></i><i class="br" style="background:${p.right}"></i><div class="wrap"><section aria-label="Module ${i + 1}">${fix(p.data.html)}</section></div></div>`).join("\n");
 const html = `<!doctype html>
@@ -127,7 +128,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <link rel="stylesheet" href="case/site.css?v=7">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">${nav.join("")}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
+<header class="site">${nav.join("")}</header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>

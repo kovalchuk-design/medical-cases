@@ -30,7 +30,11 @@ for (const slug of process.argv.slice(2)) {
     .filter((s) => !/site\.css/.test(s));
   let band = firstBand(html)
     .replace(/<a\b([^>]*)\bhref="[^"]*"/g, "<a$1")      // nothing inside is a link
-    .replace(/\s(id|tabindex)="[^"]*"/g, "");
+    .replace(/\stabindex="[^"]*"/g, "");
+  // ids go, except those an SVG paint or clip refers to (url(#id), href="#id"): without them a
+  // gradient logo mark paints black in Safari (owner, Dec 16 2026: VisitReady mark on the home card)
+  const used = new Set([...band.matchAll(/url\(#([^)\s"']+)\)|href="#([^"]+)"/g)].map((m) => m[1] || m[2]));
+  band = band.replace(/\sid="([^"]*)"/g, (all, id) => (used.has(id) ? all : ""));
   const out = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>${slug} cover</title>
 ${keep.join("\n")}
 <style>html,body{margin:0;height:100%;overflow:hidden;-webkit-text-size-adjust:100%;text-size-adjust:100%}

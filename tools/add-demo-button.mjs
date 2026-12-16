@@ -12,7 +12,7 @@ if (!slug) { console.error("usage: node tools/add-demo-button.mjs <slug> [href] 
 const dir = path.resolve("cases", slug);
 const pagePath = path.join(dir, "index.html"), cssPath = path.join(dir, "case", "site.css");
 let page = await readFile(pagePath, "utf8");
-const title = (page.match(/<nav aria-label="([^"]+)"/) || [])[1] || slug;
+const title = (page.match(/<nav aria-label="([^"]+)"/) || [])[1] || ((page.match(/<title>([^<]+)/) || [])[1] || "").split(/ [·—|–-] /)[0].trim() || slug;
 
 page = page.replace(/<a class="demo-fab"[\s\S]*?<\/a>/, "");
 page = page.replace(/<\/header>/, `</header>${fabHtml(href, title)}`);

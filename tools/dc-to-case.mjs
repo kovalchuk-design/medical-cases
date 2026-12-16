@@ -48,6 +48,7 @@ for (const r of refs) { const s = path.join(PROJ, r), d = path.join(CASE, r); aw
 const fontsCss = await readFile(path.join(OUT, "fonts", "fonts.css"), "utf8").catch(() => "");
 for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { const n = decodeURIComponent(fam[1].replace(/\+/g, " ")); if (!fontsCss.includes(`'${n}'`)) console.warn(`  ! font ${n} missing: node tools/fetch-fonts.mjs ${slug} "${n}:300..700"`); }
 
+// Header holds only "← All cases" (owner, Dec 16 2026): no Case pill, no Figma link; the demo has its floating button.
 const links = [`<a href="./" aria-current="page">Case</a>`, ...(demo ? [`<a href="${esc(demo)}">Interactive demo</a>`] : []), ...(figma ? [`<a href="https://www.figma.com/design/${figma}" rel="noopener">Figma file</a>`] : [])];
 const bands = parts.map((p, i) => `<div class="band${bleed.has(i + 1) ? " bleed" : ""}" style="background:${esc(p.bg)}"><div class="wrap"><section aria-label="Module ${i + 1}">${p.html}</section></div></div>`).join("\n");
 const html = `<!doctype html>
@@ -59,7 +60,7 @@ ${cssLinks.map(l => `<link rel="stylesheet" href="${l}">`).join("\n")}
 <link rel="stylesheet" href="case/site.css?v=7">
 </head><body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="site">${BACK_LINK}<nav aria-label="${esc(title)}">${links.join("")}</nav></header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
+<header class="site">${BACK_LINK}</header>${BACK_NAV}${demo ? fabHtml(demo, title) : ""}
 <main id="main" class="page"><h1 class="sr">${esc(title)}</h1>
 ${bands}
 </main>

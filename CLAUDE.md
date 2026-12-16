@@ -72,6 +72,7 @@ The Design artifact is a narrow 1400px canvas; the site is a full web page seen 
 
 After building or rebuilding any case page (`dc-to-page` / `dc-to-case`), run, in this order:
 ```
+node tools/shadow-fix.mjs cases/<slug>/index.html cases/<slug>/cover.html   # filter:drop-shadow → box-shadow (Safari paints a drop-shadow on a moving block as a dark rectangle; audit DROP-SHADOW)
 node tools/case-polish.mjs cases/<slug>/index.html      # screens are pictures: no live links (tel:, Continue), no inner scroll over the phone camera; shadows that pass the module box are let through
 python3 -I tools/side-gradients.py cases/<slug>/index.html   # side fields use the module's own vertical gradient where it matches, so there is no faint seam at the 1400px edge
 node tools/solid-bands.mjs cases/<slug>/index.html
@@ -85,6 +86,10 @@ python3 -I tools/nbsp.py cases/<slug>/index.html cases/<slug>/demo/index.html   
 - Why links were live: the case page is rendered from the real app screens, so their `<a href>` (tel:911, Continue, sheet rows) came along. Screens on a case page are illustrations; the clickable version is the demo.
 - A band whose shadow runs down gets a higher `z-index` than the band after it (`200 - module number`), otherwise the next band's background covers the shadow. Check every phone and card shadow at the module edges live.
 - **Motion is required on every case page** (owner, Dec 16 2026: Titra, Rosterline, VisitReady and Carefill have it; every new case gets it too): `node tools/motion.mjs cases/<slug>/index.html --count "<key number selectors>" --cards "<card selectors>" --drift ".ph"`. Blocks fade and rise in as they enter the view, key numbers count up (A→B counts from A), result bars grow from the baseline, cards lift 4px on hover over 0.6s (hover devices only; the reveal transition list must include translate and box-shadow with 0s delay, or the reveal rule overrides the hover transition and the card jumps), phones drift slightly with scroll. All off under prefers-reduced-motion. Count only the key numbers, not every figure.
+
+- Case page header (owner, Dec 16 2026): only "← All cases". No "Case" pill, no "Interactive demo" link (the floating button opens the demo), no "Figma file" link. Audit: HEADER.
+- Cover (`make-cover.mjs`) keeps the ids its SVG gradients and clips point to; without them the VisitReady mark painted black on the home card. Audit: COVER-REF.
+- Home gallery cards: the cover iframe overhangs its rounded box by 2px and the box behind it is neutral grey, so no coloured line shows at the card edge (owner, Dec 16 2026).
 
 ## Interactive demos and the floating button
 
