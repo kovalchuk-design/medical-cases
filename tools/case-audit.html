@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex">
+<title>Case audit</title>
+<style>
+body{font:14px/1.5 system-ui,sans-serif;margin:16px}
+iframe{border:0;position:absolute;left:-99999px;top:0}
+pre{white-space:pre-wrap}
+</style>
+</head>
+<body>
+<!--
+  Dev check for the owner's typical errors (see the Claude Doc "Case QA checklist"). Open:
+    tools/case-audit.html?page=cases/05-titra/        a case page
+    tools/case-audit.html?page=cases/05-titra/demo/   a demo (every slide is shown in turn)
+    tools/case-audit.html?page=cases/05-titra/&font=arimo   Helvetica-like metrics, as on a Mac
+  Without ?page it runs the 4 case pages, their demos and the home page.
+  Checks: card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
+  arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
+  screens, icon links with a button tint; in demos also the outline gap around the control on every slide and
+  rows that move between consecutive steps of a journey.
+  The report ends with "== done"; each block starts with "== <page> [<font>]".
+-->
+<pre id="out">running…</pre>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var ALL = ["cases/01-rosterline/", "cases/03-visitready/", "cases/05-titra/", "cases/06-carefill/",
+             "cases/01-rosterline/demo/", "cases/03-visitready/demo/", "cases/05-titra/demo/", "cases/06-carefill/demo/", ""];
+  var pages = q.get("page") !== null ? [q.get("page")] : ALL;
+  var fonts = q.get("font") ? [q.get("font")] : ["page"];
+  var jobs = []; pages.forEach(function (p) { fonts.forEach(function (fo) { jobs.push([p, fo]); }); });
+  var out = document.getElementById("out"), report = [];
+  var page, font, f;
+  function next() {
+    if (f) f.remove();
+    var j = jobs.shift();
+    if (!j) { report.push("== done"); out.textContent = report.join("\n\n"); out.setAttribute("data-done", "1"); return; }
+    page = j[0]; font = j[1];
+    var demo = /demo\/$/.test(page);
+    out.textContent = "running " + (page || "home") + " " + font + " (" + jobs.length + " left)";
+    f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.setAttribute("tabindex", "-1");
+    f.style.width = "1920px"; f.style.height = demo ? "1080px" : "1200px";
+    document.body.appendChild(f);
+    f.onload = function () {
+      var d = f.contentDocument, w = f.contentWindow;
+      if (font === "arimo") {
+        var l = d.createElement("link"); l.rel = "stylesheet";
+        l.href = "https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;600&display=swap";
+        d.head.appendChild(l);
+        var st = d.createElement("style");
+        st.textContent = "#main *:not(svg):not(svg *),main *:not(svg):not(svg *),.slide *:not(svg):not(svg *){font-family:Arimo,sans-serif!important}";
+        d.head.appendChild(st);
+      }
+      var st2 = d.createElement("style");
+      st2.textContent = "*{transition:none!important;animation:none!important}";
+      d.head.appendChild(st2);
+      setTimeout(function () {
+        var res = [];
+        if (demo) runDemo(d, w, res, function () { finish(res); });
+        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); finish(res); }
+      }, 2500);
+    };
+    f.src = "../" + page + "?r=" + Date.now();
+  }
+  function finish(res) { report.push("== " + (page || "home") + " [" + font + "]\n" + (res.length ? res.join("\n") : "ok")); next(); }
+  setTimeout(next, 1000);
+
+  // ---------- helpers
+  function screen(el) {
+    for (var a = el; a && a.classList; a = a.parentElement) {
+      for (var i = 0; i < a.classList.length; i++) { var c = a.classList[i]; if (/^vr-/.test(c) || c === "sc-host" || c === "dc-imp") return true; }
+    }
+    return false;
+  }
+  function screenRoot(el) {
+    var top = null;
+    for (var a = el; a && a.classList; a = a.parentElement) {
+      for (var i = 0; i < a.classList.length; i++) { var c = a.classList[i]; if (/^vr-/.test(c) || c === "sc-host" || c === "dc-imp") top = a; }
+    }
+    return top;
+  }
+  function where(el) { var m = el.closest("section,.slide"); return m ? (m.getAttribute("aria-label") || m.id) : ""; }
+  function short(t) { t = (t || "").replace(/\s+/g, " ").trim(); return JSON.stringify(t.length > 60 ? t.slice(0, 60) + "…" : t); }
+  function lines(el, w) {
+    var cs = w.getComputedStyle(el), lh = parseFloat(cs.lineHeight);
+    if (!lh) lh = parseFloat(cs.fontSize) * 1.2;
+    return Math.max(1, Math.round(el.getBoundingClientRect().height / lh));
+  }
+  function visible(el, w) { var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && w.getComputedStyle(el).visibility !== "hidden"; }
+  function path(el, root) { var p = []; for (var a = el; a && a !== root; a = a.parentElement) { var i = 0, s = a; while ((s = s.previousElementSibling)) i++; p.unshift(a.tagName + i); } return p.join(">"); }
+
+  // ---------- checks for any page or slide
+  function common(root, w, res, tag) {
+    var d = root.ownerDocument;
+    rows(root, w, res, tag);
+    orphans(root, w, res, tag);
+    numbers(root, w, res, tag);
+    shadows(root, w, res, tag);
+    scrolls(root, w, res, tag);
+  }
+  // 1. In a row of cards, matching text takes the same number of lines.
+  function rows(root, w, res, tag) {
+    root.querySelectorAll("*").forEach(function (p) {
+      if (screen(p)) return;
+      var kids = [].filter.call(p.children, function (k) { var r = k.getBoundingClientRect(); return r.width > 120 && r.height > 60; });
+      if (kids.length < 2) return;
+      var groups = {};
+      kids.forEach(function (k) { var r = k.getBoundingClientRect(); var key = k.tagName + "|" + Math.round(r.top / 8) + "|" + Math.round(r.width / 10); (groups[key] = groups[key] || []).push(k); });
+      Object.keys(groups).forEach(function (gk) {
+        var row = groups[gk]; if (row.length < 2) return;
+        var map = {};
+        row.forEach(function (card, ci) {
+          card.querySelectorAll("*").forEach(function (el) {
+            if (screen(el) || !visible(el, w)) return;
+            var txt = [].filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }).length;
+            if (!txt) return;
+            var k = path(el, card); (map[k] = map[k] || []).push({ n: lines(el, w), t: el.textContent });
+          });
+        });
+        Object.keys(map).forEach(function (k) {
+          var a = map[k]; if (a.length < 2) return;
+          var ns = a.map(function (x) { return x.n; });
+          if (Math.max.apply(0, ns) !== Math.min.apply(0, ns))
+            res.push("ROW " + tag + where(p) + " | " + a.map(function (x) { return x.n + "× " + short(x.t); }).join("  ||  "));
+        });
+      });
+    });
+  }
+  // 2. Orphans: a block of several lines whose last line is one word.
+  function orphans(root, w, res, tag) {
+    var d = root.ownerDocument, blocks = new Map();
+    var tw = d.createTreeWalker(root, 4);
+    for (var n; (n = tw.nextNode());) {
+      if (!n.nodeValue.trim()) continue;
+      var p = n.parentElement; if (!p || screen(p) || /^(SCRIPT|STYLE|svg|text|tspan)$/i.test(p.tagName) || p.closest("svg")) continue;
+      var b = p; while (b && b !== root && /^inline/.test(w.getComputedStyle(b).display) && w.getComputedStyle(b).display !== "inline-block") b = b.parentElement;
+      if (!visible(b, w)) continue;
+      if (!blocks.has(b)) blocks.set(b, []);
+      var re = /\S+/g, m;
+      while ((m = re.exec(n.nodeValue))) {
+        var r = d.createRange(); r.setStart(n, m.index); r.setEnd(n, m.index + m[0].length);
+        var rc = r.getClientRects(); if (!rc.length) continue;
+        blocks.get(b).push({ t: m[0], top: rc[0].top, bottom: rc[rc.length - 1].bottom, split: rc.length > 1 });
+      }
+    }
+    blocks.forEach(function (words, b) {
+      if (words.length < 4) return;
+      var lh = parseFloat(w.getComputedStyle(b).lineHeight) || parseFloat(w.getComputedStyle(b).fontSize) * 1.2;
+      var ls = [], cur = null;
+      words.forEach(function (x) { if (!cur || x.top > cur.top + lh * 0.5) { cur = { top: x.top, w: [] }; ls.push(cur); } cur.w.push(x.t); });
+      if (ls.length < 2) return;
+      var last = ls[ls.length - 1].w;
+      if (last.length === 1 && !/^[\d$<≥≈~→–-]/.test(last[0]))
+        res.push("ORPHAN " + tag + where(b) + " | last line \"" + last[0] + "\" in " + short(b.textContent));
+    });
+  }
+  // 3. Units and signs in big numbers; arrows in A→B numbers.
+  function numbers(root, w, res, tag) {
+    var d = root.ownerDocument, tw = d.createTreeWalker(root, 4);
+    for (var n; (n = tw.nextNode());) {
+      var p = n.parentElement; if (!p || screen(p) || p.closest("svg,script,style")) continue;
+      var fs = parseFloat(w.getComputedStyle(p).fontSize); if (!visible(p, w)) continue;
+      var big = p.closest(".u,.u-pre,.kpi-arr") ? parseFloat(w.getComputedStyle(p.closest(".u,.u-pre,.kpi-arr").parentElement).fontSize) : fs;
+      if (big < 40) continue;
+      var v = n.nodeValue;
+      if (!p.closest(".u") && /\d[\s ]?(%|min|h|d|s|x|pts?)(?![a-z])/i.test(v))
+        res.push("UNIT " + tag + where(p) + " | unit at full size in " + short(p.textContent));
+      if (!p.closest(".u-pre") && /(^|[\s ])[<≤≥≈~][\s ]?\d/.test(v))
+        res.push("SIGN " + tag + where(p) + " | sign at full size in " + short(p.textContent));
+      var ai = v.indexOf("→");
+      if (ai >= 0) {
+        var host = p.closest(".kpi-arr") || p;
+        var ratio = (parseFloat(w.getComputedStyle(p).fontSize) / big).toFixed(2);
+        var r = d.createRange(); r.setStart(n, ai); r.setEnd(n, ai + 1); var ar = r.getBoundingClientRect();
+        var blk = host.parentElement, wr = blk.getBoundingClientRect();
+        // nearest glyphs to the left and right of the arrow within the number
+        var L = null, R = null, t2 = d.createTreeWalker(blk, 4);
+        for (var m2; (m2 = t2.nextNode());) {
+          for (var i = 0; i < m2.nodeValue.length; i++) {
+            if (m2 === n && i === ai) continue; if (!/\S/.test(m2.nodeValue[i])) continue;
+            var rr = d.createRange(); rr.setStart(m2, i); rr.setEnd(m2, i + 1); var g = rr.getBoundingClientRect();
+            if (Math.abs(g.top + g.height / 2 - (ar.top + ar.height / 2)) > big) continue;
+            if (g.right <= ar.left + 1 && (!L || g.right > L.right)) L = g;
+            if (g.left >= ar.right - 1 && (!R || g.left < R.left)) R = g;
+          }
+        }
+        var gl = L ? (ar.left - L.right) / big : 0, gr = R ? (R.left - ar.right) / big : 0;
+        var bad = (L && gl < 0.15) || (R && gr < 0.15);
+        res.push((bad ? "ARROW-TIGHT " : "arrow ") + tag + where(p) + " | size " + ratio + "em, gaps " + gl.toFixed(2) + "/" + gr.toFixed(2) + "em in " + short(blk.textContent));
+      }
+    }
+  }
+  // 4. Shadows cut by a clipping parent, or covered by the next band.
+  function ext(sh) {
+    var e = { l: 0, t: 0, r: 0, b: 0 };
+    sh.split(/,(?![^(]*\))/).forEach(function (one) {
+      if (/inset/.test(one)) return;
+      var nums = (one.replace(/rgba?\([^)]*\)/g, "").match(/-?[\d.]+px/g) || []).map(parseFloat);
+      if (nums.length < 2) return;
+      var x = nums[0], y = nums[1], bl = nums[2] || 0, sp = nums[3] || 0, k = bl + sp;
+      if (bl <= 0 && sp <= 0 && Math.abs(x) <= 0 && Math.abs(y) <= 0) return;
+      e.l = Math.max(e.l, k - x); e.r = Math.max(e.r, k + x); e.t = Math.max(e.t, k - y); e.b = Math.max(e.b, k + y);
+    });
+    return e;
+  }
+  function shadows(root, w, res, tag) {
+    var seen = new Set();
+    root.querySelectorAll("*").forEach(function (el) {
+      var cs = w.getComputedStyle(el); if (cs.boxShadow === "none" || !visible(el, w)) return;
+      if (screen(el) && screenRoot(el) !== el) return;
+      var e = ext(cs.boxShadow); if (e.b < 6 && e.l < 6 && e.r < 6 && e.t < 6) return;
+      var r = el.getBoundingClientRect();
+      var box = { l: r.left - e.l * 0.6, t: r.top - e.t * 0.6, r: r.right + e.r * 0.6, b: r.bottom + e.b * 0.6 }; // the faint outer 40% does not count
+      for (var a = el.parentElement; a && a !== root.ownerDocument.documentElement; a = a.parentElement) {
+        var k = w.getComputedStyle(a);
+        if (/hidden|clip|auto|scroll/.test(k.overflowX + k.overflowY)) {
+          var ar = a.getBoundingClientRect(), cut = [];
+          if (/hidden|clip|auto|scroll/.test(k.overflowY)) { if (box.b > ar.bottom + 2) cut.push("bottom " + Math.round(box.b - ar.bottom)); if (box.t < ar.top - 2) cut.push("top " + Math.round(ar.top - box.t)); }
+          if (/hidden|clip|auto|scroll/.test(k.overflowX)) { if (box.r > ar.right + 2) cut.push("right " + Math.round(box.r - ar.right)); if (box.l < ar.left - 2) cut.push("left " + Math.round(ar.left - box.l)); }
+          if (cut.length) {
+            var key = el.className + "|" + a.className;
+            if (!seen.has(key)) { seen.add(key); res.push("SHADOW-CUT " + tag + where(el) + " | " + desc(el) + " cut by " + desc(a) + " (" + cut.join(", ") + " px)"); }
+            break;
+          }
+        }
+      }
+      var band = el.closest(".band");
+      if (band && box.b > band.getBoundingClientRect().bottom + 2) {
+        var nb = band.nextElementSibling; while (nb && !nb.classList.contains("band")) nb = nb.nextElementSibling;
+        if (nb) {
+          var z1 = parseInt(w.getComputedStyle(band).zIndex) || 0, z2 = parseInt(w.getComputedStyle(nb).zIndex) || 0;
+          if (z1 <= z2 && !seen.has(band)) { seen.add(band); res.push("SHADOW-UNDER " + tag + where(el) + " | " + desc(el) + " runs into the next band, but the next band is on top (z " + z1 + " vs " + z2 + ")"); }
+        }
+      }
+    });
+  }
+  function desc(el) { return el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.trim().split(/\s+/).slice(0, 2).join(".") : ""); }
+  // 5. Nothing scrolls inside a phone or laptop screen.
+  function scrolls(root, w, res, tag) {
+    root.querySelectorAll("*").forEach(function (el) {
+      if (!screen(el)) return;
+      var k = w.getComputedStyle(el);
+      if (/auto|scroll/.test(k.overflowY) && el.scrollHeight > el.clientHeight + 1) res.push("SCROLL " + tag + where(el) + " | " + desc(el) + " scrolls inside the screen");
+    });
+  }
+
+  // ---------- demo
+  function runDemo(d, w, res, done) {
+    var slides = [].slice.call(d.querySelectorAll(".slide")), i = 0, snaps = {};
+    function step() {
+      if (i >= slides.length) { jumps(snaps, res); done(); return; }
+      var sl = slides[i++];
+      w.location.hash = "#" + sl.id;
+      setTimeout(function () {
+        var tag = sl.id + ": ";
+        common(sl, w, res, tag);
+        outlines(sl, w, res, tag);
+        icons(sl, w, res, tag);
+        snaps[sl.id] = snap(sl, w);
+        step();
+      }, 350);
+    }
+    step();
+  }
+  function scaleOf(sl) { return sl.getBoundingClientRect().width / (+sl.dataset.w || 1920); }
+  // 6. The outline around the clickable control keeps the same gap on every side and on every slide.
+  function outlines(sl, w, res, tag) {
+    var s = scaleOf(sl);
+    sl.querySelectorAll(".pv-hs").forEach(function (hs) {
+      var h = hs.getBoundingClientRect(), d = sl.ownerDocument;
+      hs.style.pointerEvents = "none";
+      var cands = d.elementsFromPoint(h.left + h.width / 2, h.top + h.height / 2);
+      hs.style.pointerEvents = "";
+      var best = null;
+      cands.forEach(function (c) {
+        if (best || c === hs || !sl.contains(c)) return;
+        var r = c.getBoundingClientRect();
+        if (r.left >= h.left - 1 && r.top >= h.top - 1 && r.right <= h.right + 1 && r.bottom <= h.bottom + 1 && r.width * r.height >= h.width * h.height * 0.35) best = c;
+      });
+      if (!best) { res.push("OUTLINE " + tag + "no control found inside the outline"); return; }
+      var r = best.getBoundingClientRect();
+      var g = [r.left - h.left, r.top - h.top, h.right - r.right, h.bottom - r.bottom].map(function (x) { return +(x / s).toFixed(1); });
+      var rad = parseFloat(w.getComputedStyle(hs).borderTopLeftRadius), crad = parseFloat(w.getComputedStyle(best).borderTopLeftRadius) * (best.getBoundingClientRect().width / best.offsetWidth || 1) / s;
+      var even = Math.max.apply(0, g) - Math.min.apply(0, g) <= 1;
+      res.push((even ? "outline " : "OUTLINE-UNEVEN ") + tag + "gaps l/t/r/b " + g.join("/") + " px, radius " + rad.toFixed(1) + " vs control " + crad.toFixed(1) + " (" + desc(best) + " " + short(best.textContent) + ")");
+    });
+  }
+  // 7. Icon-only links (logo, icons) must not get the button tint box.
+  function icons(sl, w, res, tag) {
+    sl.querySelectorAll("a.pv-hbtn").forEach(function (a) {
+      if (!a.textContent.trim() && a.querySelector("img,svg,span,div")) res.push("ICON-TINT " + tag + desc(a) + " (" + (a.getAttribute("aria-label") || "") + ") gets the button hover tint");
+    });
+  }
+  // 8. Rows that move between consecutive steps of a journey.
+  function snap(sl, w) {
+    var s = scaleOf(sl), o = sl.getBoundingClientRect(), m = {};
+    sl.querySelectorAll("*").forEach(function (el) {
+      if (!visible(el, w) || el.closest(".pv-hs")) return;
+      var txt = [].filter.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }).map(function (n) { return n.nodeValue.trim(); }).join(" ");
+      if (!txt || txt.length > 40) return;
+      var sr = screenRoot(el), base = sr ? sr.getBoundingClientRect() : o, r = el.getBoundingClientRect();
+      var key = (sr ? "screen:" : "slide:") + el.tagName + ":" + txt;
+      if (m[key]) { m[key].dup = true; return; }
+      m[key] = { x: +((r.left - base.left) / s).toFixed(1), y: +((r.top - base.top) / s).toFixed(1), sy: sr ? +((sr.getBoundingClientRect().top - o.top) / s).toFixed(1) : 0 };
+    });
+    var roots = [].filter.call(sl.querySelectorAll("[class]"), function (e) { return screenRoot(e) === e && visible(e, w); });
+    roots.forEach(function (e, i) { var r = e.getBoundingClientRect(); m["screen-box:" + i] = { x: +((r.left - o.left) / s).toFixed(1), y: +((r.top - o.top) / s).toFixed(1) }; });
+    return m;
+  }
+  function jumps(snaps, res) {
+    Object.keys(snaps).forEach(function (id) {
+      var mm = /^(.*-)(\d+)$/.exec(id); if (!mm) return;
+      var nid = mm[1] + (+mm[2] + 1); if (!snaps[nid]) return;
+      var a = snaps[id], b = snaps[nid];
+      Object.keys(a).forEach(function (k) {
+        if (!b[k] || a[k].dup || b[k].dup) return;
+        var dx = b[k].x - a[k].x, dy = b[k].y - a[k].y;
+        if (Math.abs(dx) > 0.5 || Math.abs(dy) > 0.5) res.push("JUMP " + id + " → " + nid + " | " + k + " moves " + dx.toFixed(1) + "," + dy.toFixed(1) + " px");
+      });
+    });
+  }
+})();
+</script>
+</body>
+</html>
