@@ -63,11 +63,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .slide .pv-hcard .pv-prev{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
 .slide .pv-arrow{transition:background-color .18s,box-shadow .18s}
 .slide .pv-arrow svg,.slide .pv-arrow svg *{transition:stroke .18s}
-.slide a.pv-hcard:hover .pv-arrow,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow,.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
-.slide a.pv-hcard:hover .pv-arrow svg,.slide a.pv-hcard:hover .pv-arrow svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
 @media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
+</style>
+<style id="demo-polish">
+.slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
+.slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *{pointer-events:none!important}
+.slide [data-btn]{display:inline-flex;align-items:center;justify-content:center;text-align:center}
 </style>
 </head><body>
 <div id="bgfill" aria-hidden="true"><div id="bgin"></div></div>

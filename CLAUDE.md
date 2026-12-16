@@ -86,6 +86,7 @@ Each case page has a fixed "View interactive demo" button (`tools/demo-button.mj
 ```
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser
+node tools/demo-polish.mjs cases/<slug>/demo/index.html                              # screens fixed (no inner scroll), previews static on hover, ex-button labels centred
 node tools/add-demo-button.mjs <slug> [demo/]                                                 # or dc-to-page --demo demo/
 node tools/nda-copy.mjs
 ```
@@ -99,6 +100,7 @@ Every case demo must look and behave like a polished, interactive page of a real
 - Buttons and tabs (`.pv-hbtn`, `.pv-seg`, `.pv-btn`): a quiet grey or dark tint on hover, never a coloured outline. Keyboard focus stays visible (`:focus-visible`, dark ring), as WCAG asks.
 - Touch screens (`hover:none`) and `prefers-reduced-motion` turn the lift off.
 - The outline that marks the clickable control on a phone screen ("Click the outlined control…") must sit at **the same offset from its element on every slide**: same gap, same radius logic, same stroke. Before reporting a demo as done, open every slide and check each outline against its control (no shift, no clipped side, no different gap). This is an extra check the owner asked for, every time.
+- **Screens inside a demo are fixed** (owner, Dec 16 2026): nothing scrolls inside a phone or laptop screen (content would slide under the camera and the outline would leave its control), and a card's screen preview never reacts to hover: only the card lifts. `tools/demo-polish.mjs` does both; run it after every demo build.
 - **Nothing jumps between screens.** Rows that repeat from screen to screen (top bar, date/badge row, step/progress row, title, tab bar) start at exactly the same y on every screen of a flow, so nothing shifts when the visitor clicks Next. A 2px jump already reads as unprofessional. Before shipping or after any change, check **every screen of every demo**: compare the root padding, gap and the first rows' sizes of consecutive screens in the code, then step through all slides in the browser. Fix it in the artifact screen and every inlined copy (demo, case page modules, cover).
 
 ## Home page (index.html)

@@ -199,11 +199,16 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .slide .pv-hcard .pv-prev{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
 .slide .pv-arrow{transition:background-color .18s,box-shadow .18s}
 .slide .pv-arrow svg,.slide .pv-arrow svg *{transition:stroke .18s}
-.slide a.pv-hcard:hover .pv-arrow,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow,.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
-.slide a.pv-hcard:hover .pv-arrow svg,.slide a.pv-hcard:hover .pv-arrow svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
 @media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
+</style>
+<style id="demo-polish">
+.slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
+.slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *{pointer-events:none!important}
+.slide [data-btn]{display:inline-flex;align-items:center;justify-content:center;text-align:center}
 </style>
 </head><body>
 <div id="bgfill" aria-hidden="true"><div id="bgin"></div></div>
@@ -246,12 +251,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
       
         
         
-          <span style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Vomiting</span>
+          <span data-btn style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Vomiting</span>
         
       
         
         
-          <span style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Stomach pain</span>
+          <span data-btn style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Stomach pain</span>
         
       
         
@@ -261,12 +266,12 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
       
         
         
-          <span style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Diarrhea</span>
+          <span data-btn style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Diarrhea</span>
         
       
         
         
-          <span style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Heartburn</span>
+          <span data-btn style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Heartburn</span>
         
       
         
@@ -276,7 +281,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
       
         
         
-          <span style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Nothing this week</span>
+          <span data-btn style="height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid #DDE2EA; background: #FFFFFF; color: #1D2440; font-size: 14px">Nothing this week</span>
         
       
     </div>
@@ -471,7 +476,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
       <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 20px; font-weight: 500">Tom Becker</span><span style="font-size: 13px; color: #5D6782">No check-in for 9 days</span></span>
       <span style="font-size: 13px; line-height: 20px; color: #5D6782">1d</span>
     </span>
-    <span style="font-size: 12px; line-height: 16px; color: #5D6782; margin-top: auto; padding-top: 16px">J / K to move · Enter to open · bulk decisions are off by design</span>
+    <span data-btn style="font-size: 12px; line-height: 16px; color: #5D6782; margin-top: auto; padding-top: 16px">J / K to move · Enter to open · bulk decisions are off by design</span>
   </aside>
 
   <main style="flex: 999 1 520px; min-width: 0; box-sizing: border-box; padding: 28px 32px; display: flex; flex-direction: column; gap: 18px">
@@ -498,34 +503,34 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </section>
 
     <section aria-label="Rule check" style="display: flex; flex-direction: column; padding: 6px 18px; border-radius: 24px; background: #FFFFFF; box-shadow: 0 12px 28px rgba(39,56,105,0.06)">
-      <span style="font-size: 15px; line-height: 20px; font-weight: 500; padding: 12px 0 6px">How the case meets the step-up rule</span>
+      <span data-btn style="font-size: 15px; line-height: 20px; font-weight: 500; padding: 12px 0 6px">How the case meets the step-up rule</span>
       
         <div style="display: grid; grid-template-columns: 22px 130px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid #EBEDF1">
           <span style="width: 22px; height: 22px; border-radius: 11px; background: #E3F2EA; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #1D6B47"></span></span>
           <span style="font-size: 14px; line-height: 22px; color: #5D6782">Red flags</span>
           <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 500">None reported in 8 weeks</span><span style="font-size: 13px; line-height: 18px; color: #5D6782">No severe pain, vomiting or dehydration</span></span>
-          <span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
+          <span data-btn style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 22px 130px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid #EBEDF1">
           <span style="width: 22px; height: 22px; border-radius: 11px; background: #FDF1DE; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #97500A"></span></span>
           <span style="font-size: 14px; line-height: 22px; color: #5D6782">Side effects</span>
           <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 500">Moderate nausea, weeks 7–8</span><span style="font-size: 13px; line-height: 18px; color: #5D6782">Began after the step-up to 0.5 mg in week 5</span></span>
-          <span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #FDF1DE; color: #97500A; white-space: nowrap">Hold trigger</span>
+          <span data-btn style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #FDF1DE; color: #97500A; white-space: nowrap">Hold trigger</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 22px 130px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid #EBEDF1">
           <span style="width: 22px; height: 22px; border-radius: 11px; background: #E3F2EA; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #1D6B47"></span></span>
           <span style="font-size: 14px; line-height: 22px; color: #5D6782">Weight pace</span>
           <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 500">−1.4 lb a week, −5.1% total</span><span style="font-size: 13px; line-height: 18px; color: #5D6782">Safe pace is 0.5–3.0 lb a week</span></span>
-          <span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
+          <span data-btn style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
         </div>
       
         <div style="display: grid; grid-template-columns: 22px 130px minmax(0, 1fr) auto; column-gap: 12px; align-items: start; padding: 12px 0; border-top: 1px solid #EBEDF1">
           <span style="width: 22px; height: 22px; border-radius: 11px; background: #E3F2EA; display: flex; align-items: center; justify-content: center"><span style="width: 8px; height: 8px; border-radius: 4px; background: #1D6B47"></span></span>
           <span style="font-size: 14px; line-height: 22px; color: #5D6782">Adherence</span>
           <span style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 15px; line-height: 22px; font-weight: 500">8 of 8 doses on time</span><span style="font-size: 13px; line-height: 18px; color: #5D6782">Sites rotated: belly L/R, thigh L</span></span>
-          <span style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
+          <span data-btn style="font-size: 12px; line-height: 16px; font-weight: 500; padding: 3px 10px; border-radius: 999px; background: #E3F2EA; color: #1D6B47; white-space: nowrap">Pass</span>
         </div>
       
     </section>

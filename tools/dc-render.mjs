@@ -124,7 +124,7 @@ export function denest(html) {
       if (!nested) return m;
       n++;
       const a = attrs.replace(/\s(href|type|disabled|aria-pressed|aria-current|aria-label|tabindex|onclick)=("[^"]*"|'[^']*')/gi, "").replace(/\s(disabled)\b/gi, "");
-      return `<span${a}>`;
+      return tag === "button" ? `<span data-btn${a}>` : `<span${a}>`;
     }
     // closing: pop the nearest matching tag
     for (let i = stack.length - 1; i >= 0; i--) if (stack[i].tag === tag) {
