@@ -213,9 +213,22 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
 .js .rv.in { opacity: 1; transform: none; }
 
 @media (max-width: 1280px) {
-  .t-a { grid-column: span 12; grid-row: auto; min-height: 380px; }
+  .t-a { grid-column: span 12; grid-row: auto; min-height: 340px; }
+  /* tablet: the big number on the left, its title, figures and note beside it, so the wide card has no empty right half (owner, Dec 16 2026) */
+  .t-a { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: auto 1fr auto auto auto; grid-template-areas: "ft ft" ". ." "big h3" "big from" "big note"; column-gap: clamp(32px, 5vw, 64px); row-gap: 10px; }
+  .t-a .ft { grid-area: ft; }
+  .t-a .big { grid-area: big; align-self: end; margin: 0; }
+  .t-a h3 { grid-area: h3; }
+  .t-a .from { grid-area: from; }
+  .t-a p.note { grid-area: note; }
+  .t-a .note .ln { display: block; }
   .t-b, .t-c, .t-d, .t-e { grid-column: span 6; }
   .ai-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* tablet: title uses the full width (2 lines, not 3 in a narrow column), description under it (owner, Dec 16 2026) */
+  .sec-head { grid-template-columns: 1fr; gap: 20px; }
+  .sec-head h2 { font-size: clamp(34px, 5vw, 60px); max-width: 28ch; }
+  .sec-head p:not(.label) { max-width: 56ch; }
+  .ctrl { justify-content: flex-start; }
   .track { --cols: 2.3; --n: 2; }
   .xp li { grid-template-columns: minmax(8rem, 13rem) 10.5rem minmax(0, 1fr) 7.5rem; }  /* fixed country column: flags line up in every row, close to the company (owner, Dec 16 2026) */
   .xp .dom { display: none; }
@@ -233,7 +246,8 @@ footer.foot p { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; 
 }
 @media (max-width: 640px) {
   .t-b, .t-c, .t-d, .t-e { grid-column: span 12; min-height: 0; }
-  .t-a { min-height: 320px; }
+  .t-a { min-height: 320px; display: flex; }
+  .t-a .big { margin-top: auto; }
   .ai-grid { grid-template-columns: 1fr; }
   .pr { min-height: 0; }
   .pr h3 { margin-top: 12px; }
