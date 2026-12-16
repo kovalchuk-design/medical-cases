@@ -5,6 +5,7 @@
 - Push straight to `main` (agreed fast mode); GitHub Pages deploys on push: https://kovalchuk-design.github.io/medical-cases/
 - Static HTML/CSS/vanilla ES modules, no build step, no frameworks unless the owner asks. Node scripts in `tools/` run only locally (`npm i` first).
 - Each case in `cases/<slug>/` is self-contained: own tokens, fonts and components. Never share them between cases. `studio/` and `portfolio/` are only the chrome.
+- Case pages are Behance-style presentations (owner, Dec 16 2026): their look comes from the owner's artifacts. Don't restyle them to the frontend-design skill's AI-pattern advice (accent words, numbered labels, colours); only fix what the owner picks.
 - Cases are real client work under NDA (owner's rule, Dec 14 2026, settled): company names and logos are replaced with fictional ones, the results are real outcomes. Never label them concept, self-initiated, synthetic, projected or design targets; the site note is `NDA_NOTE` in `tools/nda-copy.mjs`, label fixes in `tools/copy-fixes.json`. No real brands (EHR vendors, insurers, drug trade names).
 - WCAG 2.2 AA for the chrome and for screens in code.
 - Case content source: Claude Docs doc "Medical Portfolio: 10 Healthcare Product Directions & PRDs" (https://claude.ai/artifact/WZiAAYqweMMGzSEE6YEHdB), one tab per PRD. Case 11 (Rounds) has no PRD.
@@ -87,7 +88,7 @@ python3 -I tools/nbsp.py cases/<slug>/index.html cases/<slug>/demo/index.html   
 
 ## Interactive demos and the floating button
 
-Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
+Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). It stays hidden while the hero (first band) is on screen, so it never covers the hero's screens (owner, Dec 16 2026; audit: FAB-HERO). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
 ```
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser

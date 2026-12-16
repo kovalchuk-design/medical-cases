@@ -17,7 +17,7 @@ pre{white-space:pre-wrap}
     tools/case-audit.html?page=cases/05-titra/demo/   a demo (every slide is shown in turn)
     tools/case-audit.html?page=cases/05-titra/&font=arimo   Helvetica-like metrics, as on a Mac
   Without ?page it runs the 4 case pages, their demos and the home page.
-  Checks: WIDE (the page scrolls sideways), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
+  Checks: WIDE (the page scrolls sideways), FAB-HERO (the demo button shows over the hero), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
   arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
   screens, icon links with a button tint; in demos also the outline gap around the control on every slide (all
   demos, OUTLINE-FIXED when an outline is not tied to its control, OUTLINE-RING when the ring is not 2 to 4 px out) and
@@ -61,7 +61,7 @@ pre{white-space:pre-wrap}
       setTimeout(function () {
         var res = [];
         if (demo) runDemo(d, w, res, function () { finish(res); });
-        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); finish(res); }
+        else { var root = d.querySelector("#main") || d.querySelector("main") || d.body; common(root, w, res, ""); wide(d, w, res); fabHero(d, w, res); finish(res); }
       }, 2500);
     };
     f.src = "../" + page + "?r=" + Date.now();
@@ -113,6 +113,13 @@ pre{white-space:pre-wrap}
       if (r.right > wr) { wr = r.right; worst = el; }
     });
     res.push("WIDE | the page scrolls sideways by " + (de.scrollWidth - cw) + " px" + (worst ? " (" + where(worst) + " " + desc(worst) + " reaches " + Math.round(wr) + " px)" : ""));
+  }
+  // 0b. The floating demo button stays hidden while the hero is on screen, so it never covers the hero's screens (owner, Dec 16 2026).
+  function fabHero(d, w, res) {
+    var f = d.querySelector(".demo-fab"), h = d.querySelector("#main .band"); if (!f || !h) return;
+    w.scrollTo(0, 0); w.dispatchEvent(new w.Event("scroll"));
+    var cs = w.getComputedStyle(f);
+    if (cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05) res.push("FAB-HERO | the View interactive demo button shows over the hero at the top of the page");
   }
   // 1. In a row of cards, matching text takes the same number of lines.
   function rows(root, w, res, tag) {
