@@ -189,7 +189,6 @@ ul, ol { padding: 0; list-style: none; }
 .xp .flag + .flag { margin-left: -6px; box-shadow: 0 0 0 2px var(--bg); }
 .xp .what { color: var(--ink-2); max-width: 60ch; }
 .xp .yr { text-align: right; color: var(--ink-3); }
-.xp-foot { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; color: var(--ink-2); }
 
 /* contact */
 .contact { padding: clamp(64px, 8vw, 160px) 0 clamp(40px, 4vw, 72px); }
