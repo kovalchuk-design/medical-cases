@@ -32,6 +32,7 @@ Needs a session on the **`medical-cases`** cloud environment with hosts `api.fig
 | 01 Rosterline | 01-rosterline | Xpl0Fa7f8VpRiwWe2F6znZ | case page from Behance modules `BW` (final v3); Figma not synced |
 | 02 Attest | 02-attest | 36fjAO68F9iPxaKCT7K50i | case page from Behance set `BB v3` (white editorial; images stay in rounded containers, owner decision for this case only); demo and cover from `r2`; Figma not synced |
 | 03 VisitReady | 03-visitready | YxaZkKeULhsAPNH6qI1GjX | case page (Dec 15) from the mint set `BehanceC0x_*-mint` with hero `BehanceC01_hero-bgB` (owner's pick), built by `dc-to-case.mjs --bleed 1,6`; Figma not synced; `case.css`/`tokens.css` in the folder belong to the old hand-made page and are unused |
+| 04 Baseline RPM | 04-baseline-rpm | — | case page (Dec 17) from Behance modules `BV-01-hero`, `BV-06-mobile` (v2, only two on the canvas), built by `dc-to-case.mjs --bleed 1,2` plus a `data-fullbg` post-step (module-level gradient/solid blocks run full width); demo from `Overview` + J1–J4 (15 slides); labels "modelled", "synthetic", "AI-generated" removed via `copy-fixes.json`; no Figma |
 | 11 Rounds | 11-rounds | WJLm1lMxLmretjcMmGhqRy | live HTML (232 frames + thumbs), rasters removed; todo: connector arrows as SVG, comments layer |
 
 After a sync: set `cover` and `studio: true` for the case in `portfolio/cases.js`, make `cases/<slug>/index.html` redirect to the studio (see `cases/11-rounds/index.html`).
