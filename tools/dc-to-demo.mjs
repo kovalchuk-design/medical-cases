@@ -78,7 +78,11 @@ for (const u of gfonts) for (const fam of u.matchAll(/family=([^:&]+)/g)) { cons
 
 // ---- page ----
 const W = slides[0].w, H = slides[0].h;
-for (const s of slides) s.screen = s.w !== W || s.h !== H;   // a single product screen opened from a slide ("Open screen")
+// A demo is the overview + 3-4 journeys only (owner, Dec 17 2026). Stand-alone product screens (a size other than the journey
+// slide) are never part of it: drop them and make every link that led to one inert.
+const dropIds = new Set(slides.filter(s => s.w !== W || s.h !== H).map(s => s.id));
+for (let i = slides.length - 1; i >= 0; i--) if (dropIds.has(slides[i].id)) slides.splice(i, 1);
+for (const s of slides) { s.screen = false; for (const id of dropIds) s.html = s.html.split(`href="#${id}"`).join('href="#"'); }
 const html = `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(title)} · Interactive demo</title>
