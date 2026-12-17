@@ -104,6 +104,20 @@ pre{white-space:pre-wrap}
     numbers(root, w, res, tag);
     shadows(root, w, res, tag);
     scrolls(root, w, res, tag);
+    knobs(root, w, res, tag);
+  }
+  // KNOB: a label over a result bar touches the round knob on the bar or sits within 8px of it (owner, Dec 17 2026)
+  function knobs(root, w, res, tag) {
+    [].forEach.call(root.querySelectorAll(".bub,[class*=knob]"), function (k) {
+      var kr = k.getBoundingClientRect(); if (!kr.width) return;
+      [].forEach.call(k.parentElement.querySelectorAll("*"), function (el) {
+        if (el === k || k.contains(el) || el.contains(k)) return;
+        var own = [].some.call(el.childNodes, function (n) { return n.nodeType === 3 && n.nodeValue.trim(); }); if (!own) return;
+        var r = el.getBoundingClientRect(); if (r.right <= kr.left || r.left >= kr.right) return;
+        var gap = Math.max(kr.top - r.bottom, r.top - kr.bottom);
+        if (gap < 8) res.push("KNOB " + tag + where(k) + " | " + short(el.textContent) + " is " + Math.round(gap) + "px from the knob " + short(k.textContent));
+      });
+    });
   }
   // 0. The page never scrolls sideways (a horizontal scrollbar shows on Windows and with a mouse on a Mac).
   function wide(d, w, res) {
