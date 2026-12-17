@@ -30,7 +30,7 @@ Needs a session on the **`medical-cases`** cloud environment with hosts `api.fig
 | Case | slug | Figma file key | Status |
 |---|---|---|---|
 | 01 Rosterline | 01-rosterline | Xpl0Fa7f8VpRiwWe2F6znZ | case page from Behance modules `BW` (final v3); Figma not synced |
-| 02 Attest | 02-attest | 36fjAO68F9iPxaKCT7K50i | case page from Behance modules `BA` (rightmost set); Figma not synced |
+| 02 Attest | 02-attest | 36fjAO68F9iPxaKCT7K50i | case page from Behance set `BB v3` (white editorial; images stay in rounded containers, owner decision for this case only); demo and cover from `r2`; Figma not synced |
 | 03 VisitReady | 03-visitready | YxaZkKeULhsAPNH6qI1GjX | case page (Dec 15) from the mint set `BehanceC0x_*-mint` with hero `BehanceC01_hero-bgB` (owner's pick), built by `dc-to-case.mjs --bleed 1,6`; Figma not synced; `case.css`/`tokens.css` in the folder belong to the old hand-made page and are unused |
 | 11 Rounds | 11-rounds | WJLm1lMxLmretjcMmGhqRy | live HTML (232 frames + thumbs), rasters removed; todo: connector arrows as SVG, comments layer |
 

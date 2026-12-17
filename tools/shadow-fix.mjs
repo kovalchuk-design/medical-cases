@@ -51,6 +51,14 @@ for (const file of process.argv.slice(2)) {
     n++;
     return tag.replace(st, addShadow(st.replace(m[0], ""), m[1].trim()));
   });
+  // device wrappers: a div with `filter: drop-shadow(...)` whose first child is the rounded body (`inset:0; border-radius:Rpx`),
+  // as in the Behance-module phones. The shadows move onto that body as box-shadow (same offsets and blur), the wrapper keeps no filter.
+  s = s.replace(/<div style="([^"]*?;\s*)filter:\s*((?:drop-shadow\((?:[^()]|\([^()]*\))*\)\s*)+);?\s*"><div style="(position:\s*absolute;\s*inset:\s*0(?:px)?;\s*border-radius:\s*[\d.]+px;[^"]*)"/g, (all, pre, filt, body) => {
+    const shs = [...filt.matchAll(/drop-shadow\(((?:[^()]|\([^()]*\))*)\)/g)].map(x => x[1].trim());
+    if (!shs.length) return all;
+    n++;
+    return `<div style="${pre.replace(/;\s*$/, ";")}"><div style="${addShadow(body, shs.join(", "))}"`;
+  });
   // card wrappers
   for (;;) {
     const m = /<div class="bh-w" style="([^"]*?filter:\s*drop-shadow[^"]*)">/.exec(s);
