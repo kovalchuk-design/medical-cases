@@ -19,7 +19,7 @@
 //     A repeating texture that covers its module (repeating-linear-gradient line grid, tiled url())
 //     gets a copy on the band (<div class="band-tex">) aligned to the module's own tiles, so the
 //     grid runs on into the side fields. Bands marked .bleed (dc-to-case --bleed) are left alone.
-// Result bars: the label over a bar sits 29px above the track, clear of the 50px knob and its shadow (owner, Dec 17 2026).
+// Result bars: the label over a bar ends 23px above the track (12px clear of the knob); the bar moves 8px down into the card padding so card heights stay the same, clear of the 50px knob and its shadow (owner, Dec 17 2026).
 // Idempotent. Usage: node tools/case-polish.mjs cases/<slug>/index.html [...] [--photo-pos "3=50% 0%;7=50% 20%"]
 import fs from "node:fs";
 
@@ -31,7 +31,7 @@ const CSS = `<style id="${STYLE_ID}">
 .band.sh-bleed{z-index:1}
 #main,.band.sh-bleed{overflow-x:clip!important}
 #main .kpi-arr{display:inline-block;font-size:.5em;vertical-align:.2em;margin:0 .6em;letter-spacing:0}
-#main .bar:has(>.bub){margin-top:46px!important}#main .bar:has(>.bub)>.blab{top:-40px!important}#main .bar:has(>.bub)>.bfrom>b{top:-32px!important}
+#main .bar:has(>.bub){margin-top:38px!important;margin-bottom:-8px!important}#main .bar:has(>.bub)>.blab{top:-38px!important}#main .bar:has(>.bub)>.bfrom>b{top:-30px!important}
 </style>`;
 
 function px(v) { const n = parseFloat(v); return Number.isFinite(n) ? n : 0; }
