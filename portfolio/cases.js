@@ -37,9 +37,10 @@ window.CASES = [
   },
   {
     n: "04", slug: "04-baseline-rpm", title: "Baseline RPM",
-    tagline: "A care-team console for remote patient monitoring.",
-    tags: ["Clinician tools", "RPM"],
-    platform: "Web", status: "planned", figma: null, cover: null, accent: "#1F6F50"
+    kind: ["clinician","patient"], metric: { v: "180 → 45", l: "alerts a day across the program" }, demo: "demo/",
+    tagline: "From 180 alerts a day to the 6 patients who need a call.",
+    tags: ["Clinician tools", "RPM", "Patient app"],
+    platform: "Web console · iOS", status: "ready", figma: null, cover: "cases/04-baseline-rpm/cover.webp", accent: "#003198"
   },
   {
     n: "05", slug: "05-titra", title: "Titra",
