@@ -17,7 +17,7 @@ pre{white-space:pre-wrap}
     tools/case-audit.html?page=cases/05-titra/demo/   a demo (every slide is shown in turn)
     tools/case-audit.html?page=cases/05-titra/&font=arimo   Helvetica-like metrics, as on a Mac
   Without ?page it runs the 4 case pages, their demos and the home page.
-  Checks: WIDE (the page scrolls sideways), FAB-HERO (the demo button shows over the hero), HEADER (links besides All cases), DROP-SHADOW (filter shadows Safari cuts to a rectangle), COVER-REF (cover.html misses an SVG id), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
+  Checks: WIDE (the page scrolls sideways), FAB-FIRST-SCROLL (the demo button must be hidden before the first scroll and shown after it), HEADER (links besides All cases), DROP-SHADOW (filter shadows Safari cuts to a rectangle), COVER-REF (cover.html misses an SVG id), card rows (same line count), orphans (one word on the last line), units and signs in big numbers,
   arrows in A→B numbers (size and space), shadows cut by a parent or covered by the next band, scrolling inside
   screens, icon links with a button tint; in demos also the outline gap around the control on every slide (all
   demos, OUTLINE-FIXED when an outline is not tied to its control, OUTLINE-RING when the ring is not 2 to 4 px out) and
@@ -131,13 +131,15 @@ pre{white-space:pre-wrap}
     });
     res.push("WIDE | the page scrolls sideways by " + (de.scrollWidth - cw) + " px" + (worst ? " (" + where(worst) + " " + desc(worst) + " reaches " + Math.round(wr) + " px)" : ""));
   }
-  // 0b. The floating demo button stays hidden while the hero is on screen, so it never covers the hero's screens (owner, Dec 16 2026).
+  // 0b. The floating demo button is hidden until the first scroll, then it shows and stays (owner, Dec 17 2026: same mechanic on every case).
   function fabHero(d, w, res) {
-    var f = d.querySelector(".demo-fab"), h = d.querySelector("#main .band"); if (!f || !h) return;
+    var f = d.querySelector(".demo-fab"); if (!f) return;
+    var gone = function () { var cs = w.getComputedStyle(f); return cs.visibility === "hidden" || parseFloat(cs.opacity) < 0.05; };
     w.scrollTo(0, 0); w.dispatchEvent(new w.Event("scroll"));
-    var cs = w.getComputedStyle(f);
-    var fr = f.getBoundingClientRect(), hr = h.getBoundingClientRect();
-    if (cs.visibility !== "hidden" && parseFloat(cs.opacity) > 0.05 && fr.top < hr.bottom) res.push("FAB-HERO | the View interactive demo button shows over the hero at the top of the page");
+    if (w.scrollY === 0 && !gone() && !f.style.opacity) res.push("FAB-FIRST-SCROLL | the View interactive demo button shows before the first scroll");
+    w.scrollTo(0, 60); w.dispatchEvent(new w.Event("scroll"));
+    if (w.scrollY > 0 && (f.style.opacity === "0" || f.style.visibility === "hidden")) res.push("FAB-FIRST-SCROLL | the View interactive demo button is still hidden after the first scroll");
+    w.scrollTo(0, 0);
   }
   // 0c. The case page header holds only "← All cases": no Case pill, no demo or Figma links (owner, Dec 16 2026).
   /* ZOOM: CSS zoom scales boxes but iPad Safari keeps the text size, so text runs over text. Case modules are scaled with transform (owner, Dec 16 2026). */

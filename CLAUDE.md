@@ -94,7 +94,7 @@ python3 -I tools/nbsp.py cases/<slug>/index.html cases/<slug>/demo/index.html   
 
 ## Interactive demos and the floating button
 
-Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). It stays hidden while the hero (first band) is on screen, so it never covers the hero's screens (owner, Dec 16 2026; audit: FAB-HERO). The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
+Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). One mechanic on every case (owner, Dec 17 2026): it is hidden when the page opens, appears with the first scroll and then stays; no per-case timing, no hiding over the hero. `node tools/fab-sync.mjs cases/<slug>/index.html` puts the canonical script on a page (dc-to-page / add-demo-button already emit it); audit: FAB-FIRST-SCROLL. The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
 ```
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser
@@ -107,6 +107,9 @@ node tools/add-demo-button.mjs <slug> [demo/]                                   
 node tools/nda-copy.mjs
 ```
 The demo is one page: the slide background (root fill and full-size decoration layers) is drawn across the whole window (`paintBg`), links between slides get a hover outline, Close goes back to the page the demo was opened from (same-origin referrer, else the case page); nested links inside card previews are rewritten to spans (`denest` in `tools/dc-render.mjs`), → on the overview starts the first journey, → on a journey slide follows its Next/Continue link only and does nothing on a bare screen (owner, Dec 17 2026: arrows never page through screens without their description), phones in portrait get a "turn sideways" hint. slides scaled to fit, links between slides are `#hash` links, screens opened from a slide show with a Back button, ←/→ follow Back/Next, Esc closes. Rightmost set on the canvas (`-r2`) is the final one.
+
+## No iOS status bar anywhere (owner, Dec 17 2026)
+Phone screens never show the fake iOS status bar (time 9:41, signal, Wi-Fi, battery): not in case pages, demos, covers (`cover.html` and `cover.webp`), Figma-frame HTML or thumbnails, in any case, now or later. The bar's box stays (it holds the screen's top inset) and the Dynamic Island stays. Run `node tools/no-status-bar.mjs <html files>` after every build (it is idempotent; a new status-bar markup gets a pattern in the tool), regenerate `thumbs` (`tools/thumbs.mjs`) and repaint the bar out of `cover.webp` if the cover shows a phone. A real clock inside the product (visit time, notification time) is content and stays. Applied to Rosterline, Attest and Rounds Dec 17 2026; the Design artifact's screens still draw the bar, so the tool is part of every build.
 
 ## Demo pages feel like a live site (owner's rule, Dec 15 2026, settled; VisitReady is the reference)
 
