@@ -21,7 +21,7 @@
     return '<li data-kind="' + esc((c.kind || []).join(" ")) + '">' +
       '<a class="cc-link" href="' + base + '">' +
         '<div class="cc-media" style="--tint:' + esc(c.accent) + '">' +
-          '<iframe src="' + base + 'cover.html?v=9' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
+          '<iframe src="' + base + 'cover.html?v=10' + (c.coverX != null ? '&ax=' + c.coverX : '') + '" loading="lazy" tabindex="-1" aria-hidden="true" title="' + esc(c.title) + ' cover"></iframe></div>' +
         '<div class="cc-body">' +
           '<div class="cc-row"><h3>' + esc(c.title) + '</h3><span class="cc-n mono">' + esc(c.n) + '</span></div>' +
           '<p class="cc-plat mono">' + esc(c.platform) + '</p>' +

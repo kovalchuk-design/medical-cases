@@ -3,7 +3,7 @@
 <title>Attest · Interactive demo</title>
 <meta name="description" content="Attest: click through the main journeys on real screens. Client work under NDA; names and logos are changed, results are real.">
 <link rel="stylesheet" href="../fonts/fonts.css">
-<link rel="stylesheet" href="case/attest.css">
+<link rel="stylesheet" href="case/attest.css?v=2">
 <style></style>
 <style>
 html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -34,14 +34,14 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .slide a:focus-visible{outline:2px solid #161616;outline-offset:3px}
 .slide .pv-logo{transition:opacity .25s;border-radius:12px}.slide .pv-logo:hover{opacity:.72}
 .slide .pv-hbtn:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))!important}
-.slide .pv-hcard{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s cubic-bezier(.22,1,.36,1)}
-.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:translateY(-4px);filter:drop-shadow(0 22px 26px rgba(20,22,26,.13))}
+.slide .pv-hcard{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1)}
+.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:translateY(-4px);box-shadow:0 22px 40px rgba(20,22,26,.13)}
 .slide .pv-hcard .pv-prev{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
 .slide .pv-arrow{transition:background-color .18s,box-shadow .18s}
 .slide .pv-arrow svg,.slide .pv-arrow svg *{transition:stroke .18s}
 .slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
 .slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
-@media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;filter:none}}
+@media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;box-shadow:none}}
 @media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
 </style>
@@ -248,7 +248,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
   });
   document.addEventListener("keydown", function (e) {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
-    if (e.key === "ArrowRight") { e.preventDefault(); go(/^(next|start|continue)\b/i, true); }
+    if (e.key === "ArrowRight") { e.preventDefault(); if (!cur.classList.contains("screen")) { var nx = [].slice.call(cur.querySelectorAll('a[href^="#j"]')).filter(function (x) { return cur.id === "overview" || /^(next|continue)\b/i.test(x.textContent.trim()); })[0]; if (nx) location.replace(nx.getAttribute("href")); else flash(); } }
     else if (e.key === "ArrowLeft") { e.preventDefault(); if (cur.classList.contains("screen")) back.click(); else go(/^back\b/i); }
     else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else closeA.click(); }
   });
