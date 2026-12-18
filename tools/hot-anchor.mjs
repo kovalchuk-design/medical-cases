@@ -14,7 +14,7 @@ for (const line of fs.readFileSync(mapFile, "utf8").split(/\n/)) {
   const m = line.trim().match(/^([\w-]+)\|(\d+)\|(-?\d+)/);
   if (m && +m[3] >= 0) (map[m[1]] ||= {})[m[2]] = m[3];
 }
-const isHot = tag => /class="pv-h(?:ot|s)\b/.test(tag) || (/dashed/.test(tag) && /position:\s*absolute/.test(tag));
+const isHot = tag => /class="(?:pv-h(?:ot|s)|hs)\b/.test(tag) || (/dashed/.test(tag) && /position:\s*absolute/.test(tag));
 const starts = [...s.matchAll(/<section class="slide" id="([^"]+)"/g)].map(m => [m.index, m[1]]);
 let out = "", last = 0, n = 0, miss = [];
 starts.forEach(([at, id], i) => {

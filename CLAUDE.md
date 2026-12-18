@@ -97,7 +97,7 @@ python3 -I tools/nbsp.py cases/<slug>/index.html cases/<slug>/demo/index.html   
 
 ## Interactive demos and the floating button
 
-Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds: `app/`). One mechanic on every case (owner, Dec 17 2026): it is hidden when the page opens, appears with the first scroll and then stays; no per-case timing, no hiding over the hero. `node tools/fab-sync.mjs cases/<slug>/index.html` puts the canonical script on a page (dc-to-page / add-demo-button already emit it); audit: FAB-FIRST-SCROLL. The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
+Each case page has a fixed "View interactive demo" button (`tools/demo-button.mjs`) that opens `cases/<slug>/demo/` (Rounds too, since Dec 18 2026). One mechanic on every case (owner, Dec 17 2026): it is hidden when the page opens, appears with the first scroll and then stays; no per-case timing, no hiding over the hero. `node tools/fab-sync.mjs cases/<slug>/index.html` puts the canonical script on a page (dc-to-page / add-demo-button already emit it); audit: FAB-FIRST-SCROLL. The page ends on the dark footer line; when the footer scrolls into view, `FAB_LIFT` raises the button above it (no empty strip under the footer).
 ```
 # download the Design artifact's Main/Overview slide, J* journey slides, every screen they import or link, css and img into <dir>/project/
 node tools/dc-to-demo.mjs --slug <slug> --src <dir> --start Main-r2.dc.html --title <Name>   # static, no browser
@@ -116,7 +116,7 @@ Phone screens never show the fake iOS status bar (time 9:41, signal, Wi-Fi, batt
 
 ## Demo pages feel like a live site (owner's rule, Dec 15 2026, settled; VisitReady is the reference)
 
-Every case demo must look and behave like a polished, interactive page of a real website, as `cases/03-visitready/demo/` does (built by `tools/dc-to-demo.mjs`). Never ship a demo with blue focus or hover outlines around slide links, or the early "hotspot box" look (Rounds `app/` still has it and gets redone when the owner updates Rounds).
+Every case demo must look and behave like a polished, interactive page of a real website, as `cases/03-visitready/demo/` does (built by `tools/dc-to-demo.mjs`). Never ship a demo with blue focus or hover outlines around slide links, or the early "hotspot box" look.
 - Background: the slide's fill and full-size decoration run across the whole window (`paintBg`), see Full-width backgrounds.
 - Cards that open a screen or journey (`.pv-hcard`): lift 4px with a soft shadow on hover; their round arrow button (`.pv-arrow`) fills dark with a white arrow; a click goes to the next page.
 - Buttons and tabs (`.pv-hbtn`, `.pv-seg`, `.pv-btn`): a quiet grey or dark tint on hover, never a coloured outline. Keyboard focus stays visible (`:focus-visible`, dark ring), as WCAG asks.
@@ -159,9 +159,9 @@ The owner's typical errors and the checklist live in the Claude Doc "Medical Cas
 - Covers are live HTML, no images: `node tools/make-cover.mjs <slug> …` writes `cases/<slug>/cover.html` from the first module of the case page; re-run it after rebuilding a case page. Bump the `?v=` on the assets in `index.html` and on `cover.html` in `home.js` after a change, so browsers do not show the old one. Same for `case/site.css?v=` in case pages and in `tools/dc-to-case.mjs` / `dc-to-page.mjs`.
 - Deploy: if the Pages run fails with "Fetching artifact metadata failed", start a fresh run (`gh api -X POST repos/kovalchuk-design/medical-cases/actions/workflows/pages.yml/dispatches -f ref=main`); re-running the failed job fails again with duplicate artifacts.
 
-## Clickable prototype (Rounds)
+## Rounds (case 11)
 
-`cases/11-rounds/app/` plays the Figma **Case presentation** slides literally: each slide is its converted HTML (`frames/<id>.html`) scaled to fit, the Atmosphere layer (gradient + glass stripes) is cloned to fill the whole page, the raster phone screen is replaced by the live product screen, and hotspots are the Figma prototype links from `manifest.json` (tabs, Back/Next, the outlined control, cards on Overview). `screens.json` (slide → screen rectangle → product frame) is built by `node cases/11-rounds/app/build.mjs`. Do not re-design it in code: the Figma slide is the design. URL `#<slideId>`; ←/→ Back/Next, Esc = Overview. Only the path controls are wired: Figma has no prototype links on product screens. Studio top bar shows a Prototype button when the manifest has `"app": "app/"`.
+Case page and demo are built from the Design artifact (Dec 18 2026), set r2: modules B01–B12 → `dc-to-case`, journeys Overview + J1–J3 → `dc-to-demo --start Overview-r2.dc.html` (Main is a cover with no links). The old Figma-slide prototype `app/` is gone; studio and Figma live HTML stay. Demo overview cards keep the artifact's own layout (`pv-hcard` lift only); they do not use the Titra template. The photo on module 6 was extended to the window edge with Magnific (expand + 2x upscale); module 8 photo runs full width on its band.
 
 ## Next steps (plan stages)
 

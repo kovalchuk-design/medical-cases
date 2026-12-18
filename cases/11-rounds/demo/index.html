@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rounds · Interactive demo</title>
+<meta name="description" content="Rounds: click through the main journeys on real screens. Client work under NDA; names and logos are changed, results are real.">
+<link rel="stylesheet" href="../fonts/fonts.css">
+<link rel="stylesheet" href="case/rounds.css">
+<style></style>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+#fit{position:absolute;left:0;top:0;transform-origin:0 0}
+.slide{position:absolute;left:0;top:0;overflow:hidden}
+.slide.screen{border-radius:28px;box-shadow:0 30px 60px -20px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.06)}
+.demo-back{position:fixed;top:16px;left:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border:0;border-radius:999px;background:#fff;color:#161616;font:600 15px/1 Inter,system-ui,sans-serif;cursor:pointer;box-shadow:0 8px 24px -8px rgba(0,0,0,.35),0 0 0 1px rgba(0,0,0,.08)}
+.demo-back[hidden]{display:none}
+.demo-back:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
+.slide[hidden]{display:none}
+.demo-close{position:fixed;top:16px;right:16px;z-index:20;display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 18px 0 14px;border-radius:999px;background:#161616;color:#fff;font:600 15px/1 Inter,system-ui,sans-serif;text-decoration:none;box-shadow:0 8px 24px -8px rgba(0,0,0,.45)}
+.demo-close:hover{background:#2c2c2c}
+.demo-close:focus-visible{outline:3px solid #1F63D1;outline-offset:3px}
+.demo-hint{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:20;margin:0;padding:6px 12px;border-radius:999px;background:rgba(22,22,22,.72);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;opacity:0;transition:opacity .25s;pointer-events:none}
+.demo-hint.on{opacity:1}
+@media (max-width:760px){.demo-hint{font-size:12px;max-width:calc(100% - 24px);text-align:center}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.demo-hint{transition:none}}
+@media (max-width:760px){.demo-close,.demo-back{top:10px;height:36px;padding:0 12px 0 10px;font-size:13px;gap:6px}.demo-close{right:10px}.demo-back{left:10px}}
+.demo-rotate{position:fixed;left:50%;transform:translateX(-50%);z-index:19;margin:0;display:none;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:rgba(22,22,22,.86);color:#fff;font:500 13px/1.3 Inter,system-ui,sans-serif;white-space:nowrap;pointer-events:none}
+@media (orientation:portrait) and (max-width:1100px){.demo-rotate{display:inline-flex}}
+#bgfill{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+#bgin{position:absolute;left:0;top:0;transform-origin:0 0}
+#bgin>*{position:absolute!important;inset:0!important;width:auto!important;height:auto!important}
+#fit{z-index:1}
+.slide a[href^="#"]:not([href="#"]){cursor:pointer}
+.slide a:focus{outline:none}
+.slide a:focus-visible{outline:2px solid #161616;outline-offset:3px}
+.slide .pv-logo{transition:opacity .25s;border-radius:12px}.slide .pv-logo:hover{opacity:.72}
+.slide .pv-hbtn:hover{background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent),color-mix(in srgb,currentColor 9%,transparent))!important}
+.slide .pv-hcard{transition:transform .55s cubic-bezier(.22,1,.36,1),box-shadow .55s cubic-bezier(.22,1,.36,1)}
+.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:translateY(-4px);box-shadow:0 22px 40px rgba(20,22,26,.13)}
+.slide .pv-hcard .pv-prev{-webkit-mask-image:-webkit-radial-gradient(#fff,#000);mask-image:radial-gradient(#fff,#000)}
+.slide .pv-arrow{transition:background-color .18s,box-shadow .18s}
+.slide .pv-arrow svg,.slide .pv-arrow svg *{transition:stroke .18s}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *),.slide a.pv-arrow:hover{background-color:#161616!important;box-shadow:none!important}
+.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide a.pv-hcard:hover .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg,.slide .pv-hcard:has(> .pv-ovl:hover) .pv-arrow:not(.pv-prev *):not(.dc-imp *) svg *,.slide a.pv-arrow:hover svg,.slide a.pv-arrow:hover svg *{stroke:#fff!important}
+@media (hover:none){.slide .pv-hbtn:hover{background-image:none!important}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none;box-shadow:none}}
+@media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
+@media (prefers-reduced-motion:reduce){.slide a{transition:none}}
+</style>
+<style id="demo-polish">
+.slide:not(.screen),.slide:not(.screen)>:first-child{overflow:visible!important}
+.slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
+.slide a.pv-hcard *,.slide .pv-hcard .pv-prev,.slide .pv-hcard .pv-prev *,.slide .pv-hcard .dc-imp,.slide .pv-hcard .dc-imp *{pointer-events:none!important}
+.slide [data-btn]{display:inline-flex;align-items:center;justify-content:center;text-align:center}
+.slide .navp>[data-t]{display:inline-grid!important;justify-items:center;align-content:center}
+.slide .navp>[data-t]::before{content:attr(data-t);font-weight:600;height:0;overflow:hidden;visibility:hidden}
+</style>
+<style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
+<style id="rounds-cards">.slide a.pv-hcard{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s cubic-bezier(.22,1,.36,1)}.slide a.pv-hcard:hover{transform:translateY(-4px);filter:drop-shadow(0 22px 26px rgba(20,22,26,.13))}.slide a.pv-hcard .bt{transition:background-color .18s,color .18s}.slide a.pv-hcard:hover .bt{background:#161616!important;color:#fff!important}.slide a.pv-hcard:hover .bt i{color:#fff!important}@media (hover:none){.slide a.pv-hcard:hover{transform:none;filter:none}}@media (prefers-reduced-motion:reduce){.slide a.pv-hcard{transition:none}.slide a.pv-hcard:hover{transform:none}}</style><style id="screens-fixed">.slide .scr .sc,.slide .scr .ct{overflow:hidden!important}</style></head><body>
+<div id="bgfill" aria-hidden="true"><div id="bgin"></div></div>
+<a class="demo-close" href="../" aria-label="Close demo and go back to the Rounds case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close demo</a>
+<button class="demo-back" id="back" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the journey</button>
+<main id="fit" aria-label="Rounds interactive demo">
+<section class="slide" id="overview" data-title="Overview · Start here" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="Overview · Start here" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><span class="chip on">All journeys</span><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<span class="fs c-3" style="position:absolute;left:96px;top:140px">Case study · 2026</span>
+<span style="position:absolute;left:96px;top:176px;font:300 64px/72px Poppins;color:var(--t1)">Three moments in a locum’s week</span>
+<span style="position:absolute;left:96px;top:264px;font:400 22px/32px Poppins;color:var(--t2)">Pick a journey and click through it like the live app. Each step shows the exact screen and the one control to press next.</span>
+<div style="position:absolute;left:96px;top:336px;display:flex;gap:24px">
+<a href="#j1-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
+<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct tb sc"><div style="display:flex;align-items:center;gap:12px"><div class="av m round pic" style="background-image:url(case/img/maya.jpg)"></div><div style="flex:1;display:flex;flex-direction:column"><span class="hl c-2">Hi, Dr. Chen</span><span class="fn c-2">12 new matches today</span></div><span class="mk" style="width:44px;height:44px"><i class="i i-pulse"></i></span><span class="ib" style="position:relative"><i class="i i-bell"></i><i style="position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--bgda);box-shadow:0 0 0 2px var(--bg1)"></i></span></div><div class="hero"><div class="l1"><span class="tDM">Find</span><em>your</em></div><span class="tDI">next assignment.</span></div><span style="display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--b1)"><i class="i i-trending-up i20" style="color:var(--bgsu)"></i><span class="sh" style="flex:1">You’ve earned <b style="font-weight:500">$18,420</b> this month</span><i class="i i-chevron-right i16 c-3"></i></span><div style="display:flex;gap:8px;margin-right:-16px;overflow:hidden"><span class="chip on"><i class="i i-hospital i16"></i>Locum</span><span class="chip"><i class="i i-clock i16"></i>Per diem</span><span class="chip"><i class="i i-video i16"></i>Telehealth</span><span class="chip"><i class="i i-moon i16"></i>On-⁠call</span></div><div style="display:flex;gap:12px;margin-right:-16px;overflow:hidden"><span class="oc" style="background-image:url(case/img/or-suite.jpg)"><div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="nm"><span class="ss">St. Mary’s Medical Center</span><i class="i i-verified i16" style="color:#fff;flex:none"></i></span><span class="fn" style="opacity:.85">Austin, TX</span></div><span class="dt">Jan 12 – 30</span></div>
+<div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">3-⁠week anesthesia coverage, Level II trauma</span>
+<div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$285/hr</span><span class="fn" style="opacity:.8">+ housing &amp; travel</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
+<div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">7% under market · I’d ask $320/hr</span></div></div></span><div class="oc" style="background-image:url(case/img/hospital-exterior.jpg)"><div class="top"><div class="av pic" style="background-image:url(case/img/hospital-exterior.jpg)"></div><div class="tx"><span class="nm"><span class="ss">Cedar Ridge Health</span><i class="i i-verified i16" style="color:#fff;flex:none"></i></span><span class="fn" style="opacity:.85">Temple, TX</span></div><span class="dt">Feb 6 – 9</span></div>
+<div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">Weekend OR + OB call block</span>
+<div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$295/hr</span><span class="fn" style="opacity:.8">+ $600/day call</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
+<div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">At market · cancellation unpaid inside 48h</span></div></div></div></div><div class="sec"><span class="hl">3 things to do</span><span>See all</span></div><div class="grp"><span class="row"><span class="sl"><i class="i i-document"></i></span><span class="tx"><span class="bd">Sign term sheet</span><span class="fn c-2">St. Mary’s · agreed at $318/hr</span></span><span class="bd v">Today</span><i class="i i-chevron-right ch"></i></span><span class="row"><span class="sl"><i class="i i-upload"></i></span><span class="tx"><span class="bd">Upload TB test</span><span class="fn c-2">Cedar Ridge Health credentialing</span></span><span class="bd v">2 days</span><i class="i i-chevron-right ch"></i></span></div></div><div class="tab"><div class="gl"><span class="on"><i class="i i-home"></i><span>Discover</span></span><span><i class="i i-calendar"></i></span><span><i class="i i-message"></i></span><span><i class="i i-user"></i></span></div></div>
+</div></div></div></div></div></div>
+<div style="display:flex;align-items:center;gap:8px"><span class="tg">Discover</span><span class="sh c-2">5 steps</span></div>
+<span class="t3">Find work worth taking</span>
+<div style="display:flex;align-items:center;gap:12px"><span class="tDL">$285 → $308</span><span class="sh c-2" style="flex:1">per hour, first offer<br>to agreed rate after the fee</span></div>
+<span class="co c-2" style="min-height:44px;text-wrap:pretty">Screened offers, the real rate<br>and the agent’s case for asking more.</span>
+<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+</a>
+<a href="#j2-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
+<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><span class="ib bk"><i class="i i-chevron-left"></i></span><h1>Term sheet</h1></div>
+<div class="ct sc">
+<div class="ban su"><span class="ic"><i class="i i-check-circle"></i></span><div class="tx"><span class="ss">Agreed at $318/hr</span><span class="fn c-2">You won 3 of 4 asks: rate +$33/hr, occurrence cover, 72h guarantee.</span></div></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility</span><span>St. Mary’s Medical Center</span></div>
+<div class="sm"><span>Dates</span><span>Jan 12 – 31, 2026</span></div>
+<div class="sm"><span>Booked hours</span><span>130h + 4 call days</span></div>
+</div>
+<div class="sec"><span class="hl">Compensation</span></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility pays</span><span>$318.00/hr</span></div>
+<div class="sm pos"><span>vs. first offer</span><span>+$33.00/hr</span></div>
+<div class="sm ded"><span>Rounds fee 3%</span><span>−$9.54/hr</span></div>
+<div class="sm tot"><span>You take home</span><span>$308.46/hr</span></div>
+</div>
+<div class="sec"><span class="hl">Terms</span></div>
+<div class="card" style="padding:6px 16px">
+<div class="trm"><b>Cancellation</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">72h · 50% paid</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Malpractice</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">Occurrence</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Non-⁠compete</b><span class="v">None</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Call pay</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">$600 / day</span><i class="i i-chevron-down ch"></i></div>
+</div>
+</div>
+<div class="ab" style="margin-top:-12px;padding-top:24px"><span class="fn nt">You’ll confirm with Face ID. Rounds sends the signed term sheet to St. Mary’s; the full contract follows within 24h.</span><span class="bt w">Agree &amp; sign</span></div>
+</div></div></div></div></div></div>
+<div style="display:flex;align-items:center;gap:8px"><span class="tg">Booking</span><span class="sh c-2">6 steps</span></div>
+<span class="t3">Negotiate, sign, get credentialed</span>
+<div style="display:flex;align-items:center;gap:12px"><span class="tDL">6 → 3 days</span><span class="sh c-2" style="flex:1">from offer<br>to a signed term sheet</span></div>
+<span class="co c-2" style="min-height:44px;text-wrap:pretty">The agent negotiates, writes<br>a readable term sheet and reuses your documents.</span>
+<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+</a>
+<a href="#j3-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
+<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><span class="ib bk"><i class="i i-chevron-left"></i></span><h1>Rounds agent</h1></div>
+<div class="ct">
+<span class="c1 c-3" style="text-align:center">Today</span>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>St. Mary’s accepted $318/hr, occurrence cover and the 72h guarantee. They need Jan 31 covered — Riverbend Medical agreed to move you to Feb 2.</div>
+<span class="oc2">
+<div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="ss" style="display:flex;align-items:center;gap:4px">St. Mary’s Medical Center <i class="i i-verified i16 c-b"></i></span><span class="fn c-2">Locum · Anesthesiology</span></div><span class="tg">Jan 12 – 31</span></div>
+<span class="hl">3-⁠week anesthesia coverage</span>
+<div class="bt2"><span class="hl">$318/hr</span><span class="fn c-2" style="flex:1">+$33 vs first offer</span><span class="tg br"><i class="i i-sparkles" style="font-size:12px"></i>98% match</span></div>
+</span>
+<div class="bub me">Nice. What about parking?</div>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Reserved spot in the physician garage, included. I added it to the term sheet notes.</div>
+</div>
+<div class="cmp"><div class="fi bd c-3">Ask the agent…</div><span class="ib br"><i class="i i-send"></i></span></div>
+</div></div></div></div></div></div>
+<div style="display:flex;align-items:center;gap:8px"><span class="tg">Messaging</span><span class="sh c-2">5 steps</span></div>
+<span class="t3">One inbox, agent included</span>
+<div style="display:flex;align-items:center;gap:12px"><span class="tDL">11 → 5</span><span class="sh c-2" style="flex:1">documents re-sent<br>per new facility</span></div>
+<span class="co c-2" style="min-height:44px;text-wrap:pretty">Ask in plain language. Facilities<br>and documents stay in one thread, on the record.</span>
+<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+</a>
+</div>
+<span class="fn c-3" style="position:absolute;left:96px;top:1010px">Click a journey card to start. Inside a journey: the outlined control on the phone, Back and Next. Detail lives on the Designs page (flow maps) and Screens · source.</span>
+</div></section>
+<section class="slide" id="j1-1" data-title="J1 · 1/5 · Only offers worth your time" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 1/5 · Only offers worth your time" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><span class="chip on">Discover</span><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 1 of 5</span></div>
+<h2>Only offers worth your time</h2>
+<p>Rounds screens every offer against Maya’s licenses, rate floor and calendar before it reaches her. The feed shows what passed, and each card says how the rate compares with the market.</p>
+<div class="ibn"><b>21 → 12</b><span>offers read per day; the agent hides 9 that break your rules</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="c"></i><i></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#overview">All journeys</a><a class="bt m" href="#j1-2">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct tb sc"><div style="display:flex;align-items:center;gap:12px"><div class="av m round pic" style="background-image:url(case/img/maya.jpg)"></div><div style="flex:1;display:flex;flex-direction:column"><span class="hl c-2">Hi, Dr. Chen</span><span class="fn c-2">12 new matches today</span></div><a href="#overview" class="mk" style="width:44px;height:44px"><i class="i i-pulse"></i></a><a href="#overview" class="ib" style="position:relative"><i class="i i-bell"></i><i style="position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--bgda);box-shadow:0 0 0 2px var(--bg1)"></i></a></div><div class="hero"><div class="l1"><span class="tDM">Find</span><em>your</em></div><span class="tDI">next assignment.</span></div><a href="#overview" style="display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--b1)"><i class="i i-trending-up i20" style="color:var(--bgsu)"></i><span class="sh" style="flex:1">You’ve earned <b style="font-weight:500">$18,420</b> this month</span><i class="i i-chevron-right i16 c-3"></i></a><div style="display:flex;gap:8px;margin-right:-16px;overflow:hidden"><span class="chip on"><i class="i i-hospital i16"></i>Locum</span><a href="#overview" class="chip"><i class="i i-clock i16"></i>Per diem</a><span class="chip"><i class="i i-video i16"></i>Telehealth</span><span class="chip"><i class="i i-moon i16"></i>On-⁠call</span></div><div style="display:flex;gap:12px;margin-right:-16px;overflow:hidden"><a href="#" class="oc" style="background-image:url(case/img/or-suite.jpg)"><div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="nm"><span class="ss">St. Mary’s Medical Center</span><i class="i i-verified i16" style="color:#fff;flex:none"></i></span><span class="fn" style="opacity:.85">Austin, TX</span></div><span class="dt">Jan 12 – 30</span></div>
+<div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">3-⁠week anesthesia coverage, Level II trauma</span>
+<div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$285/hr</span><span class="fn" style="opacity:.8">+ housing &amp; travel</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
+<div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">7% under market · I’d ask $320/hr</span></div></div></a><div class="oc" style="background-image:url(case/img/hospital-exterior.jpg)"><div class="top"><div class="av pic" style="background-image:url(case/img/hospital-exterior.jpg)"></div><div class="tx"><span class="nm"><span class="ss">Cedar Ridge Health</span><i class="i i-verified i16" style="color:#fff;flex:none"></i></span><span class="fn" style="opacity:.85">Temple, TX</span></div><span class="dt">Feb 6 – 9</span></div>
+<div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">Weekend OR + OB call block</span>
+<div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$295/hr</span><span class="fn" style="opacity:.8">+ $600/day call</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
+<div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">At market · cancellation unpaid inside 48h</span></div></div></div></div><div class="sec"><span class="hl">3 things to do</span><a href="#overview">See all</a></div><div class="grp"><a href="#" class="row"><span class="sl"><i class="i i-document"></i></span><span class="tx"><span class="bd">Sign term sheet</span><span class="fn c-2">St. Mary’s · agreed at $318/hr</span></span><span class="bd v">Today</span><i class="i i-chevron-right ch"></i></a><a href="#overview" class="row"><span class="sl"><i class="i i-upload"></i></span><span class="tx"><span class="bd">Upload TB test</span><span class="fn c-2">Cedar Ridge Health credentialing</span></span><span class="bd v">2 days</span><i class="i i-chevron-right ch"></i></a></div></div><div class="tab"><div class="gl"><a href="#" class="on"><i class="i i-home"></i><span>Discover</span></a><a href="#"><i class="i i-calendar"></i></a><a href="#"><i class="i i-message"></i></a><a href="#overview"><i class="i i-user"></i></a></div></div>
+</div></div><a data-hk="73" class="hs" href="#j1-2" style="left:12px;top:336px;width:308px;height:388px;border-radius:36px" aria-label="Go to: J1 · 2/5 · The real rate, not the posted one"></a></div></div>
+</div></section>
+<section class="slide" id="j2-1" data-title="J2 · 1/6 · Negotiation, translated" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 1/6 · Negotiation, translated" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 1 of 6</span></div>
+<h2>Negotiation, translated</h2>
+<p>St. Mary’s accepted two of four asks. Instead of a redlined PDF, Maya sees what changed and the agent’s next move.</p>
+<div class="ibn"><b>$318</b><span>agreed rate, +$33 over the first offer</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="c"></i><i></i><i></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#overview">All journeys</a><a class="bt m" href="#j2-2">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#overview" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Negotiation</h1></div>
+<div class="ct">
+<div class="ban"><span class="ic"><i class="i i-info"></i></span><div class="tx"><span class="ss">St. Mary’s responded</span><span class="fn c-2">2 of your 4 asks accepted · Round 2 of 3</span></div></div>
+<div style="display:flex;gap:8px">
+<div class="tile rt"><span class="fs lb">Facility counter</span><span class="tg wa" style="align-self:flex-start"><i class="i i-arrow-down" style="font-size:12px"></i>At market</span><span class="t3">$310/hr</span></div>
+<div class="tile rt ag"><span class="fs lb">Agent suggests</span><span class="mk sm"><i class="i i-pulse"></i></span><div class="vr"><span class="t3" style="flex:1">$318/hr</span><i class="i i-chevron-down i18"></i></div></div>
+</div>
+<div class="sec"><span class="hl">What changed</span></div>
+<div class="grp">
+<div class="act"><span class="sl"><i class="i i-hospital"></i></span><span class="tx"><span class="sh">Countered rate at <b class="ss">$310/hr</b> (was <b class="ss">$285</b>)</span></span></div>
+<div class="act"><span class="sl"><i class="i i-hospital"></i></span><span class="tx"><span class="sh">Accepted occurrence-⁠based malpractice</span></span></div>
+<div class="act"><span class="sl"><i class="i i-hospital"></i></span><span class="tx"><span class="sh">Accepted 72h cancellation guarantee</span></span></div>
+<div class="act"><span class="sl"><i class="i i-hospital"></i></span><span class="tx"><span class="sh">Declined end date — needs coverage Jan 31</span></span></div>
+</div>
+<div class="ins"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Counter at $318 and give them Jan 31</span><span class="fn c-2">Riverbend Medical agreed to move Jan 31 to Feb 2. $318 sits inside the $305–⁠$340 market band — I expect a yes.</span></div></div>
+</div>
+<div class="ab"><div class="rw"><a href="#" class="bt o g">Accept $310</a><a href="#overview" class="bt g">Counter $318</a></div></div>
+</div></div><a data-hk="101" class="hs" href="#j2-2" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 2/6 · A term sheet a human can read"></a></div></div>
+</div></section>
+<section class="slide" id="j3-1" data-title="J3 · 1/5 · One inbox, agent included" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 1/5 · One inbox, agent included" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><span class="chip on">Messaging</span></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Messaging</span><span class="fs c-2">Step 1 of 5</span></div>
+<h2>One inbox, agent included</h2>
+<p>The agent’s thread sits next to every facility conversation. Anything that needs Maya rises to the top.</p>
+<div class="ibn"><b>21 → 12</b><span>offers read per day</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="c"></i><i></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#overview">All journeys</a><a class="bt m" href="#j3-2">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct tb root">
+<span class="t1">Inbox</span>
+<div class="seg" style="height:36px"><b class="on">All</b><b>Agent</b><b>Facilities</b></div>
+<div class="grp">
+<a href="#" class="row" style="align-items:flex-start"><span class="mk" style="width:44px;height:44px;font-size:28px"><i class="i i-pulse"></i></span><span class="tx"><span class="bd">Rounds agent</span><span class="fn c-2">St. Mary’s accepted $318/hr. Ready to sign?</span></span><span class="bd v">9:41</span><i class="i i-chevron-right ch" style="margin-top:0"></i></a>
+<a href="#" class="row" style="align-items:flex-start"><span class="av m round pic" style="background-image:url(case/img/dana.jpg)"></span><span class="tx"><span class="bd">Dana Ruiz · St. Mary’s</span><span class="fn c-2">Great — sending the term sheet now.</span></span><span class="bd v">9:12</span><i class="i i-chevron-right ch" style="margin-top:0"></i></a>
+<a href="#" class="row" style="align-items:flex-start"><span class="av m round pic" style="background-image:url(case/img/lena.jpg)"></span><span class="tx"><span class="bd">Lena · Cedar Ridge</span><span class="fn c-2">Can you upload your TB test by Friday?</span></span><span class="bd v">Tue</span><i class="i i-chevron-right ch" style="margin-top:0"></i></a>
+<div class="row" style="align-items:flex-start"><span class="av m pic" style="background-image:url(case/img/telehealth.jpg)"></span><span class="tx"><span class="bd">MedLink Telehealth</span><span class="fn c-2">November payout sent.</span></span><span class="bd v">Dec 2</span><i class="i i-chevron-right ch" style="margin-top:0"></i></div>
+</div>
+</div>
+<div class="tab"><div class="gl"><a href="#"><i class="i i-home"></i></a><a href="#"><i class="i i-calendar"></i></a><a href="#" class="on"><i class="i i-message"></i><span>Inbox</span></a><a href="#overview"><i class="i i-user"></i></a></div></div>
+</div></div><a data-hk="48" class="hs" href="#j3-2" style="left:12px;top:174px;width:378px;height:98px;border-radius:28px 28px 4px 4px" aria-label="Go to: J3 · 2/5 · Ask in plain language"></a></div></div>
+</div></section>
+<section class="slide" id="j1-2" data-title="J1 · 2/5 · The real rate, not the posted one" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 2/5 · The real rate, not the posted one" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><span class="chip on">Discover</span><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 2 of 5</span></div>
+<h2>The real rate, not the posted one</h2>
+<p>Pay is shown as take-⁠home after the 3% fee, next to schedule, call and requirements. Risky terms are flagged before Maya commits to anything.</p>
+<div class="ibn"><b>$285 → $308</b><span>per hour, first offer to agreed rate after the fee</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j1-1">Back</a><a class="bt m" href="#j1-3">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a></div>
+<div class="ct sc">
+<div class="phh" style="background-image:url(case/img/or-suite.jpg)"></div>
+<div class="hdr"><span class="sh c-2">Locum · Anesthesiology</span><span class="t1" style="font-size:24px;line-height:32px">3-⁠week anesthesia coverage</span><span class="sh c-2">Jan 12 – 30 · Level II trauma center</span></div>
+<a href="#overview" style="display:flex;align-items:center;gap:12px"><div class="av m pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div style="flex:1;display:flex;flex-direction:column"><span class="hl" style="display:flex;align-items:center;gap:4px">St. Mary’s Medical Center <i class="i i-verified i18 c-b"></i></span><span class="sh c-2">Hospital · Austin, TX · 412 beds</span></div><i class="i i-chevron-right i18 c-3"></i></a>
+<div style="display:flex;gap:8px">
+<div class="tile rt"><span class="fs lb">Facility offer</span><span class="tg wa" style="align-self:flex-start"><i class="i i-arrow-down" style="font-size:12px"></i>7% below market</span><span class="t3">$285/hr</span></div>
+<a href="#" class="tile rt ag"><span class="fs lb">Agent recommends</span><span class="mk sm"><i class="i i-pulse"></i></span><div class="vr"><span class="t3" style="flex:1">$320/hr</span><i class="i i-chevron-down i18"></i></div></a>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:8px">
+<div class="sm"><span>120 h at the facility offer</span><span>$33,174</span></div>
+<div class="sm pos"><span>At the agent’s ask</span><span>$37,248 (+$4,074)</span></div>
+<span class="fn c-3">Estimated earnings after Rounds’ 3% fee, before taxes.</span>
+</div>
+<span class="sh c-2">General anesthesia for a busy Level II trauma OR — ortho, general and OB. CRNA-⁠supervised model (1:3). EHR charting, 7-⁠day orientation paid.</span>
+<div class="sec"><span class="hl">Schedule &amp; scope</span></div>
+<div class="sstack">
+<div class="sce"><span class="sl" style="width:24px;font-size:20px;color:var(--ic2)"><i class="i i-clock"></i></span><div class="tx"><span class="bd">Day shift, 10h</span><span class="fn c-2">7a – 5p · Main OR</span></div><span class="bm">× 12</span></div>
+<div class="sce"><span class="sl" style="width:24px;font-size:20px;color:var(--ic2)"><i class="i i-moon"></i></span><div class="tx"><span class="bd">Home call</span><span class="fn c-2">Weeknights · 30-⁠min response</span></div><span class="bm">× 4</span></div>
+<div class="sce"><span class="sl" style="width:24px;font-size:20px;color:var(--ic2)"><i class="i i-heart-pulse"></i></span><div class="tx"><span class="bd">OB epidural coverage</span><span class="fn c-2">Labor &amp; delivery, as needed</span></div><span class="bm">incl.</span></div>
+</div>
+<div class="sec"><span class="hl">Included</span></div>
+<div class="grp">
+<div class="row"><span class="sl"><i class="i i-bed"></i></span><span class="tx"><span class="bd">Housing</span></span><span class="bd v">Furnished, 8 min</span></div>
+<div class="row"><span class="sl"><i class="i i-car"></i></span><span class="tx"><span class="bd">Travel</span></span><span class="bd v">Airfare + rental</span></div>
+</div>
+</div>
+<div class="ab"><div class="rw"><a href="#overview" class="bt o g">Decline</a><a href="#" class="bt g">Negotiate</a></div></div>
+</div></div><a data-hk="64" class="hs" href="#j1-3" style="left:201px;top:492px;width:189px;height:132px;border-radius:28px" aria-label="Go to: J1 · 3/5 · Know your leverage before you ask"></a></div></div>
+</div></section>
+<section class="slide" id="j2-2" data-title="J2 · 2/6 · A term sheet a human can read" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 2/6 · A term sheet a human can read" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 2 of 6</span></div>
+<h2>A term sheet a human can read</h2>
+<p>Rate, schedule, cancellation, malpractice and non-⁠compete — every term marked agreed, changed or flagged, with the take-⁠home on top.</p>
+<div class="ibn"><b>$308</b><span>per hour after the 3% fee, before taxes</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="c"></i><i></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-1">Back</a><a class="bt m" href="#j2-3">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Term sheet</h1></div>
+<div class="ct sc">
+<div class="ban su"><span class="ic"><i class="i i-check-circle"></i></span><div class="tx"><span class="ss">Agreed at $318/hr</span><span class="fn c-2">You won 3 of 4 asks: rate +$33/hr, occurrence cover, 72h guarantee.</span></div></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility</span><span>St. Mary’s Medical Center</span></div>
+<div class="sm"><span>Dates</span><span>Jan 12 – 31, 2026</span></div>
+<div class="sm"><span>Booked hours</span><span>130h + 4 call days</span></div>
+</div>
+<div class="sec"><span class="hl">Compensation</span></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility pays</span><span>$318.00/hr</span></div>
+<div class="sm pos"><span>vs. first offer</span><span>+$33.00/hr</span></div>
+<div class="sm ded"><span>Rounds fee 3%</span><span>−$9.54/hr</span></div>
+<div class="sm tot"><span>You take home</span><span>$308.46/hr</span></div>
+</div>
+<div class="sec"><span class="hl">Terms</span></div>
+<div class="card" style="padding:6px 16px">
+<div class="trm"><b>Cancellation</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">72h · 50% paid</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Malpractice</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">Occurrence</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Non-⁠compete</b><span class="v">None</span><i class="i i-chevron-down ch"></i></div>
+<div class="trm"><b>Call pay</b><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Negotiated</span><span class="v">$600 / day</span><i class="i i-chevron-down ch"></i></div>
+</div>
+</div>
+<div class="ab" style="margin-top:-12px;padding-top:24px"><span class="fn nt">You’ll confirm with Face ID. Rounds sends the signed term sheet to St. Mary’s; the full contract follows within 24h.</span><a href="#" class="bt w">Agree &amp; sign</a></div>
+</div></div><a data-hk="106" class="hs" href="#j2-3" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 3/6 · Signed in a glance"></a></div></div>
+</div></section>
+<section class="slide" id="j3-2" data-title="J3 · 2/5 · Ask in plain language" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 2/5 · Ask in plain language" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><span class="chip on">Messaging</span></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Messaging</span><span class="fs c-2">Step 2 of 5</span></div>
+<h2>Ask in plain language</h2>
+<p>Offers, term changes and calendar moves come back as cards Maya can open or confirm in one tap.</p>
+<div class="ibn"><b>$318</b><span>agreed rate, +$33 over the first offer</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j3-1">Back</a><a class="bt m" href="#j3-3">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Rounds agent</h1></div>
+<div class="ct">
+<span class="c1 c-3" style="text-align:center">Today</span>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>St. Mary’s accepted $318/hr, occurrence cover and the 72h guarantee. They need Jan 31 covered — Riverbend Medical agreed to move you to Feb 2.</div>
+<a href="#" class="oc2">
+<div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="ss" style="display:flex;align-items:center;gap:4px">St. Mary’s Medical Center <i class="i i-verified i16 c-b"></i></span><span class="fn c-2">Locum · Anesthesiology</span></div><span class="tg">Jan 12 – 31</span></div>
+<span class="hl">3-⁠week anesthesia coverage</span>
+<div class="bt2"><span class="hl">$318/hr</span><span class="fn c-2" style="flex:1">+$33 vs first offer</span><span class="tg br"><i class="i i-sparkles" style="font-size:12px"></i>98% match</span></div>
+</a>
+<div class="bub me">Nice. What about parking?</div>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Reserved spot in the physician garage, included. I added it to the term sheet notes.</div>
+</div>
+<div class="cmp"><div class="fi bd c-3">Ask the agent…</div><a href="#" class="ib br"><i class="i i-send"></i></a></div>
+</div></div><a data-hk="72" class="hs" href="#j3-3" style="left:338px;top:787px;width:52px;height:52px;border-radius:26px" aria-label="Go to: J3 · 3/5 · The agent works in the open"></a></div></div>
+</div></section>
+<section class="slide" id="j1-3" data-title="J1 · 3/5 · Know your leverage before you ask" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 3/5 · Know your leverage before you ask" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><span class="chip on">Discover</span><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 3 of 5</span></div>
+<h2>Know your leverage before you ask</h2>
+<p>A market histogram shows where the offer sits. The agent explains its recommendation in plain language — Maya can take it, change it or ignore it.</p>
+<div class="ibn"><b>$305–⁠$340</b><span>market band for anesthesia in Central TX</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j1-2">Back</a><a class="bt m" href="#j1-4">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Agent analysis</h1></div>
+<div class="ct sc">
+<div style="display:flex;gap:8px">
+<div class="tile rt"><span class="fs lb">Facility offer</span><span class="tg wa" style="align-self:flex-start"><i class="i i-arrow-down i16" style="font-size:12px"></i>7% below market</span><span class="t3">$285/hr</span></div>
+<div class="tile rt ag"><span class="fs lb">Agent recommends</span><span class="mk sm"><i class="i i-pulse"></i></span><div class="vr"><span class="t3" style="flex:1">$320/hr</span><i class="i i-chevron-down i18"></i></div></div>
+</div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<span class="fn c-2" style="display:flex;align-items:center;gap:6px"><i class="i i-trending-up i16" style="color:var(--tsu)"></i>Market rate · Anesthesiology, Central TX</span>
+<div style="display:flex;justify-content:flex-end;padding-right:96px"><span class="tg iv">Ask $320</span></div>
+<div class="hist">
+<i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i><i style="height:12px"></i><i style="height:16px"></i><i style="height:20px"></i><i style="height:26px"></i><i style="height:30px"></i><i class="l" style="height:38px"></i><i class="l" style="height:44px"></i><i class="l" style="height:48px"></i><i class="l" style="height:50px"></i><i style="height:52px"></i><i style="height:46px"></i><i style="height:38px"></i><i style="height:30px"></i><i style="height:24px"></i><i style="height:18px"></i><i style="height:14px"></i><i style="height:10px"></i><i style="height:8px"></i><i style="height:6px"></i>
+</div>
+<div style="display:flex;justify-content:flex-start;padding-left:48px"><span class="tg">Offer $285</span></div>
+<div class="c1 c-3" style="display:flex;justify-content:space-between"><span>$230</span><span>Median $305</span><span>$380</span></div>
+<span class="c1 c-2">Lime bars: the +$35/hr you leave on the table by accepting the offer.</span>
+</div>
+<div class="ins"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Ask for $320/hr</span><span class="fn c-2">Anesthesiologists booked $305–⁠$340/hr in Central TX this quarter. Your 11 years and dual TX/CA licenses put you in the top band. St. Mary’s paid $312 to the last locum.</span><a href="#" class="lk">See how I got this</a></div></div>
+<div class="ins wa"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">No tail coverage</span><span class="fn c-2">Malpractice is claims-⁠made and ends with the assignment. I’ll ask for a tail endorsement or occurrence-⁠based cover.</span></div></div>
+<div class="ins wa"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Cancellation unpaid inside 48h</span><span class="fn c-2">Market standard here is 72h notice or 50% of booked hours. I’ll negotiate a cancellation guarantee.</span></div></div>
+</div>
+<div class="ab"><a href="#" class="bt w">Negotiate with these asks</a></div>
+</div></div><a data-hk="115" class="hs" href="#j1-4" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J1 · 4/5 · Approve once. The agent negotiates."></a></div></div>
+</div></section>
+<section class="slide" id="j2-3" data-title="J2 · 3/6 · Signed in a glance" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 3/6 · Signed in a glance" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 3 of 6</span></div>
+<h2>Signed in a glance</h2>
+<p>Face ID signs the exact term sheet Maya just read. If the facility’s contract later differs, the agent flags every mismatch.</p>
+<div class="ibn"><b>0</b><span>signatures or shares without Face ID</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-2">Back</a><a class="bt m" href="#j2-4">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><span class="ib bk"><i class="i i-chevron-left"></i></span><h1>Term sheet</h1></div>
+<div class="ct">
+<div class="ban su"><span class="ic"><i class="i i-check-circle"></i></span><div class="tx"><span class="ss">Agreed at $318/hr</span><span class="fn c-2">You won 3 of 4 asks: rate +$33/hr, occurrence cover, 72h guarantee.</span></div></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility</span><span>St. Mary’s Medical Center</span></div>
+<div class="sm"><span>Dates</span><span>Jan 12 – 31, 2026</span></div>
+<div class="sm"><span>Booked hours</span><span>130h + 4 call days</span></div>
+</div>
+<div class="sec"><span class="hl">Compensation</span></div>
+<div class="card" style="padding:16px;display:flex;flex-direction:column;gap:10px">
+<div class="sm"><span>Facility pays</span><span>$318.00/hr</span></div>
+<div class="sm pos"><span>vs. first offer</span><span>+$33.00/hr</span></div>
+<div class="sm ded"><span>Rounds fee 3%</span><span>−$9.54/hr</span></div>
+<div class="sm tot"><span>You take home</span><span>$308.46/hr</span></div>
+</div>
+<div class="sec"><span class="hl">Terms</span></div>
+<div class="card" style="padding:6px 16px">
+<div class="trm"><b>Cancellation</b><span class="v">72h · 50% paid</span></div>
+<div class="trm"><b>Malpractice</b><span class="v">Occurrence</span></div>
+<div class="trm"><b>Non-⁠compete</b><span class="v">None</span></div>
+</div>
+</div>
+<div class="ab"><span class="fn nt">You’ll confirm with Face ID.</span><span class="bt w">Agree &amp; sign</span></div>
+<div class="scrim"></div>
+<a href="#" class="faceid"><i class="i i-face-id"></i><span class="fs">Signing term sheet</span></a>
+</div></div><a data-hk="95" class="hs" href="#j2-4" style="left:117px;top:353px;width:168px;height:168px;border-radius:36px" aria-label="Go to: J2 · 4/6 · Booked, and the next steps are moving"></a></div></div>
+</div></section>
+<section class="slide" id="j3-3" data-title="J3 · 3/5 · The agent works in the open" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 3/5 · The agent works in the open" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><span class="chip on">Messaging</span></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Messaging</span><span class="fs c-2">Step 3 of 5</span></div>
+<h2>The agent works in the open</h2>
+<p>It says what it’s checking and how long it will take. Every action leaves a trace Maya can read back later.</p>
+<div class="ibn"><b>0</b><span>agent actions without a trace</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j3-2">Back</a><a class="bt m" href="#j3-4">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Rounds agent</h1></div>
+<div class="ct">
+<span class="c1 c-3" style="text-align:center">Today</span>
+<div class="bub me">Find me something for Feb 16 – 20 near Austin, no call.</div>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Checking 38 facilities and 6 agencies for Feb 16 – 20…</div>
+<div class="bub ag" style="flex-direction:row;gap:6px;padding:12px 16px;align-self:flex-start"><i style="width:8px;height:8px;border-radius:50%;background:var(--tb)"></i><i style="width:8px;height:8px;border-radius:50%;background:var(--bbr)"></i><i style="width:8px;height:8px;border-radius:50%;background:var(--bbr);opacity:.6"></i></div>
+</div>
+<div class="cmp"><div class="fi bd c-3">Ask the agent…</div><span class="ib br"><i class="i i-send"></i></span></div>
+</div></div><a data-hk="48" class="hs" href="#j3-4" style="left:12px;top:228px;width:268px;height:92px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 4/5 · Facilities talk to Maya, not around her"></a></div></div>
+</div></section>
+<section class="slide" id="j1-4" data-title="J1 · 4/5 · Approve once. The agent negotiates." data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 4/5 · Approve once. The agent negotiates." hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><span class="chip on">Discover</span><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 4 of 5</span></div>
+<h2>Approve once. The agent negotiates.</h2>
+<p>Maya picks which asks to send and adds a personal note. With a new facility nothing goes out without her approval.</p>
+<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j1-3">Back</a><a class="bt m" href="#j1-5">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Review offer</h1></div>
+<div class="ct">
+<div class="hdr"><span class="t1">Here’s what I’ll ask for</span><span class="sh c-2">Toggle anything off. I send it to St. Mary’s as one counter-⁠offer, in your name.</span></div>
+<div class="grp">
+<div class="row"><span class="sl"><i class="i i-dollar"></i></span><span class="tx"><span class="bd">Rate $285 → $320/hr</span><span class="fn c-2">Top of market band for your profile</span></span><span class="tgl"><b></b></span></div>
+<div class="row"><span class="sl"><i class="i i-shield-check"></i></span><span class="tx"><span class="bd">Tail coverage</span><span class="fn c-2">Endorsement paid by facility</span></span><span class="tgl"><b></b></span></div>
+<div class="row"><span class="sl"><i class="i i-close-circle"></i></span><span class="tx"><span class="bd">Cancellation guarantee</span><span class="fn c-2">72h notice or 50% of booked hours</span></span><span class="tgl"><b></b></span></div>
+<div class="row"><span class="sl"><i class="i i-calendar"></i></span><span class="tx"><span class="bd">End Jan 30, not Feb 1</span><span class="fn c-2">You have Riverbend Medical on Jan 31</span></span><span class="tgl"><b></b></span></div>
+</div>
+<div class="fld"><span class="fs lb">Note to St. Mary’s (optional)</span><div class="fi f"><span class="vl bd">Happy to start Jan 12 — could you confirm OR parking?</span></div></div>
+<div class="ins"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Likely outcome: $310–⁠$320/hr</span><span class="fn c-2">St. Mary’s accepted tail requests in 4 of 5 recent contracts. They rarely move on end dates.</span></div></div>
+</div>
+<div class="ab"><div class="rw"><a href="#overview" class="bt o g">Accept as-⁠is</a><a href="#" class="bt g">Send counter</a></div></div>
+</div></div><a data-hk="96" class="hs" href="#j1-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J1 · 5/5 · Sent. Now it’s the agent’s job."></a></div></div>
+</div></section>
+<section class="slide" id="j2-4" data-title="J2 · 4/6 · Booked, and the next steps are moving" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 4/6 · Booked, and the next steps are moving" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 4 of 6</span></div>
+<h2>Booked, and the next steps are moving</h2>
+<p>Signing starts credentialing with documents Maya already has. She sees what is done, what is next and who owns it.</p>
+<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-3">Back</a><a class="bt m" href="#j2-5">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct" style="padding-top:72px;gap:24px">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;margin-bottom:9px"><span style="width:72px;height:72px;border-radius:50%;background:var(--bgbs);color:var(--tsu);display:flex;align-items:center;justify-content:center;font-size:32px"><i class="i i-check-circle"></i></span><span class="t1">Signed and sent</span><span class="co c-2">St. Mary’s has the term sheet. The full contract will arrive within 24 hours — I’ll check it matches before you sign.</span></div>
+<div class="grp" style="margin-bottom:3px"><div class="doc"><span class="sl"><i class="i i-document"></i></span><div class="tx"><span class="ss">term-⁠sheet-⁠st-⁠marys.pdf</span><span class="fn c-2">Signed Dec 4, 11:02 AM · Face ID</span></div><i class="i i-check c-s i20"></i></div></div>
+<div>
+<div class="stp"><div class="col"><span class="dt"><i class="i i-check"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Term sheet signed</span><span class="fn c-2">Today</span></div></div>
+<div class="stp"><div class="col"><span class="dt cu"><i class="i i-clock"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Contract review</span><span class="fn c-2">Agent compares it to the term sheet</span></div></div>
+<div class="stp"><div class="col"><span class="dt pe"><i class="i i-minus"></i></span></div><div class="tx"><span class="bm c-2">Credentialing</span><span class="fn c-2">7 items · est. 18 days</span></div></div>
+</div>
+</div>
+<div class="ab"><div class="rw"><a href="#" class="bt o g">Done</a><a href="#overview" class="bt g">Credentialing</a></div></div>
+</div></div><a data-hk="84" class="hs" href="#j2-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 5/6 · Credentialing without the chase"></a></div></div>
+</div></section>
+<section class="slide" id="j3-4" data-title="J3 · 4/5 · Facilities talk to Maya, not around her" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 4/5 · Facilities talk to Maya, not around her" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><span class="chip on">Messaging</span></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Messaging</span><span class="fs c-2">Step 4 of 5</span></div>
+<h2>Facilities talk to Maya, not around her</h2>
+<p>Recruiters write in the same thread. The agent drafts replies and keeps a record of what was agreed — Maya decides what is sent.</p>
+<div class="ibn"><b>0</b><span>replies sent without your approval</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j3-3">Back</a><a class="bt m" href="#j3-5">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Dana · St. Mary’s</h1></div>
+<div class="ct">
+<span class="c1 c-3" style="text-align:center">Yesterday</span>
+<div class="bub">Hi Dr. Chen — we’d love to have you Jan 12. Can you do $310 and stay through the 31st?</div>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Drafted for you: “Happy to cover the 31st at $318/hr — that’s inside the market band for Central TX.” Send it?</div>
+<div class="bub me">Happy to cover the 31st at $318/hr — that’s inside the market band for Central TX.</div>
+<span class="c1 c-3" style="text-align:center">Today</span>
+<div class="bub">Great — sending the term sheet now.</div>
+</div>
+<div class="cmp"><div class="fi bd c-3">Message Dana…</div><span class="ib br"><i class="i i-send"></i></span></div>
+</div></div><a data-hk="48" class="hs" href="#j3-5" style="left:12px;top:248px;width:268px;height:132px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 5/5 · Documents shared on purpose"></a></div></div>
+</div></section>
+<section class="slide" id="j1-5" data-title="J1 · 5/5 · Sent. Now it’s the agent’s job." data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 5/5 · Sent. Now it’s the agent’s job." hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><span class="chip on">Discover</span><a href="#j2-1" class="chip">Booking</a><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 5 of 5</span></div>
+<h2>Sent. Now it’s the agent’s job.</h2>
+<p>A clear status, an expected reply time and nothing to chase. If St. Mary’s goes quiet, the agent follows up on its own.</p>
+<div class="ibn"><b>0</b><span>counters sent without your approval</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j1-4">Back</a><a class="bt m" href="#overview">All journeys</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:3px;height:11px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct" style="justify-content:flex-start;padding-top:197px;gap:27px">
+<div style="display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px"><span class="mk lg"><i class="i i-pulse"></i></span><span class="t1">Counter-⁠offer sent</span><span class="co c-2">St. Mary’s usually replies within 6 hours. If they don’t, I’ll follow up at 4 PM.</span></div>
+<div>
+<div class="stp"><div class="col"><span class="dt"><i class="i i-check"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Counter-⁠offer sent</span><span class="fn c-2">Today, 9:41 AM</span></div></div>
+<div class="stp"><div class="col"><span class="dt cu"><i class="i i-clock"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Facility review</span><span class="fn c-2">Recruiter: Dana Ruiz</span></div></div>
+<div class="stp"><div class="col"><span class="dt pe"><i class="i i-minus"></i></span></div><div class="tx"><span class="bm c-2">Term sheet &amp; signature</span><span class="fn c-2">You’ll confirm with Face ID</span></div></div>
+</div>
+</div>
+<div class="ab"><div class="rw"><a href="#" class="bt o g">Done</a><a href="#overview" class="bt g">View negotiation</a></div></div>
+</div></div><a data-hk="75" class="hs" href="#overview" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></section>
+<section class="slide" id="j2-5" data-title="J2 · 5/6 · Credentialing without the chase" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 5/6 · Credentialing without the chase" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 5 of 6</span></div>
+<h2>Credentialing without the chase</h2>
+<p>Hospitals can take 30–⁠120 days to credential a new locum, mostly waiting on paperwork. Rounds sends what’s already in the wallet and shows who is waiting on whom.</p>
+<div class="ibn"><b>11 → 5</b><span>documents re-⁠sent per new facility</span></div>
+<a class="lk" href="#overview">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-4">Back</a><a class="bt m" href="#j2-6">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#overview" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Credentialing</h1></div>
+<div class="ct">
+<div class="hdr"><span class="sh c-2">Locum · Jan 12 – 31</span><span class="t1">St. Mary’s credentialing</span><span class="sh c-2">3 of 5 stages done · ready to start by Dec 22</span></div>
+<div class="ban ag"><span class="mk sm"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">I reused 6 documents from your wallet</span><span class="fn c-2">Licenses, DEA, board cert, ACLS, CV and references — about 2 hours of paperwork saved.</span></div></div>
+<div style="padding:0 4px">
+<div class="stp"><div class="col"><span class="dt"><i class="i i-check"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Application submitted</span><span class="fn c-2">Dec 4 · 6 documents reused</span></div></div>
+<div class="stp"><div class="col"><span class="dt"><i class="i i-check"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Primary source verification</span><span class="fn c-2">Dec 6 · licenses, DEA, NPDB</span></div></div>
+<div class="stp"><div class="col"><span class="dt cu"><i class="i i-clock"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Hospital privileging</span><span class="fn c-2">Medical staff office · est. 9 days</span></div></div>
+<div class="stp"><div class="col"><span class="dt wr"><i class="i i-warning"></i></span><span class="ln"></span></div><div class="tx"><span class="bm">Occupational health</span><span class="fn c-d">Missing: TB test within 12 months</span></div></div>
+<div class="stp"><div class="col"><span class="dt pe"><i class="i i-minus"></i></span></div><div class="tx"><span class="bm c-2">Orientation scheduled</span><span class="fn c-2">EHR access + badge pickup</span></div></div>
+</div>
+</div>
+<div class="ab"><a href="#overview" class="bt w">Upload TB test</a></div>
+</div></div><a data-hk="98" class="hs" href="#j2-6" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 6/6 · All your work, one calendar"></a></div></div>
+</div></section>
+<section class="slide" id="j3-5" data-title="J3 · 5/5 · Documents shared on purpose" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 5/5 · Documents shared on purpose" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><a href="#j2-1" class="chip">Booking</a><span class="chip on">Messaging</span></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Messaging</span><span class="fs c-2">Step 5 of 5</span></div>
+<h2>Documents shared on purpose</h2>
+<p>When a facility asks for a document, the agent finds it in the wallet and asks before sharing — with one facility only, revocable anytime.</p>
+<div class="ibn"><b>11 → 5</b><span>documents re-⁠sent per new facility</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j3-4">Back</a><a class="bt m" href="#overview">All journeys</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="tbar"><a href="#" class="ib bk"><i class="i i-chevron-left"></i></a><h1>Lena · Cedar Ridge</h1></div>
+<div class="ct">
+<span class="c1 c-3" style="text-align:center">Tuesday</span>
+<div class="bub">Hi Dr. Chen — can you upload your TB test by Friday? Credentialing needs it for Feb 6.</div>
+<div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Your TB test from Dec 9 is in your wallet. Share it with Cedar Ridge Health only?</div>
+<div class="grp"><div class="doc"><span class="sl"><i class="i i-document"></i></span><div class="tx"><span class="ss">TB test · IGRA</span><span class="fn c-2">Negative · Dec 9, 2025 · from your wallet</span></div><span class="tg su">Verified</span></div></div>
+<span class="fn c-2" style="text-align:center">Shared only with Cedar Ridge Health credentialing. You can revoke access anytime.</span>
+<div class="rw2"><a href="#" class="bt m o g">Not now</a><a href="#overview" class="bt m g">Share document</a></div>
+</div>
+<div class="cmp"><div class="fi bd c-3">Message Lena…</div><span class="ib br"><i class="i i-send"></i></span></div>
+</div></div><a data-hk="63" class="hs" href="#overview" style="left:203px;top:520px;width:187px;height:48px;border-radius:24px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></section>
+<section class="slide" id="j2-6" data-title="J2 · 6/6 · All your work, one calendar" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 6/6 · All your work, one calendar" hidden><div class="pv atm">
+<div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
+<div class="tabs"><a href="#overview" class="chip">All journeys</a><a href="#j1-1" class="chip">Discover</a><span class="chip on">Booking</span><a href="#j3-1" class="chip">Messaging</a></div>
+<div class="cap">
+<div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 6 of 6</span></div>
+<h2>All your work, one calendar</h2>
+<p>Assignments from every facility and agency in one list — conflicts caught before they happen, timesheets a tap away.</p>
+<div class="ibn"><b>3</b><span>bookings from different facilities in one list</span></div>
+<a class="lk" href="#">Open this screen in the file</a>
+</div>
+<div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-5">Back</a><a class="bt m" href="#overview">All journeys</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
+<div class="dev"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<div class="sb"><b>9:41</b><s><i style="width:3px;height:5px"></i><i style="width:3px;height:7px"></i><i style="width:3px;height:9px"></i><i style="width:24px;height:12px;border-radius:4px;margin-left:8px"></i></s></div>
+<div class="ct tb sc root">
+<span class="t1">Assignments</span>
+<div class="seg" style="height:36px"><b class="on">Upcoming (3)</b><b>Active</b><a href="#overview" style="flex:1;display:flex;align-items:center;justify-content:center;font:500 12px/18px Poppins">Past</a></div>
+<a href="#overview" class="oc2" style="display:flex">
+<div class="top"><div class="av pic" style="background-image:url(case/img/surgical-team.jpg)"></div><div class="tx"><span class="ss" style="display:flex;align-items:center;gap:4px">Riverbend Medical Center <i class="i i-verified i16 c-b"></i></span><span class="fn c-2">Per diem · Anesthesiology</span></div><span class="tg">Dec 20</span></div>
+<span class="hl">Saturday OR coverage, 10 hours</span>
+<div class="bt2"><span class="hl">$2,950/day</span><span class="fn c-2" style="flex:1">paid in 7 days</span><span class="tg su"><i class="i i-check" style="font-size:12px"></i>Confirmed</span></div>
+</a>
+<a href="#overview" class="oc2" style="display:flex">
+<div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="ss" style="display:flex;align-items:center;gap:4px">St. Mary’s Medical Center <i class="i i-verified i16 c-b"></i></span><span class="fn c-2">Locum · Anesthesiology</span></div><span class="tg">Jan 12 – 31</span></div>
+<span class="hl">3-⁠week anesthesia coverage</span>
+<div class="bt2"><span class="hl">$318/hr</span><span class="fn c-2" style="flex:1">130h booked</span><span class="tg br"><i class="i i-clock" style="font-size:12px"></i>Credentialing 3/5</span></div>
+</a>
+<div class="oc2">
+<div class="top"><div class="av pic" style="background-image:url(case/img/hospital-exterior.jpg)"></div><div class="tx"><span class="ss" style="display:flex;align-items:center;gap:4px">Cedar Ridge Health <i class="i i-verified i16 c-b"></i></span><span class="fn c-2">Locum · Anesthesiology</span></div><span class="tg">Feb 6 – 9</span></div>
+<span class="hl">Weekend OR + OB call block</span>
+<div class="bt2"><span class="hl">$305/hr</span><span class="fn c-2" style="flex:1">+ $600/day call</span><span class="tg in">Facility reviewing</span></div>
+</div>
+</div>
+<div class="tab"><div class="gl"><a href="#"><i class="i i-home"></i></a><a href="#" class="on"><i class="i i-calendar"></i><span>Assignments</span></a><a href="#"><i class="i i-message"></i></a><a href="#overview"><i class="i i-user"></i></a></div></div>
+</div></div><a data-hk="48" class="hs" href="#overview" style="left:12px;top:174px;width:378px;height:148px;border-radius:28px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></section>
+</main>
+<p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
+<p class="demo-rotate" id="rotate" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M3 9a9 9 0 0 1 3-5M21 15a9 9 0 0 1-3 5"/></svg>Turn your screen sideways for a bigger view</p>
+<p class="sr" id="live" aria-live="polite"></p>
+<script>
+(function () {
+  var fit = document.getElementById("fit"), live = document.getElementById("live"), hint = document.getElementById("hint");
+  var back = document.getElementById("back"), slides = [].slice.call(document.querySelectorAll(".slide")), first = slides[0].id, ret = null, cur = null, t, moved = false;
+  var bgfill = document.getElementById("bgfill"), bgin = document.getElementById("bgin"), painted = null;
+  // The slide's own background and its full-size decoration layers are drawn once across the whole window, so the
+  // background is not cut at the slide's edges; the slide keeps its content on a transparent root.
+  // Hover roles, worked out once per slide: whole cards lift and their round arrow turns black, other controls get a soft tint.
+  function isArrow(el) {
+    var w = el.offsetWidth, h = el.offsetHeight;
+    return w >= 32 && w <= 88 && Math.abs(w - h) <= 2 && !el.textContent.trim() && el.querySelector("svg") && parseFloat(getComputedStyle(el).borderTopLeftRadius) >= w / 2 - 1;
+  }
+  function classify(sl) {
+    [].forEach.call(sl.querySelectorAll('a[href^="#"]:not([href="#"])'), function (a) {
+      var p = a.parentElement, k = getComputedStyle(a);
+      if (!a.textContent.trim() && k.position === "absolute" && p && a.offsetWidth >= p.offsetWidth * 0.9 && a.offsetHeight >= p.offsetHeight * 0.9 && a.offsetWidth >= 200) {
+        a.classList.add("pv-ovl"); p.classList.add("pv-hcard"); host(p);
+      } else if (a.offsetWidth >= 300 && a.offsetHeight >= 200) { a.classList.add("pv-hcard"); host(a); }
+      else if (isArrow(a)) a.classList.add("pv-arrow");
+      else if (/(^|\s|-)(mark|logo)(\s|$)/.test(a.className)) a.classList.add("pv-logo");
+      else a.classList.add("pv-hbtn");
+    });
+    function host(c) { [].forEach.call(c.querySelectorAll("span,div"), function (e) { if (isArrow(e) && !e.closest(".pv-prev,.dc-imp")) e.classList.add("pv-arrow"); }); }
+  }
+  function paintBg(s) {
+    if (cur.classList.contains("screen")) return;
+    var r = cur.firstElementChild; if (!r) return;
+    if (!r.__deco) {
+      var cs = getComputedStyle(r);
+      r.__bg = { c: cs.backgroundColor, i: cs.backgroundImage, z: cs.backgroundSize, p: cs.backgroundPosition, r: cs.backgroundRepeat };
+      r.__deco = [].filter.call(r.children, function (c) {
+        var k = getComputedStyle(c);
+        return k.position === "absolute" && !c.textContent.trim() && !c.querySelector("a,button,img,svg,input") &&
+          c.offsetWidth >= r.offsetWidth * 0.98 && c.offsetHeight >= r.offsetHeight * 0.98;
+      });
+      r.style.background = "transparent";
+      r.__deco.forEach(function (c) { c.style.visibility = "hidden"; });
+    }
+    if (painted !== r) {
+      painted = r; bgin.innerHTML = "";
+      bgin.style.backgroundColor = r.__bg.c; bgin.style.backgroundImage = r.__bg.i; bgin.style.backgroundSize = r.__bg.z;
+      bgin.style.backgroundPosition = r.__bg.p; bgin.style.backgroundRepeat = r.__bg.r;
+      r.__deco.forEach(function (c) { var n = c.cloneNode(true); n.style.visibility = "visible"; n.removeAttribute("id"); bgin.appendChild(n); });
+    }
+    bgin.style.width = innerWidth / s + "px"; bgin.style.height = innerHeight / s + "px"; bgin.style.transform = "scale(" + s + ")";
+  }
+  var closeA = document.querySelector(".demo-close");
+  try { var ref = new URL(document.referrer); if (ref.origin === location.origin && ref.pathname !== location.pathname) { closeA.href = ref.href; closeA.setAttribute("aria-label", "Close demo and go back"); closeA.addEventListener("click", function (e) { if (history.length > 1) { e.preventDefault(); history.back(); } }); } } catch (e) {}
+  function scale() {
+    if (!cur) return;
+    var w = +cur.dataset.w, h = +cur.dataset.h, pad = cur.classList.contains("screen") ? 88 : 0;
+    var s = Math.min(innerWidth / w, (innerHeight - pad * 2) / h, cur.classList.contains("screen") ? 1.25 : 99);
+    fit.style.width = w + "px"; fit.style.height = h + "px";
+    fit.style.transform = "translate(" + (innerWidth - w * s) / 2 + "px," + (innerHeight - h * s) / 2 + "px) scale(" + s + ")"; paintBg(s);
+    var rt = document.getElementById("rotate"); if (rt) rt.style.top = Math.min(innerHeight - 56, (innerHeight + h * s) / 2 + 20) + "px";
+  }
+  function show() {
+    var id = decodeURIComponent(location.hash.slice(1)) || first;
+    var el = document.getElementById(id);
+    if (!el || !el.classList.contains("slide")) el = document.getElementById(first);
+    if (cur === el) return;
+    if (el.classList.contains("screen") && cur && !cur.classList.contains("screen")) ret = cur.id;
+    if (cur) cur.hidden = true;
+    el.hidden = false; cur = el; if (!el.__h) { el.__h = 1; classify(el); } back.hidden = !el.classList.contains("screen"); scale();
+    document.title = el.dataset.title + " · Rounds demo";
+    live.textContent = el.dataset.title;
+  }
+  function flash() { hint.classList.add("on"); clearTimeout(t); t = setTimeout(function () { hint.classList.remove("on"); }, 2600); }
+  function go(re, fb) {
+    var a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { return re.test(x.textContent.trim()) && x.getAttribute("href").length > 1; })[0];
+    if (!a && fb) a = [].slice.call(cur.querySelectorAll('a[href^="#"]')).filter(function (x) { var h = x.getAttribute("href"); return h.length > 1 && h !== "#" + cur.id; })[0];
+    if (a) location.replace(a.getAttribute("href")); else flash();
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest("a");
+    if (a && a.getAttribute("href") === "#") { e.preventDefault(); flash(); return; }
+    if (a && /^#./.test(a.getAttribute("href")) && a.closest(".slide")) { e.preventDefault(); location.replace(a.getAttribute("href")); return; }   // slides replace each other, so Close and the browser Back leave the demo in one step   // screen controls that lead nowhere
+    if (!a && e.target.closest(".slide")) flash();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "ArrowRight") { e.preventDefault(); if (!cur.classList.contains("screen")) { var nx = [].slice.call(cur.querySelectorAll('a[href^="#j"]')).filter(function (x) { return cur.id === "overview" || /^(next|continue)\b/i.test(x.textContent.trim()); })[0]; if (nx) location.replace(nx.getAttribute("href")); else flash(); } }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); if (cur.classList.contains("screen")) back.click(); else go(/^back\b/i); }
+    else if (e.key === "Escape") { if (cur.classList.contains("screen")) back.click(); else closeA.click(); }
+  });
+  back.addEventListener("click", function () { location.replace("#" + (ret || first)); });
+  addEventListener("resize", scale); addEventListener("hashchange", function () { moved = true; show(); });
+  show(); setTimeout(flash, 600);
+})();
+</script>
+<script id="hot-fit">(function(){
+var RING=4;
+function fit(sl){
+  var all=null;
+  [].forEach.call(sl.querySelectorAll("a[data-hk]"),function(h){
+    all=all||sl.querySelectorAll("*");
+    var t=all[+h.getAttribute("data-hk")],p=h.offsetParent;
+    if(!t||!p||!t.getBoundingClientRect().width)return;
+    var pr=p.getBoundingClientRect(),k=pr.width/p.offsetWidth||1,r=t.getBoundingClientRect(),cs=getComputedStyle(h);
+    var g=cs.outlineStyle==="dashed"?RING-(parseFloat(cs.outlineWidth)||2):RING;
+    var w=r.width/k,ht=r.height/k,tr=parseFloat(getComputedStyle(t).borderTopLeftRadius)||0,tk=(t.offsetWidth?r.width/t.offsetWidth:1)/k;
+    h.style.boxSizing="border-box";
+    h.style.left=((r.left-pr.left)/k-p.clientLeft-g)+"px";
+    h.style.top=((r.top-pr.top)/k-p.clientTop-g)+"px";
+    h.style.width=(w+2*g)+"px";
+    h.style.height=(ht+2*g)+"px";
+    if(tr>0)h.style.borderRadius=(Math.min(tr*tk,Math.min(w,ht)/2)+g)+"px";
+  });
+}
+function run(){[].forEach.call(document.querySelectorAll(".slide"),function(sl){if(sl.offsetParent||sl.getClientRects().length)fit(sl);});}
+function later(){requestAnimationFrame(function(){requestAnimationFrame(run);});}
+addEventListener("hashchange",later);addEventListener("resize",later);addEventListener("load",later);
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(later);
+later();setTimeout(run,600);
+if(window.MutationObserver)new MutationObserver(later).observe(document.body,{subtree:true,attributes:true,attributeFilter:["hidden"]});
+})();</script>
+</body></html>

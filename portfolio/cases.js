@@ -82,7 +82,7 @@ window.CASES = [
   },
   {
     n: "11", slug: "11-rounds", title: "Rounds",
-    kind: ["ai","clinician"], metric: { v: "$285 → $308", l: "take-home per hour on a locum" }, demo: "app/",
+    kind: ["ai","clinician"], metric: { v: "$285 → $308", l: "take-home per hour on a locum" }, demo: "demo/",
     tagline: "Take-home up from $285 to $308 an hour.",
     tags: ["Healthcare staffing", "Mobile app"],
     platform: "iOS 26 · 157 screens", status: "ready",
