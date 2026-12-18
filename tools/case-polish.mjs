@@ -86,7 +86,7 @@ function leadingLayers(body) {
 
 // 5. full-bleed photos (moved to the band) and textures (copied to the band)
 function bleedPhotos(mainHtml, counts) {
-  return mainHtml.replace(/<div class="band([^"]*)"([^>]*)>([\s\S]*?)(<div class="wrap"><section aria-label="Module (\d+)">)(<div\b[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
+  return mainHtml.replace(/<div class="band([^"]*)"([^>]*)>([\s\S]*?)(<div class="wrap"><section aria-label="Module (\d+)">)(<(?:div|section)\b[^>]*>)([\s\S]*?)(?=<div class="band|$)/g,
     (m, cls, rest, pre, wrapHead, n, rootTag, body) => {
       if (/\bbleed\b/.test(cls) || /class="band-tex"/.test(pre)) return m;
       const rootSt = (rootTag.match(/style="([^"]*)"/) || [])[1] || "";
@@ -114,7 +114,7 @@ function bleedPhotos(mainHtml, counts) {
           return tag === "img" ? open : open + `</${tag}>`;
         }).join("");
         const body2 = body.slice(0, moved[0].start) + body.slice(moved[moved.length - 1].end);
-        const rootTag2 = rootTag.replace(/(style="[^"]*?)(background:\s*[^;"]*)/, "$1background:transparent");
+        const rootTag2 = /style="[^"]*?background:/.test(rootTag) ? rootTag.replace(/(style="[^"]*?)(background:\s*[^;"]*)/, "$1background:transparent") : rootTag.replace(/style="([^"]*)"/, (_, v) => `style="${v.replace(/;?$/, ";")}background:transparent"`); // modules that paint through a class (Rounds .bhm)
         counts.photo++;
         return `<div class="band${cls}"${rest}>${pre}${toBand}${wrapHead}${rootTag2}${body2}`;
       }

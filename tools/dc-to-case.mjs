@@ -36,7 +36,8 @@ for (const [i, f] of modules.entries()) {
   html = assetize(html, refs);
   const root = html.match(/^\s*<[a-z]+\b[^>]*style="([^"]*)"/i);
   const bg = root && (root[1].match(/background(?:-color)?:\s*([^;]+(?:\([^)]*\)[^;]*)*)/) || [])[1];
-  parts.push({ f, html, bg: bg || "transparent" });
+  const vbg = root && (root[1].match(/--bg:\s*([^;]+)/) || [])[1]; // modules that set their fill through --bg (Rounds .bhm)
+  parts.push({ f, html, bg: bg || vbg || "transparent" });
   console.log(`  ${f}`);
 }
 

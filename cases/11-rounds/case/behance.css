@@ -40,3 +40,7 @@ h1,h2,h3,p,figure{margin:0}
 .cover-wrap{width:1400px;margin:40px auto 80px;display:grid;gap:12px;justify-items:start}
 .cover-wrap p{font-size:14px;color:var(--mute)}
 [data-cover]{width:808px;height:632px;position:relative;overflow:hidden;background:var(--ground)}
+/* no hanging last words: balance short text, tidy long text; product screens keep their own wrapping */
+.bhm div,.bhm p{text-wrap:pretty}
+.bhm .h,.bhm .bhst,.bhm .sub,.bhm .lab,.bhm .bhcap,.bhm .bhnote b,.bhm .bhnote p{text-wrap:balance}
+.bhm .bhph,.bhm .bhwd{text-wrap:wrap}
