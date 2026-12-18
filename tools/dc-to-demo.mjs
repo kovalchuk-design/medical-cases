@@ -10,6 +10,7 @@
 //        [--bg "#E9ECE4"] [--fonts ../fonts/fonts.css]
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { dcRenderer, assetize, esc , denest } from "./dc-render.mjs";
 import { copyFixes, applyFixes } from "./nda-copy.mjs";
 
@@ -233,5 +234,7 @@ ${slides.map(s => `<section class="slide${s.screen ? " screen" : ""}" id="${s.id
 </body></html>
 `;
 await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
+// the Design artifact's screens draw a fake iOS status bar; none is allowed (owner, Dec 17 2026), so every build strips it
+execFileSync(process.execPath, [new URL("./no-status-bar.mjs", import.meta.url).pathname, path.join(OUT, "index.html")], { stdio: "inherit" });
 const dead = slides.reduce((n, s) => n + (s.html.match(/href="#"/g) || []).length, 0);
 console.log(`✓ ${slug} demo: ${slides.length} slides (${slides.map(s => s.id).join(", ")}), ${cssLinks.length} css, ${imgRefs.size} images, ${(html.length / 1024).toFixed(0)} KB, ${dead} inert screen links`);

@@ -9,6 +9,7 @@
 //        --modules "BV-00-cover.dc.html,BV-01-about.dc.html,…" [--desc "…"] [--demo demo/] [--figma <fileKey>] [--bleed 1]
 import { readFile, writeFile, mkdir, copyFile, access } from "node:fs/promises";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { dcRenderer, assetize, esc } from "./dc-render.mjs";
 import { FAB_CSS, fabHtml, BACK_LINK, BACK_NAV } from "./demo-button.mjs";
 import { NDA_NOTE, FOOTER_LINE, SLIM_FOOT_CSS, copyFixes, applyFixes } from "./nda-copy.mjs";
@@ -70,6 +71,8 @@ ${bands}
 </body></html>
 `;
 await writeFile(path.join(OUT, "index.html"), applyFixes(html, await copyFixes()));
+// the Design artifact's screens draw a fake iOS status bar; none is allowed (owner, Dec 17 2026), so every build strips it
+execFileSync(process.execPath, [new URL("./no-status-bar.mjs", import.meta.url).pathname, path.join(OUT, "index.html")], { stdio: "inherit" });
 await writeFile(path.join(CASE, "site.css"), `html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;background:#E9ECE4}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -104,6 +104,8 @@ pre{white-space:pre-wrap}
     numbers(root, w, res, tag);
     shadows(root, w, res, tag);
     scrolls(root, w, res, tag);
+    statusBar(root, res, tag);
+    brands(root, res, tag);
     knobs(root, w, res, tag);
   }
   // KNOB: a label over a result bar touches the round knob on the bar or sits within 8px of it (owner, Dec 17 2026)
@@ -200,6 +202,19 @@ pre{white-space:pre-wrap}
     });
   }
   // 2. Orphans: a block of several lines whose last line is one word.
+  // STATUSBAR: no fake iOS status bar (time, signal, Wi-Fi, battery) in any mock-up (owner, Dec 17 2026); fix: node tools/no-status-bar.mjs <file>
+  function statusBar(root, res, tag) {
+    [].forEach.call(root.querySelectorAll('.sb, [data-name^="Status bar"]'), function (el) {
+      var t = (el.textContent || "").trim();
+      if (/\b\d{1,2}:\d{2}\b/.test(t) || el.querySelector("s, svg")) res.push("STATUSBAR " + tag + "fake iOS status bar still drawn (" + (t.slice(0, 12) || "icons") + "); run tools/no-status-bar.mjs");
+    });
+  }
+  // BRAND: no real brands (EHR vendors, insurers, hospital systems, banks, drug and test trade names; owner's NDA rule)
+  var BRAND_RE = /\b(Epic|Cerner|Meditech|Athenahealth|Allscripts|eClinicalWorks|Baylor|Dell Seton|Mayo Clinic|Cleveland Clinic|Kaiser|Aetna|Cigna|UnitedHealth|Humana|Anthem|Chase|Wells Fargo|Bank of America|Pfizer|Lipitor|Tylenol|Ozempic|QuantiFERON|Zoom|Epic Systems)\b/;
+  function brands(root, res, tag) {
+    var t = (root.textContent || "").replace(/\s+/g, " "), m = t.match(BRAND_RE);
+    if (m) res.push("BRAND " + tag + "real brand name in copy: " + m[1] + " (rename in tools/copy-fixes.json)");
+  }
   function orphans(root, w, res, tag) {
     var d = root.ownerDocument, blocks = new Map();
     var tw = d.createTreeWalker(root, 4);
