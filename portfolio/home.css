@@ -141,7 +141,7 @@ ul, ol { padding: 0; list-style: none; }
 .cc-tag { color: var(--ink-2); font-size: 16px; max-width: 44ch; }
 .cc-metric { display: flex; flex-direction: column; gap: 4px; padding-top: 14px; margin-top: 4px; border-top: 1px solid var(--line); }
 .cc-metric b { font-weight: 500; font-size: clamp(22px, 1.7vw, 28px); letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
-.cc-metric span { color: var(--ink-2); font-size: 15px; }
+.cc-metric > span { color: var(--ink-2); font-size: 15px; }
 .cc-foot { padding: 14px 4px 0; }
 .cc-tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .cc-tags li { font-size: 13px; padding: 6px 10px; border-radius: 99px; background: #1112140a; border: 1px solid var(--line); color: var(--ink-2); }
