@@ -11,7 +11,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const CSS = `/* float-head */
-header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));height:48px;box-sizing:border-box;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 4px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(246,247,244,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 28px -16px rgba(16,18,20,.28);font:500 14px/1 system-ui,-apple-system,sans-serif;color:#161616;transition:background-color .35s,border-color .35s,color .35s}
+header.site{position:fixed;top:14px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 32px));height:48px;box-sizing:border-box;z-index:300;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px 0 4px;border:1px solid rgba(255,255,255,.45);border-radius:999px;background:rgba(246,247,244,.58);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);box-shadow:0 8px 28px -16px rgba(16,18,20,.28);font:500 14px/1 system-ui,-apple-system,sans-serif;color:#161616;transition:background-color .35s,border-color .35s,color .35s}
 header.site a{color:inherit;min-height:38px;padding:0 14px}
 header.site a:hover{background:rgba(22,22,22,.07)}
 header.site .hd-right{display:flex;align-items:center;gap:2px}

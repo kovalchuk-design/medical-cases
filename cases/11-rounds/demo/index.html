@@ -45,6 +45,17 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 @media (prefers-reduced-motion:reduce){.slide .pv-hcard,.slide .pv-arrow{transition:none}.slide a.pv-hcard:hover,.slide .pv-hcard:has(> .pv-ovl:hover){transform:none}}
 @media (prefers-reduced-motion:reduce){.slide a{transition:none}}
 </style>
+<style id="rounds-demo">.slide .scr .sc,.slide .scr .ct{overflow:hidden!important}.slide .hs{outline-offset:0}.slide .pv .cap{height:520px}.slide .pv .cap .lk{margin-top:auto}.slide .pv .ctl .bt.m{min-width:132px;box-sizing:border-box;justify-content:center;text-align:center}</style><style id="demo-cards">
+.slide .pv-card{display:flex;flex-direction:column;gap:12px;box-sizing:border-box;text-decoration:none}
+.slide a.pv-card{color:inherit}
+.slide .pv-card>.pv-prev{flex:none}
+.slide .pv-card .pv-stage{position:static;align-self:flex-start;display:inline-block;height:auto;margin:0;padding:6px 14px;border-radius:999px;font-size:15px;line-height:20px;font-weight:500;white-space:nowrap}
+.slide .pv-card .pv-kpi{display:block;margin-top:4px;font-size:60px;line-height:66px;font-weight:300;letter-spacing:-2px;white-space:nowrap}
+.slide .pv-card .pv-kl{display:block;font-size:16px;line-height:22px}
+.slide .pv-card .pv-bot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.slide .pv-card .pv-bot>span{flex:1;font-size:17px;line-height:25px;min-height:50px;text-wrap:balance}
+.slide .pv-card .pv-bot>i{width:56px;height:56px;border-radius:28px;display:flex;align-items:center;justify-content:center;flex:none;font-style:normal}
+</style>
 <style id="demo-polish">
 .slide:not(.screen),.slide:not(.screen)>:first-child{overflow:visible!important}
 .slide [style*="overflow-y: auto"],.slide [style*="overflow-y:auto"],.slide [style*="overflow: auto"],.slide [style*="overflow:auto"],.slide [style*="overflow-y: scroll"],.slide [style*="overflow-y:scroll"],.slide [style*="overflow-x: auto"],.slide [style*="overflow-x:auto"]{overflow:hidden!important}
@@ -54,7 +65,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 .slide .navp>[data-t]::before{content:attr(data-t);font-weight:600;height:0;overflow:hidden;visibility:hidden}
 </style>
 <style id="kpi-units">.u{font-size:.75em}.u-pre{font-size:.58em;vertical-align:.16em;margin-right:.14em}.u-pre.u-sp{margin-right:0}</style>
-<style id="rounds-cards">.slide a.pv-hcard{transition:transform .55s cubic-bezier(.22,1,.36,1),filter .55s cubic-bezier(.22,1,.36,1)}.slide a.pv-hcard:hover{transform:translateY(-4px);filter:drop-shadow(0 22px 26px rgba(20,22,26,.13))}.slide a.pv-hcard .bt{transition:background-color .18s,color .18s}.slide a.pv-hcard:hover .bt{background:#161616!important;color:#fff!important}.slide a.pv-hcard:hover .bt i{color:#fff!important}@media (hover:none){.slide a.pv-hcard:hover{transform:none;filter:none}}@media (prefers-reduced-motion:reduce){.slide a.pv-hcard{transition:none}.slide a.pv-hcard:hover{transform:none}}</style><style id="screens-fixed">.slide .scr .sc,.slide .scr .ct{overflow:hidden!important}</style></head><body>
+</head><body>
 <div id="bgfill" aria-hidden="true"><div id="bgin"></div></div>
 <a class="demo-close" href="../" aria-label="Close demo and go back to the Rounds case"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Close demo</a>
 <button class="demo-back" id="back" type="button" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>Back to the journey</button>
@@ -66,8 +77,8 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <span style="position:absolute;left:96px;top:176px;font:300 64px/72px Poppins;color:var(--t1)">Three moments in a locum’s week</span>
 <span style="position:absolute;left:96px;top:264px;font:400 22px/32px Poppins;color:var(--t2)">Pick a journey and click through it like the live app. Each step shows the exact screen and the one control to press next.</span>
 <div style="position:absolute;left:96px;top:336px;display:flex;gap:24px">
-<a href="#j1-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
-<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<a class="pv-card card" href="#j1-1" data-card-tpl style="width:560px;background:var(--bge);padding:24px 24px 24px">
+  <div class="pv-prev" style="position:relative;height:260px;border-radius:24px;background:var(--bgbs);overflow:hidden;width:512px;margin:0 0 6px 0px"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
 <div class="sb"></div>
 <div class="ct tb sc"><div style="display:flex;align-items:center;gap:12px"><div class="av m round pic" style="background-image:url(case/img/maya.jpg)"></div><div style="flex:1;display:flex;flex-direction:column"><span class="hl c-2">Hi, Dr. Chen</span><span class="fn c-2">12 new matches today</span></div><span class="mk" style="width:44px;height:44px"><i class="i i-pulse"></i></span><span class="ib" style="position:relative"><i class="i i-bell"></i><i style="position:absolute;right:2px;top:2px;width:10px;height:10px;border-radius:50%;background:var(--bgda);box-shadow:0 0 0 2px var(--bg1)"></i></span></div><div class="hero"><div class="l1"><span class="tDM">Find</span><em>your</em></div><span class="tDI">next assignment.</span></div><span style="display:flex;align-items:center;gap:8px;height:46px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--b1)"><i class="i i-trending-up i20" style="color:var(--bgsu)"></i><span class="sh" style="flex:1">You’ve earned <b style="font-weight:500">$18,420</b> this month</span><i class="i i-chevron-right i16 c-3"></i></span><div style="display:flex;gap:8px;margin-right:-16px;overflow:hidden"><span class="chip on"><i class="i i-hospital i16"></i>Locum</span><span class="chip"><i class="i i-clock i16"></i>Per diem</span><span class="chip"><i class="i i-video i16"></i>Telehealth</span><span class="chip"><i class="i i-moon i16"></i>On-⁠call</span></div><div style="display:flex;gap:12px;margin-right:-16px;overflow:hidden"><span class="oc" style="background-image:url(case/img/or-suite.jpg)"><div class="top"><div class="av pic" style="background-image:url(case/img/medical-tower.jpg)"></div><div class="tx"><span class="nm"><span class="ss">St. Mary’s Medical Center</span><i class="i i-verified i16" style="color:#fff;flex:none"></i></span><span class="fn" style="opacity:.85">Austin, TX</span></div><span class="dt">Jan 12 – 30</span></div>
 <div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">3-⁠week anesthesia coverage, Level II trauma</span>
@@ -77,14 +88,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$295/hr</span><span class="fn" style="opacity:.8">+ $600/day call</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
 <div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">At market · cancellation unpaid inside 48h</span></div></div></div></div><div class="sec"><span class="hl">3 things to do</span><span>See all</span></div><div class="grp"><span class="row"><span class="sl"><i class="i i-document"></i></span><span class="tx"><span class="bd">Sign term sheet</span><span class="fn c-2">St. Mary’s · agreed at $318/hr</span></span><span class="bd v">Today</span><i class="i i-chevron-right ch"></i></span><span class="row"><span class="sl"><i class="i i-upload"></i></span><span class="tx"><span class="bd">Upload TB test</span><span class="fn c-2">Cedar Ridge Health credentialing</span></span><span class="bd v">2 days</span><i class="i i-chevron-right ch"></i></span></div></div><div class="tab"><div class="gl"><span class="on"><i class="i i-home"></i><span>Discover</span></span><span><i class="i i-calendar"></i></span><span><i class="i i-message"></i></span><span><i class="i i-user"></i></span></div></div>
 </div></div></div></div></div></div>
-<div style="display:flex;align-items:center;gap:8px"><span class="tg">Discover</span><span class="sh c-2">5 steps</span></div>
-<span class="t3">Find work worth taking</span>
-<div style="display:flex;align-items:center;gap:12px"><span class="tDL">$285 → $308</span><span class="sh c-2" style="flex:1">per hour, first offer<br>to agreed rate after the fee</span></div>
-<span class="co c-2" style="min-height:44px;text-wrap:pretty">Screened offers, the real rate<br>and the agent’s case for asking more.</span>
-<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+  <span class="pv-stage tg">Discover · 5 steps</span>
+  <span class="pv-kpi">$285<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;width:0.51em;height:0.51em;margin:0 0.34em;vertical-align:0.06em;opacity:0.55"><path d="M3 12h17M14.5 6.5 20 12l-5.5 5.5"/></svg>$308</span>
+  <span class="pv-kl">per hour, first offer to agreed rate after the fee</span>
+  <span class="pv-bot"><span style="max-width:440px">Screened offers, the real rate and the agent’s case for asking more.</span><i class="pv-arrow" style="box-shadow:inset 0 0 0 1px #9FABC0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
 </a>
-<a href="#j2-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
-<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<a class="pv-card card" href="#j2-1" data-card-tpl style="width:560px;background:var(--bge);padding:24px 24px 24px">
+  <div class="pv-prev" style="position:relative;height:260px;border-radius:24px;background:var(--bgbs);overflow:hidden;width:512px;margin:0 0 6px 0px"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
 <div class="sb"></div>
 <div class="tbar"><span class="ib bk"><i class="i i-chevron-left"></i></span><h1>Term sheet</h1></div>
 <div class="ct sc">
@@ -111,14 +121,13 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 <div class="ab" style="margin-top:-12px;padding-top:24px"><span class="fn nt">You’ll confirm with Face ID. Rounds sends the signed term sheet to St. Mary’s; the full contract follows within 24h.</span><span class="bt w">Agree &amp; sign</span></div>
 </div></div></div></div></div></div>
-<div style="display:flex;align-items:center;gap:8px"><span class="tg">Booking</span><span class="sh c-2">6 steps</span></div>
-<span class="t3">Negotiate, sign, get credentialed</span>
-<div style="display:flex;align-items:center;gap:12px"><span class="tDL">6 → 3 days</span><span class="sh c-2" style="flex:1">from offer<br>to a signed term sheet</span></div>
-<span class="co c-2" style="min-height:44px;text-wrap:pretty">The agent negotiates, writes<br>a readable term sheet and reuses your documents.</span>
-<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+  <span class="pv-stage tg">Booking · 6 steps</span>
+  <span class="pv-kpi">6<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;width:0.51em;height:0.51em;margin:0 0.34em;vertical-align:0.06em;opacity:0.55"><path d="M3 12h17M14.5 6.5 20 12l-5.5 5.5"/></svg>3 <span class="u">days</span></span>
+  <span class="pv-kl">from offer to a signed term sheet</span>
+  <span class="pv-bot"><span style="max-width:440px">The agent negotiates, writes a readable term sheet and reuses your documents.</span><i class="pv-arrow" style="box-shadow:inset 0 0 0 1px #9FABC0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
 </a>
-<a href="#j3-1" class="card pv-hcard" style="width:560px;padding:24px;display:flex;flex-direction:column;gap:12px;background:var(--bge)">
-<div style="height:260px;border-radius:24px;background:var(--bgbs);position:relative;overflow:hidden"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
+<a class="pv-card card" href="#j3-1" data-card-tpl style="width:560px;background:var(--bge);padding:24px 24px 24px">
+  <div class="pv-prev" style="position:relative;height:260px;border-radius:24px;background:var(--bgbs);overflow:hidden;width:512px;margin:0 0 6px 0px"><div style="position:absolute;left:126px;top:32px;transform:scale(.61);transform-origin:0 0"><div class="dev" style="position:relative;left:0;top:0"><div class="dsp"><div class="dc-imp" style="position:relative;width:402px;height:874px;"><div class="scr">
 <div class="sb"></div>
 <div class="tbar"><span class="ib bk"><i class="i i-chevron-left"></i></span><h1>Rounds agent</h1></div>
 <div class="ct">
@@ -134,11 +143,10 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 <div class="cmp"><div class="fi bd c-3">Ask the agent…</div><span class="ib br"><i class="i i-send"></i></span></div>
 </div></div></div></div></div></div>
-<div style="display:flex;align-items:center;gap:8px"><span class="tg">Messaging</span><span class="sh c-2">5 steps</span></div>
-<span class="t3">One inbox, agent included</span>
-<div style="display:flex;align-items:center;gap:12px"><span class="tDL">11 → 5</span><span class="sh c-2" style="flex:1">documents re-sent<br>per new facility</span></div>
-<span class="co c-2" style="min-height:44px;text-wrap:pretty">Ask in plain language. Facilities<br>and documents stay in one thread, on the record.</span>
-<span class="bt m" style="align-self:flex-start"><i class="i i-chevron-right i16"></i>Start journey</span>
+  <span class="pv-stage tg">Messaging · 5 steps</span>
+  <span class="pv-kpi">11<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="display:inline-block;width:0.51em;height:0.51em;margin:0 0.34em;vertical-align:0.06em;opacity:0.55"><path d="M3 12h17M14.5 6.5 20 12l-5.5 5.5"/></svg>5</span>
+  <span class="pv-kl">documents re-sent per new facility</span>
+  <span class="pv-bot"><span style="max-width:440px">Ask in plain language. Facilities and documents stay in one thread, on the record.</span><i class="pv-arrow" style="box-shadow:inset 0 0 0 1px #9FABC0"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></span>
 </a>
 </div>
 <span class="fn c-3" style="position:absolute;left:96px;top:1010px">Click a journey card to start. Inside a journey: the outlined control on the phone, Back and Next. Detail lives on the Designs page (flow maps) and Screens · source.</span>
@@ -163,7 +171,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="bd2"><span class="fs" style="display:flex;align-items:center;gap:6px;opacity:.85"><i class="i i-briefcase-medical i16"></i>Locum · Anesthesiology</span><span class="t2">Weekend OR + OB call block</span>
 <div class="rt"><div style="flex:1;display:flex;align-items:baseline;gap:6px"><span class="t1">$295/hr</span><span class="fn" style="opacity:.8">+ $600/day call</span></div><span class="go"><i class="i i-arrow-up-right"></i></span></div>
 <div class="an"><span class="mk sm"><i class="i i-pulse"></i></span><span class="fn">At market · cancellation unpaid inside 48h</span></div></div></div></div><div class="sec"><span class="hl">3 things to do</span><a href="#overview">See all</a></div><div class="grp"><a href="#" class="row"><span class="sl"><i class="i i-document"></i></span><span class="tx"><span class="bd">Sign term sheet</span><span class="fn c-2">St. Mary’s · agreed at $318/hr</span></span><span class="bd v">Today</span><i class="i i-chevron-right ch"></i></a><a href="#overview" class="row"><span class="sl"><i class="i i-upload"></i></span><span class="tx"><span class="bd">Upload TB test</span><span class="fn c-2">Cedar Ridge Health credentialing</span></span><span class="bd v">2 days</span><i class="i i-chevron-right ch"></i></a></div></div><div class="tab"><div class="gl"><a href="#" class="on"><i class="i i-home"></i><span>Discover</span></a><a href="#"><i class="i i-calendar"></i></a><a href="#"><i class="i i-message"></i></a><a href="#overview"><i class="i i-user"></i></a></div></div>
-</div></div><a data-hk="73" class="hs" href="#j1-2" style="left:12px;top:336px;width:308px;height:388px;border-radius:36px" aria-label="Go to: J1 · 2/5 · The real rate, not the posted one"></a></div></div>
+</div></div><a data-hk="66" class="hs" href="#j1-2" style="left:12px;top:336px;width:308px;height:388px;border-radius:36px" aria-label="Go to: J1 · 2/5 · The real rate, not the posted one"></a></div></div>
 </div></section>
 <section class="slide" id="j2-1" data-title="J2 · 1/6 · Negotiation, translated" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 1/6 · Negotiation, translated" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -195,7 +203,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="ins"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Counter at $318 and give them Jan 31</span><span class="fn c-2">Riverbend Medical agreed to move Jan 31 to Feb 2. $318 sits inside the $305–⁠$340 market band — I expect a yes.</span></div></div>
 </div>
 <div class="ab"><div class="rw"><a href="#" class="bt o g">Accept $310</a><a href="#overview" class="bt g">Counter $318</a></div></div>
-</div></div><a data-hk="101" class="hs" href="#j2-2" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 2/6 · A term sheet a human can read"></a></div></div>
+</div></div><a data-hk="94" class="hs" href="#j2-2" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 2/6 · A term sheet a human can read"></a></div></div>
 </div></section>
 <section class="slide" id="j3-1" data-title="J3 · 1/5 · One inbox, agent included" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 1/5 · One inbox, agent included" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -221,7 +229,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="tab"><div class="gl"><a href="#"><i class="i i-home"></i></a><a href="#"><i class="i i-calendar"></i></a><a href="#" class="on"><i class="i i-message"></i><span>Inbox</span></a><a href="#overview"><i class="i i-user"></i></a></div></div>
-</div></div><a data-hk="48" class="hs" href="#j3-2" style="left:12px;top:174px;width:378px;height:98px;border-radius:28px 28px 4px 4px" aria-label="Go to: J3 · 2/5 · Ask in plain language"></a></div></div>
+</div></div><a data-hk="42" class="hs" href="#j3-2" style="left:12px;top:174px;width:378px;height:98px;border-radius:28px 28px 4px 4px" aria-label="Go to: J3 · 2/5 · Ask in plain language"></a></div></div>
 </div></section>
 <section class="slide" id="j1-2" data-title="J1 · 2/5 · The real rate, not the posted one" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 2/5 · The real rate, not the posted one" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -264,7 +272,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="ab"><div class="rw"><a href="#overview" class="bt o g">Decline</a><a href="#" class="bt g">Negotiate</a></div></div>
-</div></div><a data-hk="64" class="hs" href="#j1-3" style="left:201px;top:492px;width:189px;height:132px;border-radius:28px" aria-label="Go to: J1 · 3/5 · Know your leverage before you ask"></a></div></div>
+</div></div><a data-hk="57" class="hs" href="#j1-3" style="left:201px;top:492px;width:189px;height:132px;border-radius:28px" aria-label="Go to: J1 · 3/5 · Know your leverage before you ask"></a></div></div>
 </div></section>
 <section class="slide" id="j2-2" data-title="J2 · 2/6 · A term sheet a human can read" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 2/6 · A term sheet a human can read" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -303,7 +311,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="ab" style="margin-top:-12px;padding-top:24px"><span class="fn nt">You’ll confirm with Face ID. Rounds sends the signed term sheet to St. Mary’s; the full contract follows within 24h.</span><a href="#" class="bt w">Agree &amp; sign</a></div>
-</div></div><a data-hk="106" class="hs" href="#j2-3" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 3/6 · Signed in a glance"></a></div></div>
+</div></div><a data-hk="99" class="hs" href="#j2-3" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 3/6 · Signed in a glance"></a></div></div>
 </div></section>
 <section class="slide" id="j3-2" data-title="J3 · 2/5 · Ask in plain language" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 2/5 · Ask in plain language" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -331,7 +339,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="bub ag"><span class="au"><span class="mk sm"><i class="i i-pulse"></i></span>Rounds agent</span>Reserved spot in the physician garage, included. I added it to the term sheet notes.</div>
 </div>
 <div class="cmp"><div class="fi bd c-3">Ask the agent…</div><a href="#" class="ib br"><i class="i i-send"></i></a></div>
-</div></div><a data-hk="72" class="hs" href="#j3-3" style="left:338px;top:787px;width:52px;height:52px;border-radius:26px" aria-label="Go to: J3 · 3/5 · The agent works in the open"></a></div></div>
+</div></div><a data-hk="66" class="hs" href="#j3-3" style="left:338px;top:787px;width:52px;height:52px;border-radius:26px" aria-label="Go to: J3 · 3/5 · The agent works in the open"></a></div></div>
 </div></section>
 <section class="slide" id="j1-3" data-title="J1 · 3/5 · Know your leverage before you ask" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 3/5 · Know your leverage before you ask" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -367,7 +375,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="ins wa"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Cancellation unpaid inside 48h</span><span class="fn c-2">Market standard here is 72h notice or 50% of booked hours. I’ll negotiate a cancellation guarantee.</span></div></div>
 </div>
 <div class="ab"><a href="#" class="bt w">Negotiate with these asks</a></div>
-</div></div><a data-hk="115" class="hs" href="#j1-4" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J1 · 4/5 · Approve once. The agent negotiates."></a></div></div>
+</div></div><a data-hk="108" class="hs" href="#j1-4" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J1 · 4/5 · Approve once. The agent negotiates."></a></div></div>
 </div></section>
 <section class="slide" id="j2-3" data-title="J2 · 3/6 · Signed in a glance" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 3/6 · Signed in a glance" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -407,7 +415,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="ab"><span class="fn nt">You’ll confirm with Face ID.</span><span class="bt w">Agree &amp; sign</span></div>
 <div class="scrim"></div>
 <a href="#" class="faceid"><i class="i i-face-id"></i><span class="fs">Signing term sheet</span></a>
-</div></div><a data-hk="95" class="hs" href="#j2-4" style="left:117px;top:353px;width:168px;height:168px;border-radius:36px" aria-label="Go to: J2 · 4/6 · Booked, and the next steps are moving"></a></div></div>
+</div></div><a data-hk="88" class="hs" href="#j2-4" style="left:117px;top:353px;width:168px;height:168px;border-radius:36px" aria-label="Go to: J2 · 4/6 · Booked, and the next steps are moving"></a></div></div>
 </div></section>
 <section class="slide" id="j3-3" data-title="J3 · 3/5 · The agent works in the open" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 3/5 · The agent works in the open" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -430,7 +438,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="bub ag" style="flex-direction:row;gap:6px;padding:12px 16px;align-self:flex-start"><i style="width:8px;height:8px;border-radius:50%;background:var(--tb)"></i><i style="width:8px;height:8px;border-radius:50%;background:var(--bbr)"></i><i style="width:8px;height:8px;border-radius:50%;background:var(--bbr);opacity:.6"></i></div>
 </div>
 <div class="cmp"><div class="fi bd c-3">Ask the agent…</div><span class="ib br"><i class="i i-send"></i></span></div>
-</div></div><a data-hk="48" class="hs" href="#j3-4" style="left:12px;top:228px;width:268px;height:92px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 4/5 · Facilities talk to Maya, not around her"></a></div></div>
+</div></div><a data-hk="42" class="hs" href="#j3-4" style="left:12px;top:228px;width:268px;height:92px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 4/5 · Facilities talk to Maya, not around her"></a></div></div>
 </div></section>
 <section class="slide" id="j1-4" data-title="J1 · 4/5 · Approve once. The agent negotiates." data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 4/5 · Approve once. The agent negotiates." hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -439,7 +447,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="tr"><span class="tg iv">Discover</span><span class="fs c-2">Step 4 of 5</span></div>
 <h2>Approve once. The agent negotiates.</h2>
 <p>Maya picks which asks to send and adds a personal note. With a new facility nothing goes out without her approval.</p>
-<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
+<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
 <a class="lk" href="#">Open this screen in the file</a>
 </div>
 <div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j1-3">Back</a><a class="bt m" href="#j1-5">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
@@ -458,7 +466,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="ins"><span class="mk"><i class="i i-pulse"></i></span><div class="tx"><span class="ss">Likely outcome: $310–⁠$320/hr</span><span class="fn c-2">St. Mary’s accepted tail requests in 4 of 5 recent contracts. They rarely move on end dates.</span></div></div>
 </div>
 <div class="ab"><div class="rw"><a href="#overview" class="bt o g">Accept as-⁠is</a><a href="#" class="bt g">Send counter</a></div></div>
-</div></div><a data-hk="96" class="hs" href="#j1-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J1 · 5/5 · Sent. Now it’s the agent’s job."></a></div></div>
+</div></div><a data-hk="89" class="hs" href="#j1-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J1 · 5/5 · Sent. Now it’s the agent’s job."></a></div></div>
 </div></section>
 <section class="slide" id="j2-4" data-title="J2 · 4/6 · Booked, and the next steps are moving" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 4/6 · Booked, and the next steps are moving" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -467,7 +475,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="tr"><span class="tg iv">Booking</span><span class="fs c-2">Step 4 of 6</span></div>
 <h2>Booked, and the next steps are moving</h2>
 <p>Signing starts credentialing with documents Maya already has. She sees what is done, what is next and who owns it.</p>
-<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
+<div class="ibn"><b>6 → 3 days</b><span>from offer to a signed term sheet</span></div>
 <a class="lk" href="#">Open this screen in the file</a>
 </div>
 <div class="ctl"><div class="prg"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i></i><i></i></div><div style="display:flex;gap:12px"><a class="bt m o" href="#j2-3">Back</a><a class="bt m" href="#j2-5">Next</a></div><span class="hn">Press the outlined control on the phone, or Next.</span></div>
@@ -483,7 +491,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="ab"><div class="rw"><a href="#" class="bt o g">Done</a><a href="#overview" class="bt g">Credentialing</a></div></div>
-</div></div><a data-hk="84" class="hs" href="#j2-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 5/6 · Credentialing without the chase"></a></div></div>
+</div></div><a data-hk="77" class="hs" href="#j2-5" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: J2 · 5/6 · Credentialing without the chase"></a></div></div>
 </div></section>
 <section class="slide" id="j3-4" data-title="J3 · 4/5 · Facilities talk to Maya, not around her" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 4/5 · Facilities talk to Maya, not around her" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -508,7 +516,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="bub">Great — sending the term sheet now.</div>
 </div>
 <div class="cmp"><div class="fi bd c-3">Message Dana…</div><span class="ib br"><i class="i i-send"></i></span></div>
-</div></div><a data-hk="48" class="hs" href="#j3-5" style="left:12px;top:248px;width:268px;height:132px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 5/5 · Documents shared on purpose"></a></div></div>
+</div></div><a data-hk="42" class="hs" href="#j3-5" style="left:12px;top:248px;width:268px;height:132px;border-radius:28px 28px 28px 10px" aria-label="Go to: J3 · 5/5 · Documents shared on purpose"></a></div></div>
 </div></section>
 <section class="slide" id="j1-5" data-title="J1 · 5/5 · Sent. Now it’s the agent’s job." data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J1 · 5/5 · Sent. Now it’s the agent’s job." hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -532,7 +540,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="ab"><div class="rw"><a href="#" class="bt o g">Done</a><a href="#overview" class="bt g">View negotiation</a></div></div>
-</div></div><a data-hk="75" class="hs" href="#overview" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></div><a data-hk="68" class="hs" href="#overview" style="left:203px;top:784px;width:187px;height:60px;border-radius:30px" aria-label="Go to: Overview · Start here"></a></div></div>
 </div></section>
 <section class="slide" id="j2-5" data-title="J2 · 5/6 · Credentialing without the chase" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 5/6 · Credentialing without the chase" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -560,7 +568,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="ab"><a href="#overview" class="bt w">Upload TB test</a></div>
-</div></div><a data-hk="98" class="hs" href="#j2-6" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 6/6 · All your work, one calendar"></a></div></div>
+</div></div><a data-hk="92" class="hs" href="#j2-6" style="left:12px;top:784px;width:378px;height:60px;border-radius:30px" aria-label="Go to: J2 · 6/6 · All your work, one calendar"></a></div></div>
 </div></section>
 <section class="slide" id="j3-5" data-title="J3 · 5/5 · Documents shared on purpose" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J3 · 5/5 · Documents shared on purpose" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -585,7 +593,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 <div class="rw2"><a href="#" class="bt m o g">Not now</a><a href="#overview" class="bt m g">Share document</a></div>
 </div>
 <div class="cmp"><div class="fi bd c-3">Message Lena…</div><span class="ib br"><i class="i i-send"></i></span></div>
-</div></div><a data-hk="63" class="hs" href="#overview" style="left:203px;top:520px;width:187px;height:48px;border-radius:24px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></div><a data-hk="57" class="hs" href="#overview" style="left:203px;top:520px;width:187px;height:48px;border-radius:24px" aria-label="Go to: Overview · Start here"></a></div></div>
 </div></section>
 <section class="slide" id="j2-6" data-title="J2 · 6/6 · All your work, one calendar" data-w="1920" data-h="1080" style="width:1920px;height:1080px" aria-label="J2 · 6/6 · All your work, one calendar" hidden><div class="pv atm">
 <div class="lg"><span class="mk"><i class="i i-pulse"></i></span>Rounds</div>
@@ -620,7 +628,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
 </div>
 </div>
 <div class="tab"><div class="gl"><a href="#"><i class="i i-home"></i></a><a href="#" class="on"><i class="i i-calendar"></i><span>Assignments</span></a><a href="#"><i class="i i-message"></i></a><a href="#overview"><i class="i i-user"></i></a></div></div>
-</div></div><a data-hk="48" class="hs" href="#overview" style="left:12px;top:174px;width:378px;height:148px;border-radius:28px" aria-label="Go to: Overview · Start here"></a></div></div>
+</div></div><a data-hk="42" class="hs" href="#overview" style="left:12px;top:174px;width:378px;height:148px;border-radius:28px" aria-label="Go to: Overview · Start here"></a></div></div>
 </div></section>
 </main>
 <p class="demo-hint" id="hint" aria-hidden="true">Use the outlined control, Next and Back, or the ← → keys. Esc closes the demo.</p>
