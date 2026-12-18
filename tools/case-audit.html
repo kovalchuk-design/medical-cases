@@ -206,7 +206,8 @@ pre{white-space:pre-wrap}
   function statusBar(root, res, tag) {
     [].forEach.call(root.querySelectorAll('.sb, [data-name^="Status bar"]'), function (el) {
       var t = (el.textContent || "").trim();
-      if (/\b\d{1,2}:\d{2}\b/.test(t) || el.querySelector("s, svg")) res.push("STATUSBAR " + tag + "fake iOS status bar still drawn (" + (t.slice(0, 12) || "icons") + "); run tools/no-status-bar.mjs");
+      var ks = el.ownerDocument.defaultView.getComputedStyle(el), masked = ((ks.webkitMaskImage || ks.maskImage || "none") !== "none");
+      if (masked || /\b\d{1,2}:\d{2}\b/.test(t) || el.querySelector("s, svg")) res.push("STATUSBAR " + tag + "fake iOS status bar still drawn (" + (t.slice(0, 12) || "icons") + "); run tools/no-status-bar.mjs");
     });
   }
   // BRAND: no real brands (EHR vendors, insurers, hospital systems, banks, drug and test trade names; owner's NDA rule)

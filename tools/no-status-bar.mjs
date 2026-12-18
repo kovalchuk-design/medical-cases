@@ -48,6 +48,13 @@ for (const f of process.argv.slice(2)) {
     }
     html = out + html.slice(last);
   }
+  // The r2 Design artifact (Rounds) draws the bar with CSS, not markup: `.sb{-webkit-mask:url(data:image/svg+xml…)}` paints time, signal,
+  // Wi-Fi and battery. Markup removal cannot reach it, so any page with `.sb` boxes gets a style that drops the mask and draws the
+  // Dynamic Island instead (126x37 pill, 11px from the top; the rule keeps the island).
+  if (/class="sb"/.test(html) && !html.includes('id="no-status-bar-css"')) {
+    html = html.replace("</head>", `<style id="no-status-bar-css">.sb{-webkit-mask:none!important;mask:none!important;background:none!important}.sb::after{content:"";position:absolute;left:50%;top:11px;width:126px;height:37px;margin-left:-63px;border-radius:19px;background:#000}</style></head>`);
+    total++;
+  }
   if (total) writeFileSync(f, html);
   console.log(`${f}: ${total} status bar${total === 1 ? "" : "s"} removed`);
 }

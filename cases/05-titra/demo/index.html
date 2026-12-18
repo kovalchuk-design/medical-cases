@@ -241,7 +241,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </div>
   </header>
 
-  <main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 8px">
+  <main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 0">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: -0.5px; text-wrap: balance">Anything bother you this week?</h1>
       <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5D6782; text-wrap: pretty">Tap all that apply, then rate each one.</p>
@@ -1902,7 +1902,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#E9ECE4;-webkit-text-s
     </div>
   </header>
 
-  <main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 8px">
+  <main style="flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 4px; padding: 16px 20px 0">
     <div style="display: flex; flex-direction: column; gap: 6px">
       <h1 style="margin: 0; font-size: 26px; line-height: 32px; font-weight: 400; letter-spacing: -0.5px; text-wrap: balance">Anything bother you this week?</h1>
       <p style="margin: 0; font-size: 15px; line-height: 22px; color: #5D6782; text-wrap: pretty">Tap all that apply, then rate each one.</p>
@@ -2559,7 +2559,7 @@ function fit(sl){
     all=all||sl.querySelectorAll("*");
     var t=all[+h.getAttribute("data-hk")],p=h.offsetParent;
     if(!t||!p||!t.getBoundingClientRect().width)return;
-    var pr=p.getBoundingClientRect(),k=pr.width/p.offsetWidth||1,r=t.getBoundingClientRect(),cs=getComputedStyle(h);
+    var pr=p.getBoundingClientRect(),cp=getComputedStyle(p),pw=parseFloat(cp.width);if(cp.boxSizing==="content-box")pw+=(parseFloat(cp.paddingLeft)||0)+(parseFloat(cp.paddingRight)||0)+(parseFloat(cp.borderLeftWidth)||0)+(parseFloat(cp.borderRightWidth)||0);var k=pr.width/(pw||p.offsetWidth)||1,r=t.getBoundingClientRect(),cs=getComputedStyle(h);
     var g=cs.outlineStyle==="dashed"?RING-(parseFloat(cs.outlineWidth)||2):RING;
     var w=r.width/k,ht=r.height/k,tr=parseFloat(getComputedStyle(t).borderTopLeftRadius)||0,tk=(t.offsetWidth?r.width/t.offsetWidth:1)/k;
     h.style.boxSizing="border-box";
