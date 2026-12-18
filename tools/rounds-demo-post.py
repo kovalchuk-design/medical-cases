@@ -39,7 +39,7 @@ for pat, rep in [(r"Baylor%sScott%s(?:&amp;|&)%sWhite" % (S, S, S), "Cedar Ridge
                  (r"Sergei%sK\." % S, "Serhii K."), ("QuantiFERON", "IGRA"), (r"(term%ssheet),%starget" % (S, S), r"\1")]:
     s = re.sub(pat, rep, s)
 # screens are pictures: no scroll inside them; outline ring 4px outside the control; steady layout from step to step
-extra = """<style id="rounds-demo">.slide .scr .sc,.slide .scr .ct{overflow:hidden!important}.slide .hs{outline-offset:0}.slide .pv .cap{height:520px}.slide .pv .cap .lk{margin-top:auto}.slide .pv .ctl .bt.m{min-width:132px;box-sizing:border-box;justify-content:center;text-align:center}</style>"""
+extra = """<style id="rounds-demo">.slide .scr .mk.lg{position:static;left:auto;top:auto}/* the artifact's header-logo rule .lg also hits the 64px mark of a screen (.mk.lg) and threw it to left:96px;top:44px */.slide .lg .mk{background:url(case/img/orb.svg) center/contain no-repeat!important}.slide .lg .mk>.i{visibility:hidden}.slide .scr .sc,.slide .scr .ct{overflow:hidden!important}.slide .hs{outline-offset:0}.slide .pv .cap{height:520px}.slide .pv .cap .lk{margin-top:auto}.slide .pv .ctl .bt.m{min-width:132px;box-sizing:border-box;justify-content:center;text-align:center}</style>"""
 if "rounds-demo" not in s: s = s.replace("</head>", extra + "</head>", 1)
 open(p, "w", encoding="utf-8").write(s)
 print(f"{p}: {n} overview cards reshaped")
