@@ -47,3 +47,7 @@ header.site.on-dark a:focus-visible{outline-color:#fff}
 @media (max-width:720px){header.site{top:8px;height:44px;width:calc(100% - 16px);padding:0 4px 0 2px}header.site .hd-nav{display:none}}
 @media (prefers-reduced-motion:reduce){header.site{transition:none}header.site .hd-dot{animation:none}}
 /* /float-head */
+
+/* round-clip */
+.bh-abs,.bh-disp,.card,[style*="border-radius"][style*="overflow: hidden"],[style*="border-radius"][style*="overflow:hidden"]{isolation:isolate}
+@supports (-webkit-hyphens:none){.bh-abs[style*="overflow: hidden"],.bh-disp{-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}}

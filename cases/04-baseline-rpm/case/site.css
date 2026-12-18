@@ -45,3 +45,7 @@ header.site.on-dark a:focus-visible{outline-color:#fff}
 
 @media print{.demo-fab{display:none}}
 /* /demo-fab */
+
+/* round-clip */
+.bh-abs,.bh-disp,.card,[style*="border-radius"][style*="overflow: hidden"],[style*="border-radius"][style*="overflow:hidden"]{isolation:isolate}
+@supports (-webkit-hyphens:none){.bh-abs[style*="overflow: hidden"],.bh-disp{-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}}
