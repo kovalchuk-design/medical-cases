@@ -47,6 +47,7 @@ header.site.on-dark a:focus-visible{outline-color:#fff}
 /* /float-head */
 
 /* round-clip */
-.bh-abs,.bh-disp,.card,[style*="border-radius"][style*="overflow: hidden"],[style*="border-radius"][style*="overflow:hidden"]{isolation:isolate}
-.bh-abs[style*="overflow: hidden"],.bh-disp{will-change:transform}
-@supports (-webkit-hyphens:none){.bh-disp{-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}}
+.rc-in{position:absolute;left:0;top:0;right:0;bottom:0;border-radius:inherit;overflow:hidden;isolation:isolate}
+[data-rc]{overflow:visible!important}
+.card{isolation:isolate}
+@supports (-webkit-hyphens:none){.rc-in,.bh-disp{-webkit-mask-image:-webkit-radial-gradient(#fff,#000)}}
