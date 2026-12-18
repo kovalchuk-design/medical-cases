@@ -30,6 +30,8 @@ def card(m):
             % (stage.group(1), stage.group(2), kpi.group(1), br(label.group(1)), br(desc.group(1)), ARROW))
 s = re.sub(r'<a href="#j\d-1" class="card[^"]*"[^>]*>.*?</a>', card, s, flags=re.S)
 s = re.sub(r'<style id="rounds-cards">.*?</style>', '', s, flags=re.S)
+# the artifact's 'Open this screen in the file' link points at a stand-alone screen, which a demo never has (CLAUDE.md): drop it
+s = re.sub(r'<a class="lk" href="#[^"]*"[^>]*>[^<]*</a>', '', s)
 # NDA copy (names, labels) with the non-breaking spaces nbsp.py puts in
 S = r"(?:&nbsp;|\s|\u00a0)"
 for pat, rep in [(r"Baylor%sScott%s(?:&amp;|&)%sWhite" % (S, S, S), "Cedar Ridge Health"), (r"Baylor%sS&amp;W" % S, "Cedar Ridge"),
