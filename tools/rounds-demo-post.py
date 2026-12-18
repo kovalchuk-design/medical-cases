@@ -6,7 +6,7 @@ replaces the button and the stage pill carries the step count. Usage: python3 -I
 import re, sys
 p = sys.argv[1]
 s = open(p, encoding="utf-8").read()
-ARROW = '<span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>'
+ARROW = '<span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#161616" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></span>'
 n = 0
 def card(m):
     global n
